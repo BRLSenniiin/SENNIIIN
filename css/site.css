@@ -75,6 +75,11 @@
     content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
     background: linear-gradient(rgba(18,17,16,var(--wallpaper-pelicula)), rgba(18,17,16,var(--wallpaper-pelicula))), var(--wallpaper) center / cover no-repeat;
   }
+  /* Wallpaper do guia (campo wallpaper em dados/jogos-lista.js): troca o fundo do site enquanto o guia está aberto; mesma película escura */
+  body.tem-wallpaper-jogo::before {
+    content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(rgba(18,17,16,var(--wallpaper-pelicula)), rgba(18,17,16,var(--wallpaper-pelicula))), var(--wallpaper-jogo) center / cover no-repeat;
+  }
   .tabs {
     display: flex; flex: 1 1 auto; min-width: 0; gap: .1rem;
     overflow-x: auto; scrollbar-width: none; touch-action: pan-x;

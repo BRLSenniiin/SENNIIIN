@@ -12,9 +12,25 @@ function cvPessoas(d, sec) {
   const T = jt('cv'), l = d[sec] || [], papel = sec === 'vozes' ? 'papel' : 'cargo', outro = sec === 'vozes' ? 'desenvolvedores' : 'vozes'
   return `${jCab(sec)}${l.length ? `${jNota(sec === 'vozes' ? T.intro_v : T.intro_d)}<div class="cv-pessoas" data-s="${sec}">${l.map((x, i) => cvPessoa(x, i, sec, papel, outro)).join('')}</div><p class="cv-fonte">${esc((d.notas && d.notas.pessoas) ? L(d.notas.pessoas) : T.fonte)}</p>` : jVazio()}`
 }
+// FOTO FIXA DA PESSOA (Vozes e Desenvolvedores). A foto "segue" o nome, em qualquer jogo do site. Ordem de busca:
+//  1) o img escrito na própria pessoa;  2) o img da MESMA pessoa (mesmo nome) em outro jogo do site;
+//  3) o arquivo  Images/PESSOAS/nome-da-pessoa.webp  (nome sem acento, minúsculo, com hífens; ex.: Dan Cooper -> dan-cooper.webp).
+// Sem foto em nenhum lugar, aparece o ícone padrão de pessoa (o onerror abaixo já cuida disso).
+const CV_PASTA_FOTOS = 'Images/PESSOAS/'
+const cvSlug = n => cvNorm(n).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+function cvFoto(x) {
+  if (x.img) return x.img
+  const k = cvNorm(x.nome)
+  if (!k) return ''
+  for (const id in JOGOS) for (const sec of ['vozes', 'desenvolvedores']) {
+    const y = (JOGOS[id][sec] || []).find(z => z && z.img && cvNorm(z.nome) === k)
+    if (y) return y.img
+  }
+  return CV_PASTA_FOTOS + cvSlug(x.nome) + '.webp'
+}
 function cvPessoa(x, i, sec, papel, outro) {
   const T = jt('cv'), tr = cvTrabs(x), rico = !!(x.bio || x.neste || tr.length || (x.galeria || []).length || (x.links || []).length)
-  const topo = `<span class="cv-foto">${CV_PESSOA}${x.img ? `<img src="${esc(x.img)}" alt="${esc(x.nome || '')}" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</span>
+  const topo = `<span class="cv-foto">${CV_PESSOA}${cvFoto(x) ? `<img src="${esc(cvFoto(x))}" alt="${esc(x.nome || '')}" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</span>
     <span class="cv-info"><span class="cv-nome">${esc(x.nome || '')}</span>${x[papel] ? `<span class="cv-papel">${sec === 'vozes' ? `${esc(T.voz_de)} ` : ''}<b>${esc(L(x[papel]))}</b></span>` : ''}${tr.length ? `<span class="cv-cont">${tr.length} ${tr.length === 1 ? T.trab1 : T.trabs}</span>` : ''}</span>${rico ? '<span class="cv-seta" aria-hidden="true"></span>' : ''}`
   if (!rico) return `<article class="cv-pessoa"><div class="cv-topo">${topo}</div></article>`
   return `<article class="cv-pessoa" data-i="${i}"><button class="cv-topo" type="button" data-action="cvabre" data-s="${sec}" data-i="${i}" aria-expanded="false">${topo}</button><div class="cv-ficha" hidden>${cvFicha(x, sec, papel, outro, tr)}</div></article>`
@@ -304,6 +320,18 @@ function renderJogo() {
   document.title = `${g.jogo} — ${tx('titulo_pag')}`
 }
 
+/* Wallpaper do guia (campo wallpaper em dados/jogos-lista.js): só entra se o arquivo existir e só enquanto você está dentro deste guia. */
+function aplicarWallpaperJogo(id) {
+  const g = GUIAS.find(x => x.id === id)
+  document.body.classList.remove('tem-wallpaper-jogo')
+  if (!g || !g.wallpaper) return
+  usarSeExistir(g.wallpaper, url => {
+    if (JOGO_UI.id !== id || !$('panel-jogo').classList.contains('active')) return   // já saiu do guia antes da imagem carregar
+    document.documentElement.style.setProperty('--wallpaper-jogo', 'url("' + new URL(url, location.href).href + '")')
+    document.body.classList.add('tem-wallpaper-jogo')
+  })
+}
+
 function showJogo(resto) {
   const [id, sec, sub] = resto.split('/')
   if (!GUIAS.some(x => x.id === id)) return showTab('guias')
@@ -317,6 +345,7 @@ function showJogo(resto) {
   })
   const jaNoJogo = $('panel-jogo').classList.contains('active')    // já estava dentro de um guia: é troca de seção, não entrada
   $('panel-jogo').classList.add('active')
+  aplicarWallpaperJogo(id)
   renderJogo()
   if (jaNoJogo && window.matchMedia('(max-width: 860px)').matches) {  // celular: a troca de aba pousa no início do conteúdo, sem voltar ao topo da página
     const alvo = $('jv-main'), nav = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 56

@@ -26,6 +26,7 @@
 //   tags ............. etiquetas curtas do card: { pt: [...], en: [...] }.
 //   resumo ........... 1–2 frases sobre a platina: { pt: '...', en: '...' }.
 //   img (opcional) ... capa vertical, ex.: 'imagens/gta-vi.jpg' (coloque o arquivo na pasta imagens/). Sem img, vale a capa colorida (hue).
+//   wallpaper (opcional) ... fundo da página deste guia (só enquanto você está dentro dele), ex.: 'Images/CAPA/WALLPAPERGTAVI.webp'. Sem arquivo, vale o fundo normal do site.
 //
 // REGRAS DE SINTAXE: um bloco termina com } e o próximo é separado por vírgula. Aspas simples dentro de texto: escreva \' (barra + aspas).
 // ══════════════════════════════════════════════════════════════════════════
@@ -57,6 +58,8 @@ const GUIAS = [
     plataformas: ['PS5', 'Xbox Series X|S'],
     href: '#jogo/gta-vi',
     hue: 330,
+    img: 'Images/CAPA/ICAPAGTAVI.webp',               // capa vertical (home, lista de guias, faixa "Últimos guias")
+    wallpaper: 'Images/CAPA/WALLPAPERGTAVI.webp',     // fundo da página do guia
     platina: true,
     trofeus: 55,
     dif: 4,

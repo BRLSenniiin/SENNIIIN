@@ -599,6 +599,7 @@ function aplicarIdioma() {
 function showTab(nome) {
   if (nome.indexOf('jogo/') === 0) return showJogo(nome.slice(5))
   trParar(); itFechar()
+  document.body.classList.remove('tem-wallpaper-jogo')   // saiu do guia: volta o fundo normal do site
   $('panel-jogo').classList.remove('active')
   if (document.title.indexOf(tx('titulo_pag')) !== 0) document.title = tx('titulo_pag')
   if (!PAINEIS[nome]) nome = 'home'
