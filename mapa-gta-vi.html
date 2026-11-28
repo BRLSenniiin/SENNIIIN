@@ -344,9 +344,12 @@ const PESS = {l:'Pins Pessoais', i:'📌', c:'#555b6e'}; // categoria genérica 
 // MAPA DE EXEMPLO: troque a linha demo pela imagem/tiles do mapa real de Leonida (descomente uma das linhas abaixo e apague o demo).
 // O primeiro mapa precisa ter id 'geral' (é o que o sistema abre ao carregar). Para mais mapas (ex.: uma cidade), copie o bloco, mude o id; os pins usam esse id em mapId.
 const MAPS = [
-  { id:'geral', name:'Exemplo: Mapa de Leonida', icon:'🗺️', desc:'Troque pelo mapa real (hoje é uma grade de teste).', demo:{w:1600,h:900,label:'LEONIDA'}
-    /* , img:'Images/MAPAS/GTA VI/leonida.webp' */
-    /* , tiles:{ url:'Images/MAPAS/GTA VI/LEONIDA/{z}/{x}/{y}.webp', bounds:[0,-0.1740373,0.30940011,0], minzoom:10, maxzoom:14, tileSize:256 } */ },
+  { id:'geral', name:'Mapa de Leonida', icon:'🗺️', desc:'Mapa completo de Leonida.',
+    // TILES do MapTiler Engine: as pastas de zoom (8, 9, 10 … 14) ficam direto em Images/MAPAS/GTA VI/, cada uma com {x}/{y}.webp dentro.
+    // bounds/minzoom/maxzoom vêm do metadata.json do MapTiler (bounds = [oeste, sul, leste, norte]). Se refizer o corte, copie os valores novos daqui.
+    tiles:{ url:'Images/MAPAS/GTA VI/{z}/{x}/{y}.webp', bounds:[0, -0.83049862, 0.60890311, 0], minzoom:8, maxzoom:14, tileSize:256 }
+    // Imagem inteira (MAPAGTAVI.webp) como alternativa: apague a linha 'tiles' acima e use:  img:'Images/MAPAS/GTA VI/MAPAGTAVI.webp'
+  },
 ];
 
 // Pasta das imagens dos pins: no pin escreva só achado:'nome-do-arquivo' (a extensão .webp entra sozinha).
@@ -627,8 +630,36 @@ $('expCopy').onclick = () => copyText($('expTa').value);
 $('zIn').onclick = () => map && map.zoomIn({duration:200});
 $('zOut').onclick = () => map && map.zoomOut({duration:200});
 $('zRst').onclick = () => map && map.fitBounds([[B.west,B.south],[B.east,B.north]], {padding:fitPad(), animate:false});
+// Dentro da aba Mapas o mapa vive num iframe: para "abrir todo", o próprio iframe vira uma camada sobre a página inteira (mesma origem).
+// Aberto fora do iframe (frameElement nulo) não faz nada e segue como antes.
+function fsPai(on) {
+  try {
+    const f = window.frameElement; if (!f) return;
+    if (on) {
+      if (f.dataset.fsEstilo === undefined) f.dataset.fsEstilo = f.getAttribute('style') || '';
+      // pais com transform/animação/filtro prendem o position:fixed dentro deles: soltamos enquanto estiver aberto (restaura ao sair)
+      if (!f._fsPais) {
+        f._fsPais = [];
+        for (let e = f.parentElement; e && e !== f.ownerDocument.documentElement; e = e.parentElement) {
+          const c = getComputedStyle(e);
+          if (c.transform !== 'none' || c.filter !== 'none' || c.backdropFilter !== 'none' || c.perspective !== 'none' || /paint|layout|strict|content/.test(c.contain)) {
+            f._fsPais.push([e, e.getAttribute('style')]);
+            e.style.setProperty('animation', 'none', 'important'); e.style.setProperty('transform', 'none', 'important');
+            e.style.setProperty('filter', 'none', 'important'); e.style.setProperty('backdrop-filter', 'none', 'important');
+            e.style.setProperty('perspective', 'none', 'important'); e.style.setProperty('contain', 'none', 'important');
+          }
+        }
+      }
+      f.style.cssText = 'display:block;position:fixed;top:0;left:0;right:0;bottom:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;min-height:0;margin:0;border:0;border-radius:0;background:#000;z-index:2147483000';
+    } else {
+      if (f.dataset.fsEstilo !== undefined) { f.setAttribute('style', f.dataset.fsEstilo); delete f.dataset.fsEstilo; }
+      if (f._fsPais) { f._fsPais.forEach(([e, st]) => st === null ? e.removeAttribute('style') : e.setAttribute('style', st)); f._fsPais = null; }
+    }
+  } catch (e) {}
+}
+addEventListener('pagehide', () => { if (S.fs) fsPai(false); });
 function setFs(on) {
-  S.fs = on; $('frame').classList.toggle('fs', on); $('fsBtn').textContent = on ? '✕ Sair da Tela Cheia' : '⛶ Tela Cheia';
+  S.fs = on; fsPai(on); $('frame').classList.toggle('fs', on); $('fsBtn').textContent = on ? '✕ Sair da Tela Cheia' : '⛶ Tela Cheia';
   if (on) { fsY = scrollY || 0; document.body.style.top = -fsY + 'px'; document.body.classList.add('lock'); }
   else { document.body.classList.remove('lock'); document.body.style.top = ''; scrollTo(0, fsY); $('side').classList.remove('open'); $('hndTxt').textContent = '▲ FILTROS E FERRAMENTAS'; $('msel').classList.remove('open'); }
   requestAnimationFrame(() => requestAnimationFrame(() => { if (map) { map.resize(); fit(); } }));
