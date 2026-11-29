@@ -248,9 +248,11 @@ button.mini:hover{color:var(--tx);background:var(--pn2)}
 .pcp .ico .ic{width:18px;height:18px}
 /* PINS DO MAPA = SÓ O ÍCONE (sem fundo, borda ou sombra). Só um contorno preto fino que acompanha o desenho, para não perder visibilidade.
    Para engrossar/afinar o contorno, mude os 1px abaixo. Fica por último de propósito, para valer sobre as regras de pin acima. */
+/* TAMANHO DOS PINS: .pw = área clicável do pin (38px no PC / 40px no celular nas regras acima; aqui vira 28px nos dois). O ícone (img/.ic) e o emoji reserva (span) ficam logo abaixo. Para mudar o tamanho de novo, ajuste estes 3 números juntos (28 / 24 / 18). */
+.pw{width:28px;height:28px}
 .pin{background:none;border:0;border-radius:0;box-shadow:none}
-.pin span{font-size:24px}
-.pin img,.pin .ic{width:32px;height:32px;object-fit:contain;filter:drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 1px 0 #000) drop-shadow(0 -1px 0 #000)}
+.pin span{font-size:18px}
+.pin img,.pin .ic{width:24px;height:24px;object-fit:contain;filter:drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 1px 0 #000) drop-shadow(0 -1px 0 #000)}
 .pin.done img,.pin.done .ic{filter:grayscale(.6) drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 1px 0 #000) drop-shadow(0 -1px 0 #000)}
 </style>
 </head>
