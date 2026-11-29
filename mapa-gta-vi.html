@@ -230,6 +230,22 @@ button.mini:hover{color:var(--tx);background:var(--pn2)}
  .pw{width:40px;height:40px}
 }
 @media(max-width:480px){ #fsBtn{font-size:0;padding:8px 12px} #fsBtn::before{content:'⛶';font-size:16px} #frame.fs #fsBtn::before{content:'✕'} }
+/* SELETOR DE TIPO DO PIN PESSOAL: ícone + nome curto, agrupado como o filtro do painel. O <select id="pmCat"> fica escondido só para guardar o valor. */
+.pcp{position:relative}
+.pcp-btn{display:flex;align-items:center;gap:8px;width:100%;min-height:42px;padding:6px 10px;background:var(--bg);border:1px solid var(--bd);border-radius:10px;text-align:left;cursor:pointer}
+.pcp-btn b{flex:1;min-width:0;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcp-btn i{font-style:normal;opacity:.7;transition:transform .15s}
+.pcp-btn[aria-expanded=true] i{transform:rotate(180deg)}
+.pcp-list{margin-top:6px;max-height:min(42dvh,320px);overflow:auto;border:1px solid var(--bd);border-radius:10px;padding:0 6px 6px;background:var(--bg)}
+.pcp-list[hidden]{display:none}
+.pcp-g{position:sticky;top:0;z-index:1;margin:0 -6px 4px;padding:7px 8px 4px 9px;background:var(--bg);border-left:3px solid var(--c);font:700 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.pcp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-bottom:6px}
+.pcp-o{display:flex;align-items:center;gap:6px;min-height:38px;padding:4px 6px;background:transparent;border:1px solid transparent;border-radius:8px;text-align:left;cursor:pointer}
+.pcp-o:hover,.pcp-o:focus-visible{border-color:var(--bd2);outline:none}
+.pcp-o.sel{border-color:var(--ac);background:var(--pn2)}
+.pcp-t{min-width:0;font-size:12px;line-height:1.15;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.pcp .ico{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--c);border:2px solid #17131d;color:#17131d;font-size:14px;line-height:1}
+.pcp .ico .ic{width:18px;height:18px}
 /* PINS DO MAPA = SÓ O ÍCONE (sem fundo, borda ou sombra). Só um contorno preto fino que acompanha o desenho, para não perder visibilidade.
    Para engrossar/afinar o contorno, mude os 1px abaixo. Fica por último de propósito, para valer sobre as regras de pin acima. */
 .pin{background:none;border:0;border-radius:0;box-shadow:none}
@@ -289,7 +305,11 @@ button.mini:hover{color:var(--tx);background:var(--pn2)}
 <div class="ov" id="pinModal"><div class="card">
  <h3 id="pmTitle">📌 NOVO PIN PESSOAL</h3>
  <input id="pmName" placeholder="Título do pin">
- <select id="pmCat"></select>
+ <select id="pmCat" hidden aria-hidden="true" tabindex="-1"></select>
+ <div class="pcp" id="pmPick">
+  <button type="button" id="pmPickBtn" class="pcp-btn" aria-haspopup="true" aria-expanded="false" aria-label="Tipo do pin"></button>
+  <div class="pcp-list" id="pmPickList" hidden></div>
+ </div>
  <input id="pmLoc" placeholder="Localização (opcional)">
  <textarea id="pmDesc" rows="3" placeholder="Anotação (opcional)"></textarea>
  <div class="row"><button id="pmSave" type="button" class="on">Salvar Pin</button><button id="pmCancel" type="button">Cancelar</button></div>
@@ -604,22 +624,62 @@ function jump(p) {
 }
 
 // ── Pins pessoais: criar / editar / exportar ──
+// Seletor de tipo do pin: cada opção mostra o ÍCONE da categoria + um nome curto (o mesmo ícone do filtro). O <select id="pmCat"> fica escondido e guarda o valor.
+// Nome curto = o nome do filtro sem o que vem entre parênteses; PM_CURTO troca por um nome ainda menor quando o original é longo (só aqui; o painel não muda).
+const PM_CURTO = { 'payday-loans':'Empréstimos', 'convenience-store':'Conveniência', 'electric-charger':'Carregador', 'underwater-discoveries':'Submarino', 'unique-weapon-variant':'Arma única', 'racing-introduction':'Intro de corrida' };
+const pmCurto = (k, l) => PM_CURTO[k] || String(l).replace(/\s*\(.*?\)\s*/g, '').trim();
+const pmGrupo = l => String(l).split(':')[0].trim();   // "Arte de rua AHOL: Geografias do Lixo" -> "Arte de rua AHOL"
+function pmFecha() { $('pmPickList').hidden = true; $('pmPickBtn').setAttribute('aria-expanded', 'false'); }
+function pmSync() {   // atualiza o botão e o destaque da lista conforme o valor do select escondido
+  const v = $('pmCat').value || 'pessoal', ci = catInfo(v) || PESS, btn = $('pmPickBtn');
+  const lab = v === 'pessoal' ? 'Pin genérico' : pmCurto(v, ci.l);
+  btn.innerHTML = '<span class="ico"></span><b></b><i>▾</i>';
+  btn.style.setProperty('--c', ci.c); btn.querySelector('.ico').innerHTML = ci.i; btn.querySelector('b').textContent = lab; btn.title = ci.l;
+  $('pmPickList').querySelectorAll('.pcp-o').forEach(o => { const on = o.dataset.k === v; o.classList.toggle('sel', on); o.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+}
 (function() {
-  $('pmCat').innerHTML = GRUPOS.map(g => '<optgroup label="' + g.l + '">' + g.itens.map(i => '<option value="' + i[0] + '">' + i[1] + '</option>').join('') + '</optgroup>').join('') + '<option value="pessoal">📌 Pin Genérico</option>';
+  const sel = $('pmCat'), list = $('pmPickList');
+  const opt = (k, txt) => { const o = document.createElement('option'); o.value = k; o.textContent = txt; return o; };
+  const item = (k, lab, full, ci) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'pcp-o'; b.dataset.k = k; b.title = full; b.style.setProperty('--c', ci.c);
+    b.innerHTML = '<span class="ico"></span><span class="pcp-t"></span>'; b.querySelector('.ico').innerHTML = ci.i; b.querySelector('.pcp-t').textContent = lab; return b;
+  };
+  const grid = (titulo, cor) => {
+    const h = document.createElement('div'); h.className = 'pcp-g'; h.style.setProperty('--c', cor); h.textContent = titulo;
+    const g = document.createElement('div'); g.className = 'pcp-grid'; list.appendChild(h); list.appendChild(g); return g;
+  };
+  sel.appendChild(opt('pessoal', '📌 Pin Genérico'));
+  grid('Geral', PESS.c).appendChild(item('pessoal', 'Pin genérico', 'Pin Genérico', PESS));
+  GRUPOS.forEach(gr => {
+    const og = document.createElement('optgroup'); og.label = gr.l; sel.appendChild(og);
+    const g = grid(pmGrupo(gr.l), gr.c);
+    gr.itens.forEach(([k, l]) => { og.appendChild(opt(k, l)); g.appendChild(item(k, pmCurto(k, l), l, catInfo(k))); });
+  });
+  list.addEventListener('click', e => {
+    const o = e.target.closest('.pcp-o'); if (!o) return;
+    sel.value = o.dataset.k; pmSync(); pmFecha(); sel.dispatchEvent(new Event('change')); $('pmPickBtn').focus();
+  });
+  $('pmPickBtn').addEventListener('click', () => {
+    const abrir = list.hidden; list.hidden = !abrir; $('pmPickBtn').setAttribute('aria-expanded', abrir ? 'true' : 'false');
+    if (abrir) { const s = list.querySelector('.pcp-o.sel'); if (s) s.scrollIntoView({ block:'nearest' }); }
+  });
+  document.addEventListener('click', e => { if (!list.hidden && !e.target.closest('#pmPick')) pmFecha(); });
+  pmSync();
 })();
 function pinModalMode(edit) { $('pmTitle').textContent = edit ? '✏️ EDITAR PIN PESSOAL' : '📌 NOVO PIN PESSOAL'; $('pmSave').textContent = edit ? 'Salvar Alterações' : 'Salvar Pin'; if (!edit) S.editId = null; }
 function openPinModal(pt) {
-  S.tmp = pt; pinModalMode(false); $('pmName').value = ''; $('pmCat').value = 'pessoal'; $('pmLoc').value = ''; $('pmDesc').value = '';
+  S.tmp = pt; pinModalMode(false); $('pmName').value = ''; $('pmCat').value = 'pessoal'; pmSync(); pmFecha(); $('pmLoc').value = ''; $('pmDesc').value = '';
   $('pinModal').classList.add('on');
 }
 function openEdit(id) {
   const p = pers.find(x => x.id === id); if (!p) return;
   S.tmp = null; pinModalMode(true); S.editId = id;
   $('pmCat').value = [...$('pmCat').options].some(o => o.value === (p.cat||'pessoal')) ? (p.cat||'pessoal') : 'pessoal';
+  pmSync(); pmFecha();
   $('pmName').value = p.name || ''; $('pmLoc').value = p.location || ''; $('pmDesc').value = p.note || '';
   $('pinModal').classList.add('on');
 }
-function closePinModal() { $('pinModal').classList.remove('on'); S.tmp = null; pinModalMode(false); }
+function closePinModal() { pmFecha(); $('pinModal').classList.remove('on'); S.tmp = null; pinModalMode(false); }
 $('pmCancel').onclick = closePinModal;
 $('pinModal').addEventListener('click', e => { if (e.target === $('pinModal')) closePinModal(); });
 $('pmSave').onclick = () => {
@@ -675,6 +735,7 @@ function setFs(on) {
 $('fsBtn').onclick = () => setFs(!S.fs);
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
+  if (!$('pmPickList').hidden) { pmFecha(); return; }   // lista de tipos aberta: Esc fecha só a lista
   if (S.fs) setFs(false);
   ['pinModal','expModal','pop'].forEach(i => $(i).classList.remove('on'));
 });

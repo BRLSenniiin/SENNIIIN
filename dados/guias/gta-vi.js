@@ -148,15 +148,44 @@ JOGOS['gta-vi'] = {
       { id: 'exemplo-2', nome: { pt: 'Exemplo: Veículo 2', en: 'Example: Vehicle 2' }, tipo: { pt: 'Moto', en: 'Motorcycle' }, img: '' }
     ],
     atividades: [
+      { id: 'esportes', status: 'base', t: { pt: 'Esportes', en: 'Sports' }, d: { pt: 'Leonida tem esportes para todos os gostos.', en: 'Leonida has sports for every taste.' },
+        corpo: [
+          { h: { pt: 'O que se sabe', en: 'What is known' } },
+          { p: { pt: 'Quem gosta de esporte encontra bastante coisa para fazer em Leonida, da pesca e da caça ao mini golfe e às cestas de basquete.', en: 'Anyone who likes sports will find plenty to do in Leonida, from fishing and hunting to mini golf and basketball hoops.' } },
+          { ul: [ { pt: 'Pesca', en: 'Fishing' }, { pt: 'Caça', en: 'Hunting' }, { pt: 'Mini golfe', en: 'Mini golf' }, { pt: 'Cestas de basquete', en: 'Basketball hoops' } ] }
+        ] },
+      { id: 'corridas', status: 'base', t: { pt: 'Corridas', en: 'Races' }, d: { pt: 'São 39 corridas para completar.', en: 'There are 39 races to complete.' },
+        corpo: [
+          { h: { pt: 'O que se sabe', en: 'What is known' } },
+          { p: { pt: 'Dá para lucrar bem correndo: são 39 corridas para completar. Alugue um carro e deixe os rivais para trás.', en: 'Racing can pay well: there are 39 races to complete. Rent a car and leave your rivals behind.' } }
+        ] },
+      { id: 'desafios-de-corrida', status: 'base', t: { pt: 'Desafios de corrida', en: 'Race challenges' }, d: { pt: 'Clubes e autódromos com desafios próprios.', en: 'Clubs and raceways with their own challenges.' },
+        corpo: [
+          { h: { pt: 'O que se sabe', en: 'What is known' } },
+          { p: { pt: 'Pelos clubes de corrida e autódromos de Leonida você encontra desafios próprios de cada lugar. Passe um tempo no Thrillbilly Mud Club ou vá ao Gellhorn Raceway para tentar vencer contrarrelógios, provas de acrobacia e outras disputas.', en: 'Race clubs and raceways across Leonida each have challenges of their own. Spend some time at the Thrillbilly Mud Club or head to the Gellhorn Raceway to try time trials, stunt runs and other contests.' } }
+        ] },
       { id: 'estandes-de-tiro', status: 'base', t: { pt: 'Estandes de tiro', en: 'Shooting ranges' }, d: { pt: 'Uma das atividades exigidas para o 100%.', en: 'One of the activities required for 100%.' },
         corpo: [
           { h: { pt: 'O que se sabe', en: 'What is known' } },
-          { p: { pt: 'O 100% pede os estandes de tiro completos. Os detalhes de cada estande entram aqui conforme forem jogados.', en: '100% asks for the shooting ranges to be fully completed. Details of each range will be added here as they are played.' } }
+          { p: { pt: 'O 100% pede os estandes de tiro completos. Os detalhes de cada estande entram aqui conforme forem jogados.', en: '100% asks for the shooting ranges to be fully completed. Details of each range will be added here as they are played.' } },
+          { p: { pt: 'São 12 estandes de tiro, com temas como Zumbis, Policiais e Ladrões e Alienígenas. Você usa diferentes pistolas e confere em que posição fica no ranking.', en: 'There are 12 shooting ranges, with themes such as Zombies, Cops & Robbers and Aliens. You use different pistols and check where you rank.' } }
+        ] },
+      { id: 'jogos', status: 'base', t: { pt: 'Jogos', en: 'Games' }, d: { pt: 'Dá para jogar dentro do jogo.', en: 'You can play games inside the game.' },
+        corpo: [
+          { h: { pt: 'O que se sabe', en: 'What is known' } },
+          { p: { pt: 'Existe um jogo dentro do jogo: no console de casa há uma seleção de títulos para iniciar, e vários fliperamas espalhados por Leonida têm Bang For Your Buck e Street Trash 3: Dezombifier.', en: 'There is a game inside the game: your console at home has a selection of titles to start, and arcade cabinets around Leonida offer Bang For Your Buck and Street Trash 3: Dezombifier.' } },
+          { ul: [ { pt: 'Bang For Your Buck (fliperama)', en: 'Bang For Your Buck (arcade)' }, { pt: 'Street Trash 3: Dezombifier (fliperama)', en: 'Street Trash 3: Dezombifier (arcade)' } ] }
+        ] },
+      { id: 'acrobacias', status: 'base', t: { pt: 'Acrobacias', en: 'Stunts' }, d: { pt: 'Leonida inteira vira pista de obstáculos.', en: 'All of Leonida is an obstacle course.' },
+        corpo: [
+          { h: { pt: 'O que se sabe', en: 'What is known' } },
+          { p: { pt: 'O relevo de Leonida funciona como um gigantesco circuito de obstáculos para acrobacias. Vista um paraquedas ou pilote um avião minúsculo para cumprir esses desafios radicais.', en: 'The terrain of Leonida works as a giant obstacle course for stunts. Put on a parachute or fly a tiny plane to take on these daredevil challenges.' } }
         ] },
       { id: 'corridas-de-drone', status: 'base', t: { pt: 'Corridas de drone', en: 'Drone races' }, d: { pt: 'Outra atividade exigida para o 100%.', en: 'Another activity required for 100%.' },
         corpo: [
           { h: { pt: 'O que se sabe', en: 'What is known' } },
-          { p: { pt: 'O 100% pede as corridas de drone completas. Os detalhes de cada corrida entram aqui conforme forem jogadas.', en: '100% asks for the drone races to be fully completed. Details of each race will be added here as they are played.' } }
+          { p: { pt: 'O 100% pede as corridas de drone completas. Os detalhes de cada corrida entram aqui conforme forem jogadas.', en: '100% asks for the drone races to be fully completed. Details of each race will be added here as they are played.' } },
+          { p: { pt: 'Se prefere correr com algo que não seja um carro, o Top Fun Drones coloca você como piloto em percursos difíceis. São 42 corridas, cada uma com um tempo-alvo para superar e ganhar dinheiro.', en: 'If you would rather race something other than a car, Top Fun Drones makes you a pilot on tough courses. There are 42 races, each with a par time to beat for cash rewards.' } }
         ] }
     ],
     colecionaveis: [
@@ -192,6 +221,38 @@ JOGOS['gta-vi'] = {
         ] }
     ],
     segredos: [
+      { id: 'pe-grande', img: '', setor: 'Mariana County',
+        t: { pt: 'Avistamento do Pé-Grande', en: 'Bigfoot Sighting' },
+        d: { pt: 'Nos pântanos de Mariana County, uma criatura come um cervo no meio da estrada. Segui-la leva a uma cena inesperada e à cadeia de missões do Kirk, que caça o Skunk Ape.', en: 'In the marshes of Mariana County, a creature eats a deer in the middle of the road. Following it leads to an unexpected scene and to Kirk\'s mission chain, where he hunts the Skunk Ape.' },
+        legCapa: { pt: 'IMAGEM PENDENTE · Capa: a criatura comendo o cervo na estrada, nos pântanos de Mariana County.', en: 'IMAGE PENDING · Cover: the creature eating the deer on the road, in the Mariana County marshes.' },
+        corpo: [
+          { h: { pt: 'O que é', en: 'What it is' } },
+          { p: { pt: 'O Pé-Grande é um segredo que aparece nos pântanos de Mariana County: uma criatura, que lembra um zumbi, comendo um cervo no meio da estrada. Seguir a criatura leva a uma cena especial e abre uma cadeia de missões.', en: 'Bigfoot is a secret that shows up in the marshes of Mariana County: a creature that looks like a zombie, eating a deer in the middle of the road. Following the creature leads to a special scene and opens a mission chain.' } },
+          { destaque: { pt: 'Recompensa de US$ 5.000 ao terminar a cadeia de missões do Kirk. Atenção: é preciso fazer a escolha certa na última missão, senão você não recebe nada.', en: 'A $5,000 reward for finishing Kirk\'s mission chain. Careful: you must make the right choice in the final mission, or you get nothing.' } },
+          { img: '', razao: '16 / 9', alt: { pt: 'A criatura comendo o cervo na estrada', en: 'The creature eating the deer on the road' }, leg: { pt: 'IMAGEM PENDENTE · A criatura comendo o cervo no meio da estrada.', en: 'IMAGE PENDING · The creature eating the deer in the middle of the road.' } },
+          { h: { pt: 'Onde encontrar', en: 'Where to find it' } },
+          { p: { pt: 'O primeiro encontro acontece enquanto você anda por três áreas de Mariana County. Procure a criatura no meio da estrada.', en: 'The first encounter happens while you roam three areas of Mariana County. Look for the creature in the middle of the road.' } },
+          { ul: [ { pt: 'Gullet Marsh', en: 'Gullet Marsh' }, { pt: 'Wetman Bay', en: 'Wetman Bay' }, { pt: 'Cottonmouth Lake', en: 'Cottonmouth Lake' } ] },
+          { img: '', razao: '16 / 9', alt: { pt: 'Mapa com a região do Pé-Grande', en: 'Map with the Bigfoot area' }, leg: { pt: 'IMAGEM PENDENTE · Mapa marcando Gullet Marsh, Wetman Bay e Cottonmouth Lake.', en: 'IMAGE PENDING · Map marking Gullet Marsh, Wetman Bay and Cottonmouth Lake.' } },
+          { h: { pt: 'Seguindo o Pé-Grande', en: 'Following Bigfoot' } },
+          { p: { pt: 'Siga o Pé-Grande até chegar a uma efígie. Ao se aproximar dela, uma cena é ativada: seu personagem desmaia e, por um instante, vê o Pé-Grande vindo em sua direção.', en: 'Follow Bigfoot until you reach an effigy. When you get close to it, a cutscene plays: your character faints and, for a moment, sees Bigfoot coming toward them.' } },
+          { img: '', razao: '16 / 9', alt: { pt: 'A efígie e a cena do desmaio', en: 'The effigy and the fainting scene' }, leg: { pt: 'IMAGEM PENDENTE · A efígie e a cena em que o personagem desmaia.', en: 'IMAGE PENDING · The effigy and the scene where the character faints.' } },
+          { h: { pt: 'A cadeia de missões do Kirk', en: 'Kirk\'s mission chain' } },
+          { p: { pt: 'Depois do primeiro encontro, panfletos do Kirk passam a aparecer em lojas por toda Leonida, como lojas de conveniência e bares. Examine qualquer um deles para adicionar o Kirk à sua lista de contatos.', en: 'After the first encounter, flyers from Kirk start showing up in shops all over Leonida, such as convenience stores and bars. Examine any of them to add Kirk to your contacts.' } },
+          { p: { pt: 'Ligar para o Kirk inicia a cadeia de missões em que ele caça o "Skunk Ape".', en: 'Calling Kirk starts the mission chain in which he hunts the "Skunk Ape".' } },
+          { img: '', razao: '16 / 9', alt: { pt: 'Panfleto do Kirk em uma loja', en: 'Kirk\'s flyer in a shop' }, leg: { pt: 'IMAGEM PENDENTE · Panfleto do Kirk preso em uma loja de conveniência ou bar.', en: 'IMAGE PENDING · Kirk\'s flyer posted in a convenience store or bar.' } },
+          { h: { pt: 'Recompensa', en: 'Reward' } },
+          { p: { pt: 'Completar a cadeia até o fim pode render US$ 5.000. Na última missão há uma escolha: faça a certa, ou você termina sem receber nada.', en: 'Completing the chain to the end can earn you $5,000. There is a choice in the final mission: make the right one, or you end up with nothing.' } },
+          { h: { pt: 'Resumo em passos', en: 'Quick steps' } },
+          { ul: [
+            { pt: 'Ande por Gullet Marsh, Wetman Bay e Cottonmouth Lake, em Mariana County.', en: 'Roam Gullet Marsh, Wetman Bay and Cottonmouth Lake, in Mariana County.' },
+            { pt: 'Encontre a criatura comendo um cervo no meio da estrada e siga o Pé-Grande até a efígie.', en: 'Find the creature eating a deer in the middle of the road and follow Bigfoot to the effigy.' },
+            { pt: 'Assista à cena em que o personagem desmaia.', en: 'Watch the scene where the character faints.' },
+            { pt: 'Procure um panfleto do Kirk em lojas e examine-o para ter o contato dele.', en: 'Look for a Kirk flyer in shops and examine it to get his contact.' },
+            { pt: 'Ligue para o Kirk e faça a cadeia de missões do Skunk Ape.', en: 'Call Kirk and play through the Skunk Ape mission chain.' },
+            { pt: 'Na última missão, faça a escolha certa para receber os US$ 5.000.', en: 'In the final mission, make the right choice to receive the $5,000.' }
+          ] }
+        ] },
       { id: 'exemplo-segredo', img: '',
         t: { pt: 'Exemplo: um segredo do jogo', en: 'Example: a game secret' },
         d: { pt: 'Card de exemplo. Cada segredo aparece com uma capa e abre em página própria, como as novidades.', en: 'Example card. Each secret shows a cover and opens on its own page, like the news items.' },
