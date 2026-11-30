@@ -1512,6 +1512,15 @@
   .prog i { font-style: normal; font-variant-numeric: tabular-nums; }
   .prog ~ .tile-badge, .prog ~ .poster-badge { top: 2.1rem; }
 
+  /* ── COR DA CAPA CONFORME O PROGRESSO: --sat (0 a 1) vem do JS (corProg em paginas.js). Sem --sat vale 1 = cor normal. 0 = cinza ── */
+  .tile-img, .poster-img {
+    background:
+      radial-gradient(120% 100% at 100% 0%, hsl(var(--h, 20) calc(85% * var(--sat, 1)) 55% / .5), transparent 60%),
+      linear-gradient(155deg, hsl(var(--h, 20) calc(35% * var(--sat, 1)) 17%), hsl(var(--h, 20) calc(25% * var(--sat, 1)) 8%));
+  }
+  .tile-img .poster-glyph, .poster-img .poster-glyph { -webkit-text-stroke-color: hsl(var(--h, 20) calc(80% * var(--sat, 1)) 70% / .4); }
+  .tile-img img, .poster-img img { filter: saturate(var(--sat, 1)); }
+
   /* ── ÍCONES DOS BLOCOS DO GUIA: no menu lateral e no cabeçalho de cada seção ── */
   .jv-lb { display: flex; align-items: center; gap: .65rem; min-width: 0; }
   .jv-lb .ico { flex: 0 0 auto; width: 1.3rem; height: 1.3rem; color: var(--mute); transition: color .2s; }

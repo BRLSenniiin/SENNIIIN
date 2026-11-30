@@ -312,6 +312,8 @@ const colunasGrade = () => { for (const [mq, n] of MQ_COLS) if (mq.matches) retu
 /* A porcentagem do guia é a MÉDIA do % descoberto das abas do jogo (JOGOS[id].descoberto, ver jPct). Jogo sem 'descoberto' usa o g.progresso escrito à mão. */
 const progGuia = g => { const m = progMedia(g.id); return m !== null ? m : g.progresso }
 const emProgresso = g => progGuia(g) != null && progGuia(g) < 100
+/* Cor da capa conforme o % do guia, de 20% em 20%: 0-19% cinza (0), 20-39% 0.2, 40-59% 0.4, 60-79% 0.6, 80-99% 0.8. Guia completo (100%) não usa isso: a capa fica com a cor normal (1). */
+const corProg = g => emProgresso(g) ? Math.min(4, Math.floor(Math.max(0, +progGuia(g)) / 20)) / 5 : 1
 const progFlag = g => emProgresso(g)
   ? `<em class="prog" style="--p:${Math.max(0, Math.min(100, +progGuia(g)))}%" role="img" aria-label="${esc(tx('c_prog_aria', Math.round(progGuia(g))))}"><b>${tx('c_prog')}</b><i>${Math.round(progGuia(g))}%</i></em>`
   : ''
@@ -320,7 +322,7 @@ function cardTile(g, i) {
   const foto = g.img ? `<img src="${esc(g.img)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''
   const medidor = Array.from({ length: 10 }, (_, k) => `<i class="${k < g.dif ? 'on' : ''}"></i>`).join('')
   return `
-    <a class="tile" style="--h:${g.hue};--i:${i || 0}" href="${esc(g.href)}">
+    <a class="tile" style="--h:${g.hue};--i:${i || 0};--sat:${corProg(g)}" href="${esc(g.href)}">
       <span class="tile-img"><span class="poster-glyph" aria-hidden="true">${esc(g.jogo.charAt(0))}</span>${foto}</span>
       ${progFlag(g)}
       ${g.platina ? `<span class="pill plat tile-badge">${tx('c_plat')}</span>` : ''}
@@ -346,7 +348,7 @@ function iniciarGrade() {
 function cardPoster(g, i) {
   const foto = g.img ? `<img src="${esc(g.img)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''
   return `
-    <a class="poster" style="--h:${g.hue};--i:${i || 0}" href="${esc(g.href)}">
+    <a class="poster" style="--h:${g.hue};--i:${i || 0};--sat:${corProg(g)}" href="${esc(g.href)}">
       <span class="poster-img">
         <span class="poster-glyph" aria-hidden="true">${esc(g.jogo.charAt(0))}</span>${foto}
         ${progFlag(g)}
