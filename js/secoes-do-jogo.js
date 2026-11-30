@@ -198,7 +198,7 @@ function jRelacao(d, sec) {
   return `${jCab(sec)}<div class="rl-lista">${l.map(card).join('')}</div>`
 }
 function jogoConteudo(g, d, sec) {
-  if (sec === 'veiculos' && (d[sec] || []).length) return jTransportes(d, sec)
+  if (sec === 'veiculos' && (d[sec] || []).some(x => typeof x.nome === 'object')) return jTransportes(d, sec)   // cards de palco (nome { pt, en }); se o nome for texto simples, a lista cai na grade de itens (como Animais), com busca e filtros por grupo
   if (IT_GEN.includes(sec) && !PARTES_SECS.includes(sec) && (d[sec] || []).length) return `${jCab(sec)}${sec === 'objetos' ? jNota(jt('fonte_wiki')) : (d.notas && d.notas[sec]) ? jNota(L(d.notas[sec])) : ''}${itPagina(d, sec)}`
   if (sec === 'negocios' && (d[sec] || []).some(x => x.nome)) return jNegocios(d, sec)
   if ((sec === 'atributos' || sec === 'habilidades') && (d[sec] || []).some(x => x.nome)) return jAtributos(d, sec)   // Habilidades (Abiotic Factor) usa o mesmo sistema de Atributos e progressão
