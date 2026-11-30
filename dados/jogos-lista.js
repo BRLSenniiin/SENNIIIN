@@ -138,6 +138,28 @@ const GUIAS = [
     progresso: 25,
     tags: { pt: ['Roguelite', 'Repetição', 'Sem perdíveis', 'DLC com troféus'], en: ['Roguelite', 'Repetition', 'No missables', 'DLC trophies'] },
     resumo: { pt: 'Platina de repetição: 75 troféus (64 no jogo base e 11 na DLC), sem perdíveis. O trabalho é concluir as 8 zonas, completar com os 16 personagens e construir a vila toda.', en: 'A repetition platinum: 75 trophies (64 in the base game and 11 in the DLC), no missables. The work is clearing the 8 zones, finishing with all 16 characters and building the whole village.' }
+  },
+  // SILENT HILL 2 (remake de 2024): 44 troféus (1 platina, 3 ouros, 12 pratas, 28 bronzes). Dados montados a partir de guias públicos, a conferir.
+  // PROVISÓRIO: dif (3), horasMin/horasMax (20/30), raridade (sem dado, null) e progresso são estimativas minhas. perdiveis = 18 (6 perdíveis de fato + 12 que pedem atenção).
+  {
+    id: 'silent-hill-2',
+    jogo: 'Silent Hill 2',
+    subtitulo: { pt: 'Remake de terror psicológico · 2024', en: 'Psychological horror remake · 2024' },
+    plataformas: ['PS5', 'PC'],
+    href: '#jogo/silent-hill-2',
+    hue: 160,
+    platina: true,
+    trofeus: 44,
+    dif: 3,
+    horasMin: 20,
+    horasMax: 30,
+    playthroughs: 2,
+    perdiveis: 18,
+    colecionaveis: 120,
+    raridade: null,
+    progresso: 35,
+    tags: { pt: ['Terror', 'Perdíveis', 'Múltiplos finais', 'Novo Jogo+'], en: ['Horror', 'Missables', 'Multiple endings', 'New Game+'] },
+    resumo: { pt: 'Platina de dificuldade baixa, mas com muita coisa perdível: 44 troféus, 120 coletáveis na mesma partida e cinco finais, três deles só no Novo Jogo+.', en: 'A low-difficulty platinum with a lot of missables: 44 trophies, 120 collectibles in the same run and five endings, three of them only in New Game+.' }
   }
   // TODO: adicionar novos guias aqui conforme forem concluídos (sempre com pt e en)
 ]

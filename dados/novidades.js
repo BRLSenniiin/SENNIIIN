@@ -13,6 +13,9 @@
 // badge: 'novo' | 'atualizado' | 'breve'. Use href (arquivo/link) OU aba (id de aba).
 // img (opcional): caminho da imagem do card, ex.: img: 'imagens/abiotic.jpg'. imgAlt (opcional): texto alternativo { pt, en }.
 const NOVIDADES = [
+  { tipo: 'guia', badge: 'novo', data: '2026-11-30', href: '#jogo/silent-hill-2',
+    titulo: { pt: 'Silent Hill 2 — guia de platina', en: 'Silent Hill 2 — platinum guide' },
+    texto: { pt: 'Remake de 2024: 44 troféus, roteiro em 3 etapas, os perdíveis e a receita dos finais.', en: '2024 remake: 44 trophies, a 3-step roadmap, the missables and the ending recipes.' } },
   { tipo: 'guia', badge: 'novo', data: '2026-11-24', href: '#jogo/ball-x-pit',
     titulo: { pt: 'BALL x PIT — guia de platina', en: 'BALL x PIT — platinum guide' },
     texto: { pt: 'Guia em preparo com os 75 troféus (64 do jogo base e 11 da DLC), roteiro em 4 etapas, as 12 fases e os 16 personagens.', en: 'Guide in progress with the 75 trophies (64 base game and 11 DLC), a 4-step roadmap, the 12 stages and the 16 characters.' } },
