@@ -458,6 +458,7 @@ function marcarRapida() {
     bp.setAttribute('aria-label', tx(rapidaPausa ? 'rp_retomar' : 'rp_pausar'))
   }
   box.classList.toggle('pausada', rapidaPausa)
+  box.style.setProperty('--rp-prog', Math.min(1, rapidaMs / (LIMITES.rapidasSeg * 1000)))   // só usado com "reduzir movimento": quanto da barra já encheu (0 a 1)
   box.setAttribute('aria-live', rapidaPausa ? 'polite' : 'off')
 }
 
@@ -492,6 +493,7 @@ function iniciarRapidas() {
     if (!reduz.matches || document.hidden || rapidaPausa || box.parentElement.hidden || box.classList.contains('rp-uma')) return
     if (box.matches('.segurando, .fora') || box.matches(':hover') || box.querySelector(':focus-visible')) return
     rapidaMs += 250
+    box.style.setProperty('--rp-prog', Math.min(1, rapidaMs / (LIMITES.rapidasSeg * 1000)))
     if (rapidaMs >= LIMITES.rapidasSeg * 1000) irRapida(rapidaI + 1)
   }, 250)
   if ('IntersectionObserver' in window)            // fora da tela, a barra não corre

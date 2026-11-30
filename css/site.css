@@ -824,8 +824,8 @@
     .rp-next { right: 1rem; }
     .rp-prev { right: calc(1rem + 2.4rem + .45rem); }
   }
-  @media (prefers-reduced-motion: reduce) {   /* sem animação da barra: mostra a barra cheia; a troca de dica segue por relógio no JS e o botão de pausar continua visível */
-    .rp-seg.on i { transform: scaleX(1); }
+  @media (prefers-reduced-motion: reduce) {   /* aparelho com "reduzir movimento": sem a animação CSS, quem enche a barra é o relógio do JS (--rp-prog, de 0 a 1, em js/paginas.js); a troca de dica e o botão de pausar seguem funcionando */
+    .rp-seg.on i { transform: scaleX(var(--rp-prog, 0)); }
   }
 
   @media (prefers-reduced-motion: reduce) {
