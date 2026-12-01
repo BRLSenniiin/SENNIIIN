@@ -7,6 +7,8 @@
 // Perdíveis: 18 troféus pedem atenção (6 perdíveis de verdade e o resto depende de fazer tudo na mesma partida). A classificação é minha, a partir das fontes consultadas.
 // ATENÇÃO: o conteúdo foi montado a partir de guias públicos e precisa ser conferido jogando. Principais pontos para testar: receitas dos finais (guias divergem sobre foto e carta da Mary), "Inner Sanctum" (perdível ou não), contador de Merciless e Party Like It's 2001.
 // Abas sem conteúdo ficam em ocultas, para o visitante não ver "em preparo" no lugar de guia.
+// Páginas ligadas em secoesExtra: Comparações, Enigmas, Finais, New Game+, Segredos, Documentos, Simbolismo, Teorias, Rádio, Rabiscos e Comportamentos. Armas = a aba Equipamentos com outro nome (rotulos).
+// Enigmas, Finais e Segredos usam o sistema de partes (como o Guia); as demais páginas de texto usam blocos { h, p, ul, destaque, ir }.
 // ══════════════════════════════════════════════════════════════════════════
 JOGOS['silent-hill-2'] = {
   atualizado: '2026-11-30',
@@ -91,8 +93,48 @@ JOGOS['silent-hill-2'] = {
         { ul: [ { pt: 'Confira o contador de Party Like It\'s 2001 depois de cada final.', en: 'Check the Party Like It\'s 2001 tracker after each ending.' }, { pt: 'Quando todos os outros 43 troféus estiverem feitos, a platina You Made Me Happy libera sozinha.', en: 'When the other 43 trophies are done, the You Made Me Happy platinum unlocks on its own.' } ] }
       ] }
   ],
-  mapas: [],
-  bestiario: [],
+  mapas: [
+    { t: { pt: 'South Vale (geral)', en: 'South Vale (overview)' }, d: { pt: 'Mapa geral da região de South Vale.', en: 'Overview map of the South Vale region.' }, href: '#jogo/silent-hill-2/mapas' },
+    { t: { pt: 'South Vale · lado leste', en: 'South Vale · East side' }, d: { pt: 'Mapa externo, obtido em uma cena que não pode ser pulada, depois que o James pega a chave da loja de autopeças.', en: 'Outdoor map, gained in an unskippable cutscene after James gets the Auto Parts key.' }, href: '#jogo/silent-hill-2/mapas' },
+    { t: { pt: 'South Vale · lado oeste', en: 'South Vale · West side' }, d: { pt: 'Mapa externo, obtido na mesma cena do lado leste.', en: 'Outdoor map, gained in the same cutscene as the East side.' }, href: '#jogo/silent-hill-2/mapas' },
+    { t: { pt: 'Wood Side Apartments', en: 'Wood Side Apartments' }, d: { pt: 'Mapa do prédio, achado dentro do próprio local.', en: 'Building map, found inside the place itself.' }, href: '#jogo/silent-hill-2/mapas' },
+    { t: { pt: 'Blue Creek Apartments', en: 'Blue Creek Apartments' }, d: { pt: 'Mapa do prédio, achado dentro do próprio local.', en: 'Building map, found inside the place itself.' }, href: '#jogo/silent-hill-2/mapas' },
+    { t: { pt: 'Brookhaven Hospital', en: 'Brookhaven Hospital' }, d: { pt: 'Mapa do hospital, achado dentro do próprio local.', en: 'Hospital map, found inside the place itself.' }, href: '#jogo/silent-hill-2/mapas' },
+    { t: { pt: 'Toluca Prison', en: 'Toluca Prison' }, d: { pt: 'Mapa da prisão, achado dentro do próprio local.', en: 'Prison map, found inside the place itself.' }, href: '#jogo/silent-hill-2/mapas' },
+    { t: { pt: 'Labirinto (centro)', en: 'Labyrinth (center)' }, d: { pt: 'Começa como uma folha em branco que o James preenche à medida que explora.', en: 'Starts as a blank sheet that James fills in as he explores.' }, href: '#jogo/silent-hill-2/mapas' },
+    { t: { pt: 'Lakeview Hotel · jardim', en: 'Lakeview Hotel · garden' }, d: { pt: 'Mapa do jardim do hotel.', en: 'Hotel garden map.' }, href: '#jogo/silent-hill-2/mapas' },
+    { t: { pt: 'Lakeview Hotel · prédio principal', en: 'Lakeview Hotel · main building' }, d: { pt: 'Mapa do prédio principal do hotel.', en: 'Main building map of the hotel.' }, href: '#jogo/silent-hill-2/mapas' },
+    { t: { pt: 'Lakeview Hotel · subsolo e área de funcionários', en: 'Lakeview Hotel · basement and employee area' }, d: { pt: 'Mapa do subsolo e da área de funcionários do hotel.', en: 'Map of the hotel basement and employee area.' }, href: '#jogo/silent-hill-2/mapas' }
+  ],
+  bestiario: [
+    { id: 'lying-figure', tipo: 'criatura', nome: 'Lying Figure', img: '',
+      resumo: { pt: 'Humanoide preso em um casulo de carne, que cospe ácido.', en: 'A humanoid encased in a fleshy cocoon that spits acid.' },
+      info: [ { k: 'comportamento', itens: [ { pt: 'Rasteja ou cambaleia na sua direção.', en: 'It crawls or stumbles toward you.' }, { pt: 'Cospe ácido pelas aberturas do peito.', en: 'It sprays acid from chest vents.' }, { pt: 'A versão do Outro Mundo tem espinhos e solta uma nuvem de líquido venenoso quando morre.', en: 'The Otherworld version has spikes and releases a cloud of poisonous liquid when it dies.' } ] } ] },
+    { id: 'creeper', tipo: 'criatura', nome: 'Creeper', img: '',
+      resumo: { pt: 'Pequeno, rápido e parecido com um inseto.', en: 'Small, fast and insect-like.' },
+      info: [ { k: 'comportamento', itens: [ { pt: 'Tem casca segmentada e pernas finas.', en: 'It has a segmented shell and spindly legs.' }, { pt: 'Corre pelo chão.', en: 'It scuttles across the ground.' } ] } ] },
+    { id: 'mannequin', tipo: 'criatura', nome: 'Mannequin', img: '',
+      resumo: { pt: 'Criatura sem cabeça, feita de dois pares de pernas femininas coladas e enfaixadas.', en: 'A headless creature made of two pairs of fused female legs wrapped in bandages.' },
+      info: [ { k: 'comportamento', itens: [ { pt: 'Fica parada no escuro e não aciona o rádio.', en: 'It stays still in the dark and does not trigger the radio.' }, { pt: 'Uma variante mais rápida anda pelas paredes e pelo teto e cai sobre o jogador, e aparece mais adiante no jogo.', en: 'A faster variant crawls along walls and ceilings and drops on the player from above, appearing later in the game.' } ] } ] },
+    { id: 'bubble-head-nurse', tipo: 'criatura', nome: 'Bubble Head Nurse', img: '',
+      resumo: { pt: 'Figura de uniforme de enfermeira manchado de sangue, com a cabeça inchada e sem rosto.', en: 'A figure in a blood-stained nurse\'s uniform with a swollen, featureless head.' },
+      info: [ { k: 'comportamento', itens: [ { pt: 'Avança cambaleando e golpeia com um cano enferrujado ou uma faca.', en: 'It lurches forward, swinging a rusty pipe or knife.' } ] } ] },
+    { id: 'mandarin', tipo: 'criatura', nome: 'Mandarin', img: '',
+      resumo: { pt: 'Criatura magra e parecida com um inseto, que fica pendurada sob grades.', en: 'An emaciated, insect-like creature that hangs beneath grates.' },
+      info: [ { k: 'comportamento', itens: [ { pt: 'Fica sob pisos ou tetos de grade e estica braços longos para cima.', en: 'It hangs beneath grated floors or ceilings and reaches upward with long arms.' }, { pt: 'Segundo o comentário do criador, aparece só no Outro Mundo.', en: 'According to its creator\'s commentary, it appears only in the Otherworld.' } ] } ] },
+    { id: 'flesh-lip', tipo: 'criatura', nome: 'Flesh Lip', img: '', locais: ['Brookhaven Hospital'],
+      resumo: { pt: 'Chefe: criatura magra pendurada em uma estrutura de metal, com lábios inchados.', en: 'Boss: an emaciated creature hanging from a metal frame, with swollen lips.' },
+      info: [ { k: 'comportamento', itens: [ { pt: 'Balança para a frente para atacar.', en: 'It swings forward to attack.' }, { pt: 'Tem rosto sem traços e lábios inchados que tremem.', en: 'It has a featureless face and swollen, twitching lips.' } ] } ] },
+    { id: 'abstract-daddy', tipo: 'criatura', nome: 'Abstract Daddy', img: '',
+      resumo: { pt: 'Chefe: massa de carne presa a uma estrutura parecida com uma cama.', en: 'Boss: a fleshy mass bound to a bed-like frame.' },
+      info: [ { k: 'comportamento', itens: [ { pt: 'Formas humanas sem rosto, fundidas, formam o corpo.', en: 'Fused, faceless human forms make up its body.' }, { pt: 'Move-se em direção ao jogador com espasmos.', en: 'It moves toward the player with jerky spasms.' } ] } ] },
+    { id: 'pyramid-head', tipo: 'criatura', nome: 'Pyramid Head', img: '',
+      resumo: { pt: 'Chefe: figura imensa com roupa de carrasco e um grande capacete de pirâmide enferrujado.', en: 'Boss: a towering figure in an executioner\'s outfit with a large rusted pyramid helmet.' },
+      info: [ { k: 'comportamento', itens: [ { pt: 'Arrasta uma lâmina ou lança pesada pelo chão.', en: 'He drags a heavy blade or spear across the floor.' }, { pt: 'O Lakeview Hotel tem uma luta contra dois Pyramid Heads (troféu Obsolete).', en: 'The Lakeview Hotel has a fight against two Pyramid Heads (Obsolete trophy).' } ] } ] },
+    { id: 'mary-boss', tipo: 'criatura', nome: 'Mary', img: '',
+      resumo: { pt: 'Chefe final: versão deformada da Mary.', en: 'Final boss: a twisted version of Mary.' },
+      info: [ { k: 'comportamento', itens: [ { pt: 'Os movimentos alternam entre súplica e ataques rápidos.', en: 'Her movements shift between pleading and rapid attacks.' }, { pt: 'O final depende de como você jogou até aqui. Veja Comportamentos.', en: 'The ending depends on how you played up to here. See Behaviors.' } ] } ] }
+  ],
   personagens: [
     { id: 'james', nome: 'James Sunderland', funcao: { pt: 'Protagonista', en: 'Protagonist' }, img: '',
       resumo: { pt: 'O viúvo que recebe uma carta da esposa falecida, Mary, e vai a Silent Hill.', en: 'The widower who gets a letter from his late wife, Mary, and goes to Silent Hill.' },
@@ -117,9 +159,20 @@ JOGOS['silent-hill-2'] = {
     { id: 'mary', nome: 'Mary', funcao: { pt: 'Esposa do James', en: 'James\'s wife' }, img: '',
       resumo: { pt: 'A mulher cuja carta leva o James a Silent Hill.', en: 'The woman whose letter brings James to Silent Hill.' },
       tags: [ { pt: 'Carta e foto', en: 'Letter and photo' } ], descricao: { pt: 'A carta e a foto da Mary ficam no inventário. Examinar esses itens e ouvir a conversa dela no corredor do Lakeview Hotel entram na lógica dos finais.', en: 'Mary\'s letter and photo stay in the inventory. Examining those items and listening to her conversation in the Lakeview Hotel corridor feed the ending logic.' },
-      jogo: [ { rot: { pt: 'Papel', en: 'Role' }, v: { pt: 'Presente nas lembranças.', en: 'Present in memories.' } } ] }
+      jogo: [ { rot: { pt: 'Papel', en: 'Role' }, v: { pt: 'Presente nas lembranças.', en: 'Present in memories.' } } ] },
+    { id: 'laura', nome: 'Laura', funcao: { pt: 'Menina de Silent Hill', en: 'Girl in Silent Hill' }, img: '',
+      resumo: { pt: 'Uma menina que o James encontra e que conhecia a Mary.', en: 'A girl James meets who knew Mary.' },
+      tags: [ { pt: 'Lakeview Hotel', en: 'Lakeview Hotel' } ], descricao: { pt: 'Laura é uma criança que o James encontra em Silent Hill e que conheceu a Mary. O Laura\'s Letter é um dos memorandos do Lakeview Hotel.', en: 'Laura is a child James meets in Silent Hill who knew Mary. Laura\'s Letter is one of the Lakeview Hotel memos.' },
+      jogo: [ { rot: { pt: 'Papel', en: 'Role' }, v: { pt: 'Personagem encontrada na história.', en: 'Character met during the story.' } } ] }
   ],
-  equipamentos: [],
+  equipamentos: [
+    { cat: 'melee', nome: 'Wooden Plank', nota: { pt: 'Recebida automaticamente em uma cena, ao encontrar o primeiro monstro. Arma improvisada, com pregos.', en: 'Received automatically in a cutscene when meeting the first monster. An improvised weapon with nails.' } },
+    { cat: 'melee', nome: 'Steel Pipe', nota: { pt: 'Recebida automaticamente em uma cena, ao fugir de monstros na Katz St., no oeste de South Vale. Substitui a tábua; tem cerca de 90 cm.', en: 'Received automatically in a cutscene while escaping monsters on Katz St. in West South Vale. Replaces the plank; about 3 feet long.' } },
+    { cat: 'ranged', nome: 'Handgun', municao: 'Handgun Ammo', cap: 10, nota: { pt: 'Wood Side Apartments, dentro do carrinho de compras vermelho no apartamento 217. Pistola semiautomática leve: fácil de usar, mas com pouco poder de parada.', en: 'Wood Side Apartments, inside the red shopping cart in Apartment 217. A light semi-automatic pistol: easy to use but little stopping power.' } },
+    { cat: 'ranged', nome: 'Shotgun', municao: 'Shotgun Shells', cap: 6, nota: { pt: 'Brookhaven Hospital, no armário aberto do vestiário feminino do 2º andar. Espingarda de ação por bombeamento, com disparo amplo: forte, mas pouco prática.', en: 'Brookhaven Hospital, in the open locker in the 2F Women\'s Locker Room. Pump-action with a wide blast: powerful but not very handy.' } },
+    { cat: 'ranged', nome: 'Hunting Rifle', municao: 'Rifle Rounds', cap: 4, nota: { pt: 'Toluca Prison, no armário trancado da Armaria (exige a Armory Key). Rifle de longo alcance e grosso calibre: recarga lenta, mas cada tiro é forte.', en: 'Toluca Prison, in the locked cabinet in the Armory (requires the Armory Key). Long-range, high-caliber: slow to reload but each shot is powerful.' } },
+    { cat: 'melee', nome: 'Chainsaw', nota: { pt: 'Só no New Game+. Silent Hill Ranch, presa em uma pilha de troncos em frente à placa do rancho. Movida a gasolina, com poder de ataque extremamente alto. Vale o troféu Lumberjack.', en: 'New Game+ only. Silent Hill Ranch, stuck on a pile of logs opposite the ranch sign. Gas-powered with extremely high attack power. Worth the Lumberjack trophy.' } }
+  ],
   armaduras: [],
   perdiveis: [
     { cor: 'rose', onde: 'Início da partida',
@@ -132,13 +185,22 @@ JOGOS['silent-hill-2'] = {
         { cap: { pt: 'Por que importa', en: 'Why it matters' }, t: { pt: 'Passada essa parte da história, o troféu só volta em uma nova partida.', en: 'Once you move past that part of the story, the trophy only comes back in a new run.' } }
       ] },
     { cor: 'rose', onde: 'Wood Side Apartments',
-      t: { pt: 'Balões e o segredo do quarto 106', en: 'Balloons and the Room 106 secret' },
-      d: { pt: 'Dois bronzes que se perdem ao sair do prédio: acertar todos os balões e descobrir o segredo do quarto 106.', en: 'Two bronzes that are lost when you leave the building: shooting all the balloons and discovering the Room 106 secret.' },
-      trofeus: ['lets-not-party', 'all-seems-in-order'],
+      t: { pt: 'Let\'s NOT Party!: os balões', en: 'Let\'s NOT Party!: the balloons' },
+      d: { pt: 'Acerte todos os balões do Wood Side Apartments. O troféu se perde ao sair do prédio.', en: 'Shoot all the balloons in Wood Side Apartments. The trophy is lost when you leave the building.' },
+      trofeus: ['lets-not-party'],
       passos: [
-        { cap: { pt: 'Let\'s NOT Party!', en: 'Let\'s NOT Party!' }, t: { pt: 'Acerte todos os balões do Wood Side Apartments antes de sair do prédio.', en: 'Shoot all the balloons in Wood Side Apartments before you leave the building.' } },
-        { cap: { pt: 'All Seems in Order', en: 'All Seems in Order' }, t: { pt: 'Descubra o segredo do quarto 106 antes de seguir adiante.', en: 'Discover the secret of Room 106 before moving on.' } },
+        { cap: { pt: 'O que fazer', en: 'What to do' }, t: { pt: 'Acerte todos os balões do Wood Side Apartments antes de sair do prédio.', en: 'Shoot all the balloons in Wood Side Apartments before you leave the building.' } },
         { cap: { pt: 'Proteção', en: 'Safety net' }, t: { pt: 'Faça um save manual antes de sair do prédio. Se algo escapar, você recarrega esse save.', en: 'Make a manual save before leaving the building. If anything slips, reload that save.' } }
+      ] },
+    { cor: 'rose', onde: 'Oeste de South Vale · Jacks Inn',
+      t: { pt: 'All Seems in Order: o quarto 106', en: 'All Seems in Order: Room 106' },
+      d: { pt: 'O segredo do quarto 106 só pode ser descoberto na volta ao local, à noite, depois do Brookhaven Hospital.', en: 'The Room 106 secret can only be discovered when you return to the place at night, after Brookhaven Hospital.' },
+      trofeus: ['all-seems-in-order'],
+      passos: [
+        { cap: { pt: 'Quando', en: 'When' }, t: { pt: 'Depois de sair do Brookhaven Hospital, quando a história leva você de volta a essa área, à noite.', en: 'After leaving Brookhaven Hospital, when the story takes you back to this area at night.' } },
+        { cap: { pt: 'O que fazer', en: 'What to do' }, t: { pt: 'Volte ao quarto 106 do Jacks Inn e interaja com o símbolo revelado atrás do papel de parede rasgado.', en: 'Go back to Room 106 at Jacks Inn and interact with the symbol revealed behind the torn wallpaper.' } },
+        { cap: { pt: 'Por que importa', en: 'Why it matters' }, t: { pt: 'Na primeira visita ao quarto não dá para pegar o troféu, e o guia de referência o descreve como perdível se você não voltar.', en: 'You cannot get the trophy on your first visit to the room, and the reference guide describes it as missable if you do not come back.' } },
+        { cap: { pt: 'Proteção', en: 'Safety net' }, t: { pt: 'Faça um save manual antes de sair dessa parte da história.', en: 'Make a manual save before leaving that part of the story.' } }
       ] },
     { cor: 'rose', onde: 'South Vale · Pete\'s Bowl-O-Rama',
       t: { pt: 'Leftovers: a pizza do boliche', en: 'Leftovers: the bowling-alley pizza' },
@@ -190,7 +252,7 @@ JOGOS['silent-hill-2'] = {
       trofeus: ['making-peace', 'vicious-circle', 'only-way-out', 'party-like-its-2001'],
       passos: [
         { cap: { pt: 'Antes de tudo', en: 'First of all' }, t: { pt: 'Faça um save manual perto do fim, antes do trecho final do jogo, e recarregue-o para ver os três finais da primeira partida.', en: 'Make a manual save near the end, before the final stretch of the game, and reload it to see the three first-run endings.' } },
-        { cap: { pt: 'Leave', en: 'Leave' }, t: { pt: 'Cure o James sempre que puder, escolha a Snake Coin, use a Rotten Apple no quebra-cabeça do espelho do Lakeview Hotel e passe pela porta com o Rust-Colored Egg. Ouça a conversa inteira com a Mary no corredor, passe o mínimo de tempo com a Maria e evite matar inimigos quando der.', en: 'Heal James whenever you can, pick the Snake Coin, use the Rotten Apple in the Lakeview Hotel mirror puzzle and go through the door with the Rust-Colored Egg. Listen to the full conversation with Mary in the corridor, spend as little time with Maria as possible and avoid killing enemies when you can.' }, sub: [ { pt: 'Os guias divergem sobre examinar a foto e a carta da Mary: alguns mandam examinar de vez em quando, outros mandam evitar. Se o final não vier, recarregue o save e teste o outro caminho.', en: 'Guides disagree about examining Mary\'s photo and letter: some say to examine them now and then, others say to avoid them. If the ending does not come, reload your save and try the other way.' } ] },
+        { cap: { pt: 'Leave', en: 'Leave' }, t: { pt: 'Cure o James sempre que puder, escolha a Snake Coin, use a Rotten Apple no quebra-cabeça do espelho do Lakeview Hotel e passe pela porta com o Rust-Colored Egg. Ouça a conversa inteira com a Mary no corredor, passe o mínimo de tempo com a Maria, não use a Angela\'s Knife no inventário e evite matar inimigos quando der.', en: 'Heal James whenever you can, pick the Snake Coin, use the Rotten Apple in the Lakeview Hotel mirror puzzle and go through the door with the Rust-Colored Egg. Listen to the full conversation with Mary in the corridor, spend as little time with Maria as possible, do not use Angela\'s Knife in the inventory and avoid killing enemies when you can.' }, sub: [ { pt: 'Os guias divergem sobre examinar a foto e a carta da Mary: alguns mandam examinar de vez em quando, outros mandam evitar. Se o final não vier, recarregue o save e teste o outro caminho.', en: 'Guides disagree about examining Mary\'s photo and letter: some say to examine them now and then, others say to avoid them. If the ending does not come, reload your save and try the other way.' } ] },
         { cap: { pt: 'In Water', en: 'In Water' }, t: { pt: 'Jogue agressivo e deixe o James com pouca vida por bastante tempo. Escolha a Man Coin, use a Rotten Apple no espelho, passe pela porta com o Rust-Colored Egg e ouça a conversa inteira com a Mary no corredor. Interaja várias vezes com a Angela\'s Knife no inventário e passe o mínimo de tempo com a Maria.', en: 'Play aggressively and leave James at low health for long stretches. Pick the Man Coin, use the Rotten Apple on the mirror, go through the door with the Rust-Colored Egg and listen to the full conversation with Mary in the corridor. Interact with Angela\'s Knife in your inventory several times and spend as little time with Maria as possible.' } },
         { cap: { pt: 'Maria', en: 'Maria' }, t: { pt: 'Fique com a Maria e proteja-a para ela levar o mínimo de dano. Escolha a Woman Coin, use a Ripe Apple no espelho e passe pela porta com o Scarlet Egg. Veja como ela está no hospital e no Labirinto, e ouça as conversas opcionais com ela no oeste de South Vale. Não examine a foto e a carta da Mary nem ouça a conversa do corredor.', en: 'Stay with Maria and protect her so she takes minimal damage. Pick the Woman Coin, use the Ripe Apple on the mirror and go through the door with the Scarlet Egg. Check on her in the hospital and in the Labyrinth, and listen to her optional conversations in West South Vale. Do not examine Mary\'s photo and letter or listen to the corridor conversation.' } },
         { cap: { pt: 'Party Like It\'s 2001', en: 'Party Like It\'s 2001' }, t: { pt: 'Confira o contador do troféu depois de cada final: houve relatos de ele travar em 4 de 5. Os itens e passos do Rebirth, Dog e UFO estão no roteiro (Etapa 2).', en: 'Check the trophy tracker after each ending: there were reports of it stalling at 4 out of 5. The Rebirth, Dog and UFO items and steps are in the roadmap (Step 2).' } }
@@ -211,11 +273,358 @@ JOGOS['silent-hill-2'] = {
       t: { pt: 'Guia do Silent Hill 2 criado', en: 'Silent Hill 2 guide created' },
       d: { pt: 'A base do guia está no ar: visão geral, roteiro em 3 etapas, perdíveis e os 44 troféus.', en: 'The base of the guide is up: overview, a 3-step roadmap, missables and the 44 trophies.' },
       legCapa: { pt: '', en: '' },
-      corpo: [ { h: { pt: 'O que já existe', en: 'What already exists' } }, { ul: [ { pt: 'Visão geral e jogabilidade.', en: 'Overview and gameplay.' }, { pt: 'Roteiro em três etapas e perdíveis.', en: 'Three-step roadmap and missables.' }, { pt: 'Lista dos 44 troféus e seis personagens.', en: 'The 44-trophy list and six characters.' } ] } ] }
+      corpo: [ { h: { pt: 'O que já existe', en: 'What already exists' } }, { ul: [ { pt: 'Visão geral e jogabilidade.', en: 'Overview and gameplay.' }, { pt: 'Roteiro em três etapas e perdíveis.', en: 'Three-step roadmap and missables.' }, { pt: 'Lista dos 44 troféus e seis personagens.', en: 'The 44-trophy list and six characters.' } ] } ] },
+    { id: 'paginas-novas', badge: 'novo', data: '2026-12-01', img: '',
+      t: { pt: 'Novas páginas no guia do Silent Hill 2', en: 'New pages in the Silent Hill 2 guide' },
+      d: { pt: 'Entraram Finais, Enigmas, Bestiário, Armas, Mapas, Segredos, Documentos, Rádio e outras páginas.', en: 'Endings, Puzzles, Bestiary, Weapons, Maps, Secrets, Documents, Radio and other pages were added.' },
+      legCapa: { pt: '', en: '' },
+      corpo: [ { h: { pt: 'O que entrou', en: 'What was added' } }, { ul: [ { pt: 'Finais (os 8, com o passo a passo), Enigmas, New Game+ e Comportamentos.', en: 'Endings (all 8, with steps), Puzzles, New Game+ and Behaviors.' }, { pt: 'Bestiário, Armas, Mapas, Personagens e Curiosidades.', en: 'Bestiary, Weapons, Maps, Characters and Trivia.' }, { pt: 'Segredos, Documentos, Simbolismo, Teorias, Rádio, Rabiscos e Comparações.', en: 'Secrets, Documents, Symbolism, Theories, Radio, Scribbles and Comparisons.' } ] } ] }
+  ],
+  comparacoes: [
+    { h: { pt: 'Remake × original', en: 'Remake vs original' } },
+    { p: { pt: 'O <strong>Silent Hill 2</strong> original saiu em 2001, no PS2, pela Konami. O remake de 2024 foi feito pela <strong>Bloober Team</strong> e reconstrói o jogo do zero: a história e o clima são os mesmos, o que muda é a forma de jogar e de explorar.', en: 'The original <strong>Silent Hill 2</strong> came out in 2001 on PS2, from Konami. The 2024 remake was made by <strong>Bloober Team</strong> and rebuilds the game from scratch: the story and mood are the same, what changes is how you play and explore.' } },
+    { h: { pt: 'O que mudou', en: 'What changed' } },
+    { ul: [ { pt: '<strong>Visual:</strong> tudo refeito do zero, com gráficos modernos.', en: '<strong>Visuals:</strong> everything rebuilt from the ground up with modern graphics.' }, { pt: '<strong>Câmera:</strong> as câmeras fixas deram lugar a uma câmera em terceira pessoa, atrás do ombro.', en: '<strong>Camera:</strong> fixed cameras gave way to a third-person, over-the-shoulder camera.' }, { pt: '<strong>Combate:</strong> o James ganhou ações novas, como desviar de ataques corpo a corpo e mirar com a arma.', en: '<strong>Combat:</strong> James gained new actions, such as dodging melee attacks and aiming his weapon.' }, { pt: '<strong>Inimigos:</strong> os ataques ficaram mais variados, e os encontros foram trocados e colocados em outros lugares.', en: '<strong>Enemies:</strong> attacks are more varied, and encounters were swapped and moved to other places.' }, { pt: '<strong>Enigmas:</strong> alguns do original foram alterados e vários são novos. A dificuldade dos enigmas é separada da dificuldade de combate.', en: '<strong>Puzzles:</strong> some from the original were changed and several are new. Puzzle difficulty is separate from combat difficulty.' }, { pt: '<strong>Cidade:</strong> foi expandida com áreas novas, e prédios que eram inacessíveis agora podem ser explorados. Lugares como o Wood Side Apartments e o Blue Creek Apartments têm layouts bem redesenhados.', en: '<strong>Town:</strong> it was expanded with new areas, and buildings that were closed off can now be explored. Places like Wood Side Apartments and Blue Creek Apartments have heavily redesigned layouts.' }, { pt: '<strong>Elenco:</strong> Luke Roberts faz o James e Salóme Gunnarsdóttir faz a Mary e a Maria, com captura de performance.', en: '<strong>Cast:</strong> Luke Roberts plays James and Salóme Gunnarsdóttir plays Mary and Maria, with performance capture.' }, { pt: '<strong>Música:</strong> a trilha original foi refeita, com faixas novas, e o compositor Akira Yamaoka voltou.', en: '<strong>Music:</strong> the original soundtrack was remade, with new tracks, and composer Akira Yamaoka returned.' }, { pt: '<strong>Diálogos:</strong> alguns trechos mudaram para dar mais nuance às cenas, segundo o diretor criativo Mateusz Lenart.', en: '<strong>Dialogue:</strong> some lines changed to add nuance to scenes, according to creative director Mateusz Lenart.' }, { pt: '<strong>Interface:</strong> cada elemento pode ser ligado ou desligado, e há um filtro opcional para um visual mais próximo do original.', en: '<strong>Interface:</strong> every element can be toggled, and an optional filter gives a look closer to the original.' }, { pt: '<strong>Rádio:</strong> o chiado não mostra mais de que lado os inimigos vêm. Veja a página Rádio.', en: '<strong>Radio:</strong> the static no longer shows which side enemies come from. See the Radio page.' }, { pt: '<strong>Finais:</strong> são oito, contra os seis do original: os dois novos são Bliss e Stillness. Veja a página Finais.', en: '<strong>Endings:</strong> there are eight, against the original six: the two new ones are Bliss and Stillness. See the Endings page.' }, { pt: '<strong>Duração:</strong> antes do lançamento, falava-se em cerca de 16 a 18 horas por partida, contra 8 a 10 do original.', en: '<strong>Length:</strong> before launch, a run was reported at about 16 to 18 hours, against 8 to 10 for the original.' } ] },
+    { h: { pt: 'O que continua igual', en: 'What stays the same' } },
+    { p: { pt: 'A história de James, Mary, Maria, Angela, Eddie e Laura, a cidade coberta de névoa, o Pyramid Head e o tom do jogo seguem os do original.', en: 'The story of James, Mary, Maria, Angela, Eddie and Laura, the fog-covered town, Pyramid Head and the tone of the game follow the original.' } },
+    { destaque: { pt: 'Estas informações vêm de anúncios e matérias da época do lançamento. Os números, como a duração, variam de jogador para jogador: confira jogando.', en: 'This comes from announcements and articles from around launch. Numbers, like length, vary by player: check them by playing.' } }
+  ],
+  ngmais: [
+    { h: { pt: 'Como liberar', en: 'How to unlock' } },
+    { p: { pt: 'Termine uma partida e libere pelo menos um final. No menu principal, escolha <strong>Novo Jogo</strong> e troque o <strong>Modo de jogo</strong> de Padrão para <strong>New Game+</strong>. O próprio jogo descreve o modo como acesso a itens adicionais, modos gráficos e finais.', en: 'Finish a run and unlock at least one ending. On the main menu, choose <strong>New Game</strong> and switch the <strong>Game Mode</strong> from Default to <strong>New Game+</strong>. The game itself describes the mode as access to additional items, graphic modes and endings.' } },
+    { h: { pt: 'O que não passa para a nova partida', en: 'What does not carry over' } },
+    { ul: [ { pt: 'Armas e recursos: você começa do zero.', en: 'Weapons and resources: you start fresh.' }, { pt: 'Coletáveis: memorandos, vislumbres e fotos estranhas precisam ser achados de novo na mesma partida para valer os troféus.', en: 'Collectibles: memos, glimpses and strange photos must be found again in the same run for their trophies.' } ] },
+    { h: { pt: 'O que o New Game+ traz', en: 'What New Game+ adds' } },
+    { ul: [ { pt: '<strong>Motosserra:</strong> fica no Silent Hill Ranch, presa em uma pilha de troncos em frente à placa do rancho. Vale o troféu Lumberjack.', en: '<strong>Chainsaw:</strong> at Silent Hill Ranch, stuck in a pile of logs opposite the ranch sign. Worth the Lumberjack trophy.' }, { pt: '<strong>Itens dos finais Rebirth, Dog e UFO:</strong> Crimson Ceremony, White Chrism, Obsidian Goblet, Lost Memories, as duas metades da Broken Key e a Blue Gem. Veja a página Finais.', en: '<strong>Items for the Rebirth, Dog and UFO endings:</strong> Crimson Ceremony, White Chrism, Obsidian Goblet, Lost Memories, the two halves of the Broken Key and the Blue Gem. See the Endings page.' }, { pt: '<strong>Itens dos finais novos:</strong> um cofre do Pete\'s Bowl-O-Rama e um baú no jardim do Brookhaven Hospital (Bliss) e a Key of Sorrow (Stillness).', en: '<strong>Items for the new endings:</strong> a safe at Pete\'s Bowl-O-Rama and a chest in the Brookhaven Hospital garden (Bliss) and the Key of Sorrow (Stillness).' }, { pt: '<strong>Extras:</strong> modos gráficos, filtros e máscaras (como a da Mira, a cachorra, e uma de caixa de pizza do Pyramid Head).', en: '<strong>Extras:</strong> graphic modes, filters and masks (like the Mira the Dog mask and a Pyramid Head pizza box mask).' } ] },
+    { h: { pt: 'Troféus', en: 'Trophies' } },
+    { ul: [ { pt: 'Só saem no New Game+: Lumberjack, Defy Even Death (Rebirth), The Goodest Boi (Dog), Tinfoil Hat (UFO) e I Saw That Town (terminar o New Game+).', en: 'Only in New Game+: Lumberjack, Defy Even Death (Rebirth), The Goodest Boi (Dog), Tinfoil Hat (UFO) and I Saw That Town (finish New Game+).' }, { pt: 'Fáceis de juntar aqui: Radio Silence, As Close as You Like e Faster Than Fog.', en: 'Easy to combine here: Radio Silence, As Close as You Like and Faster Than Fog.' } ] },
+    { ir: 'roteiro', t: { pt: 'Ver o roteiro em 3 etapas →', en: 'See the 3-step roadmap →' } },
+    { ir: 'finais', t: { pt: 'Ver todos os finais →', en: 'See all endings →' } }
+  ],
+  documentos: [
+    { h: { pt: 'Memorandos (Memos)', en: 'Memos' } },
+    { p: { pt: 'O jogo tem <strong>68 memorandos</strong>. Eles não têm marcação no mapa nem pista no cenário: você acha explorando. No inventário, a aba Memos agrupa o que você já pegou pelo local onde foi encontrado. Pegar todos, na mesma partida, vale o troféu <strong>Archivist</strong>.', en: 'The game has <strong>68 memos</strong>. They have no map markers or cues in the environment: you find them by exploring. In the inventory, the Memos tab groups what you have collected by where you found it. Collecting all of them in the same run earns the <strong>Archivist</strong> trophy.' } },
+    { h: { pt: 'Quantos há em cada lugar', en: 'How many in each place' } },
+    { ul: [ { pt: 'Leste de South Vale: 18', en: 'East South Vale: 18' }, { pt: 'Wood Side Apartments: 3', en: 'Wood Side Apartments: 3' }, { pt: 'Oeste de South Vale: 3', en: 'West South Vale: 3' }, { pt: 'Brookhaven Hospital: 24', en: 'Brookhaven Hospital: 24' }, { pt: 'Toluca Prison: 9', en: 'Toluca Prison: 9' }, { pt: 'Lakeview Hotel: 11', en: 'Lakeview Hotel: 11' } ] },
+    { h: { pt: 'Alguns exemplos', en: 'Some examples' } },
+    { ul: [ { pt: 'Flower Shop Message e Old Map: leste de South Vale.', en: 'Flower Shop Message and Old Map: East South Vale.' }, { pt: 'Reception Desk Note: oeste de South Vale.', en: 'Reception Desk Note: West South Vale.' }, { pt: 'Administration Note: Wood Side Apartments.', en: 'Administration Note: Wood Side Apartments.' }, { pt: 'Key Locker Note e The Procedure: Brookhaven Hospital.', en: 'Key Locker Note and The Procedure: Brookhaven Hospital.' }, { pt: 'Gun Cabinet Notice, Guard\'s Letter, Prisoner\'s Letter e Confession: Toluca Prison.', en: 'Gun Cabinet Notice, Guard\'s Letter, Prisoner\'s Letter and Confession: Toluca Prison.' }, { pt: 'Laura\'s Letter: Lakeview Hotel.', en: 'Laura\'s Letter: Lakeview Hotel.' } ] },
+    { h: { pt: 'Documentos do inventário', en: 'Inventory documents' } },
+    { p: { pt: 'Além dos memorandos, o James guarda objetos pessoais que o jogo acompanha: a <strong>carta da Mary</strong> (Mary\'s Letter), a <strong>foto da Mary</strong> (Mary\'s Photo) e o <strong>lenço</strong> (Handkerchief). Quantas vezes você os examina pesa nos finais.', en: 'Besides memos, James carries personal items that the game keeps track of: <strong>Mary\'s Letter</strong>, <strong>Mary\'s Photo</strong> and the <strong>Handkerchief</strong>. How often you examine them weighs on the endings.' } },
+    { ir: 'comportamentos', t: { pt: 'Ver Comportamentos →', en: 'See Behaviors →' } }
+  ],
+  simbolismo: [
+    { destaque: { pt: '<strong>Spoilers.</strong> Esta página fala da história do jogo.', en: '<strong>Spoilers.</strong> This page discusses the story of the game.' } },
+    { destaque: { pt: 'O que está aqui são <strong>leituras e interpretações</strong> comuns entre fãs e críticos. O jogo quase nunca confirma o significado dos símbolos.', en: 'What is here are <strong>readings and interpretations</strong> common among fans and critics. The game almost never confirms what its symbols mean.' } },
+    { h: { pt: 'A cidade como espelho', en: 'The town as a mirror' } },
+    { p: { pt: 'Silent Hill é lida como um lugar que responde à culpa de quem entra nele. Por isso cada pessoa encontra monstros e lugares diferentes, e a névoa e o ferrugem cobrem tudo. O que o James vê diz mais sobre ele do que sobre a cidade.', en: 'Silent Hill is read as a place that answers the guilt of whoever enters it. That is why each person meets different monsters and places, and fog and rust cover everything. What James sees says more about him than about the town.' } },
+    { h: { pt: 'Criaturas', en: 'Creatures' } },
+    { ul: [ { pt: '<strong>Pyramid Head:</strong> costuma ser lido como o carrasco que o James espera, uma forma de punição que ele acha que merece.', en: '<strong>Pyramid Head:</strong> usually read as the executioner James expects, a punishment he feels he deserves.' }, { pt: '<strong>Abstract Daddy:</strong> ligado à Angela e ao que ela viveu dentro de casa. Ele é visto como o pai dela transformado em monstro.', en: '<strong>Abstract Daddy:</strong> tied to Angela and what she lived through at home. He is seen as her father turned into a monster.' }, { pt: '<strong>Lying Figure:</strong> o corpo preso e contorcido é lido como dor e confinamento, ecoando o sofrimento de uma pessoa doente em uma cama.', en: '<strong>Lying Figure:</strong> the bound, twisted body is read as pain and confinement, echoing the suffering of a sick person in bed.' }, { pt: '<strong>Mannequin e Bubble Head Nurse:</strong> corpos femininos distorcidos que muitos leem como a frustração e o desejo reprimidos do James.', en: '<strong>Mannequin and Bubble Head Nurse:</strong> distorted female bodies that many read as James\'s frustration and repressed desire.' } ] },
+    { h: { pt: 'Mary e Maria', en: 'Mary and Maria' } },
+    { p: { pt: 'Maria aparece como uma versão mais ousada e saudável da Mary, que o James conheceu doente. Muitos leem a Maria como a mulher que ele gostaria que a Mary tivesse sido e o convite do jogo para que ele fuja da verdade.', en: 'Maria appears as a bolder, healthier version of Mary, whom James knew sick. Many read Maria as the woman he wishes Mary had been and the game\'s invitation for him to run from the truth.' } },
+    { h: { pt: 'Objetos e detalhes', en: 'Objects and details' } },
+    { ul: [ { pt: '<strong>Rádio:</strong> o chiado como uma voz de aviso que o James não consegue desligar da cabeça. Veja a página Rádio.', en: '<strong>Radio:</strong> the static as a warning voice James cannot switch off in his head. See the Radio page.' }, { pt: '<strong>Espelhos:</strong> o enigma do espelho do Lakeview Hotel pede uma maçã, e a escolha pesa no final. Veja Enigmas e Finais.', en: '<strong>Mirrors:</strong> the Lakeview Hotel mirror puzzle asks for an apple, and the choice weighs on the ending. See Puzzles and Endings.' }, { pt: '<strong>Cadáveres:</strong> muitos corpos pelo caminho se parecem com o James ou vestem a jaqueta dele. Veja Segredos.', en: '<strong>Corpses:</strong> many bodies along the way look like James or wear his jacket. See Secrets.' } ] },
+    { ir: 'teorias', t: { pt: 'Ver Teorias →', en: 'See Theories →' } }
+  ],
+  teorias: [
+    { destaque: { pt: '<strong>Spoilers.</strong> Esta página fala da história do jogo.', en: '<strong>Spoilers.</strong> This page discusses the story of the game.' } },
+    { destaque: { pt: '<strong>Teorias não são fatos.</strong> São explicações que a comunidade propôs para o que o jogo deixa em aberto.', en: '<strong>Theories are not facts.</strong> They are explanations the community proposed for what the game leaves open.' } },
+    { h: { pt: 'Silent Hill é um purgatório', en: 'Silent Hill is purgatory' } },
+    { p: { pt: 'Segundo essa teoria, as pessoas que chegam à cidade estão presas entre a vida e a morte, cada uma com seu castigo. Ela se apoia nos cadáveres que se parecem com o James e nas mensagens ocultas que mencionam tempo e repetição. Veja Segredos.', en: 'According to this theory, people who reach the town are stuck between life and death, each with a punishment of their own. It leans on the corpses that look like James and the hidden messages about time and repetition. See Secrets.' } },
+    { h: { pt: 'A cidade é a mente do James', en: 'The town is James\'s mind' } },
+    { p: { pt: 'Aqui os monstros e lugares são projeções dele. A Maria seria uma criação do próprio James, e a carta, algo que ele escreveu ou imaginou. O jogo não confirma nem nega isso.', en: 'Here the monsters and places are projections of him. Maria would be James\'s own creation, and the letter something he wrote or imagined. The game neither confirms nor denies this.' } },
+    { h: { pt: 'Os finais como a mesma história', en: 'The endings as one story' } },
+    { p: { pt: 'Alguns jogadores leem os finais como respostas ao mesmo ponto: aceitar a verdade (Leave), fugir dela (Maria) ou desistir (In Water). Os finais de brincadeira, Dog e UFO, ficam fora dessa leitura.', en: 'Some players read the endings as answers to the same point: accepting the truth (Leave), running from it (Maria) or giving up (In Water). The joke endings, Dog and UFO, sit outside that reading.' } },
+    { h: { pt: 'As mensagens ocultas do remake', en: 'The remake\'s hidden messages' } },
+    { p: { pt: 'As mensagens decodificadas por jogadores (como "why did you do it James?" em uma TV) alimentam a ideia de que a cidade acusa o James o tempo todo. Veja Segredos.', en: 'Messages decoded by players (such as "why did you do it James?" on a TV) feed the idea that the town accuses James constantly. See Secrets.' } },
+    { ir: 'simbolismo', t: { pt: 'Ver Simbolismo →', en: 'See Symbolism →' } }
+  ],
+  radio: [
+    { h: { pt: 'Para que serve', en: 'What it is for' } },
+    { p: { pt: 'O James encontra um rádio no começo do jogo. Ele <strong>chia quando há inimigos por perto</strong> e, de vez em quando, capta transmissões. É útil na névoa e antes de abrir portas.', en: 'James finds a radio at the start of the game. It <strong>hisses when enemies are nearby</strong> and now and then picks up transmissions. It is useful in the fog and before opening doors.' } },
+    { h: { pt: 'O que mudou no remake', en: 'What changed in the remake' } },
+    { ul: [ { pt: 'O chiado <strong>não mostra de que lado</strong> os inimigos vêm, ao contrário do original.', en: 'The static <strong>does not show which side</strong> enemies come from, unlike the original.' }, { pt: 'Com a câmera atrás do ombro, as ameaças ficam mais fáceis de ver, então o rádio pesa menos.', en: 'With the over-the-shoulder camera, threats are easier to see, so the radio matters less.' }, { pt: 'O Mannequin parado no escuro não aciona o rádio.', en: 'The Mannequin standing still in the dark does not trigger the radio.' } ] },
+    { h: { pt: 'Como desligar', en: 'How to turn it off' } },
+    { ul: [ { pt: 'Abra o rádio na aba de itens do inventário e interaja com ele.', en: 'Open the radio in the inventory item tab and interact with it.' }, { pt: 'Para o troféu <strong>Radio Silence</strong>, desligue logo depois de pegar o rádio e termine o jogo assim.', en: 'For the <strong>Radio Silence</strong> trophy, turn it off right after getting it and finish the game that way.' } ] },
+    { h: { pt: 'Acessibilidade', en: 'Accessibility' } },
+    { p: { pt: 'Em Pausa, Acessibilidade, Áudio, ligue o <strong>Indicador de estado do rádio</strong> para ver o chiado na tela. Ajuda quem tem dificuldade de ouvir ou joga em silêncio.', en: 'In Pause, Accessibility, Audio, turn on the <strong>Radio State Indicator</strong> to see the static on screen. It helps players who are hard of hearing or playing quietly.' } },
+    { destaque: { pt: 'No original, desligar o rádio só deixava o jogo mais difícil e não tinha troféu. Os guias que li não dizem explicitamente se desligar o rádio no remake corta os avisos de inimigos; teste no seu jogo.', en: 'In the original, turning the radio off only made the game harder and had no trophy. The guides I read do not explicitly say whether turning the radio off in the remake cuts enemy warnings; test it in your game.' } },
+    { ir: 'perdiveis', t: { pt: 'Ver o card de estilo de jogo nos Perdíveis →', en: 'See the play-style card in Missables →' } }
+  ],
+  rabiscos: [
+    { destaque: { pt: '<strong>Rabiscos aqui significa as marcações e anotações à mão do James</strong>: o que ele desenha nos mapas e o que fica registrado como nota. Se você queria dizer outra coisa, é só avisar.', en: '<strong>Scribbles here means James\'s hand-drawn marks and notes</strong>: what he draws on maps and what gets recorded as a note. If you meant something else, just say so.' } },
+    { h: { pt: 'Os mapas do James', en: 'James\'s maps' } },
+    { ul: [ { pt: 'Cada área tem um mapa, quase sempre achado dentro do próprio lugar, em itens como quadros de aviso, revistas e murais.', en: 'Each area has a map, almost always found inside the place itself, on things like notice boards, magazines and bulletin boards.' }, { pt: 'Os dois mapas externos de South Vale vêm de uma cena que não pode ser pulada, depois que o James pega a chave da loja de autopeças.', en: 'The two outdoor South Vale maps come from an unskippable cutscene after James gets the Auto Parts key.' }, { pt: 'O mapa do Labirinto começa como uma <strong>folha em branco</strong>, que o James vai preenchendo à medida que explora.', en: 'The Labyrinth map starts as a <strong>blank sheet</strong>, which James fills in as he explores.' } ] },
+    { h: { pt: 'Marcas no mapa', en: 'Marks on the map' } },
+    { p: { pt: 'No original, o James marcava o mapa em vermelho: linhas contínuas para portas trancadas, setas para portas abertas, linhas onduladas para passagens bloqueadas, quadrados para pontos de save e símbolos para pontos de interesse. O remake mantém a ideia de um mapa anotado pelo James, mas confira no jogo se as formas são as mesmas.', en: 'In the original, James marked the map in red: solid lines for locked doors, arrows for unlocked doors, squiggly lines for blocked paths, squares for save points and symbols for points of interest. The remake keeps the idea of a map annotated by James, but check in the game whether the shapes are the same.' } },
+    { h: { pt: 'Anotações escritas', en: 'Written notes' } },
+    { ul: [ { pt: 'O James registra documentos e anotações importantes no inventário, incluindo charadas de enigmas. Os códigos achados ficam salvos ali. Veja Documentos.', en: 'James records important documents and notes in the inventory, including puzzle riddles. Codes you find stay saved there. See Documents.' }, { pt: 'Há mapas e anotações como objetos do cenário, como o mapa manchado de sangue no Neely\'s Bar. Veja Segredos.', en: 'There are maps and notes as scene objects, like the bloodstained map at Neely\'s Bar. See Secrets.' } ] },
+    { ir: 'mapas', t: { pt: 'Ver Mapas →', en: 'See Maps →' } }
+  ],
+  comportamentos: [
+    { p: { pt: 'O jogo <strong>não oferece escolhas na tela</strong>. O final depende de como você joga e do que faz, e tudo isso é contado em segundo plano. Estes são os comportamentos que os guias apontam como relevantes.', en: 'The game <strong>offers no on-screen choices</strong>. The ending depends on how you play and what you do, and it is all tracked in the background. These are the behaviors that guides point out as relevant.' } },
+    { h: { pt: 'O que o jogo acompanha', en: 'What the game tracks' } },
+    { ul: [ { pt: '<strong>Saúde do James:</strong> curar-se sempre que possível ou deixá-lo ferido por muito tempo.', en: '<strong>James\'s health:</strong> healing whenever possible or leaving him hurt for long stretches.' }, { pt: '<strong>A Maria:</strong> ver como ela está no Brookhaven Hospital e no Labirinto, e se ela leva dano quando está com você.', en: '<strong>Maria:</strong> checking on her at Brookhaven Hospital and in the Labyrinth, and whether she takes damage while with you.' }, { pt: '<strong>A moeda:</strong> qual moeda você escolhe como solução do enigma das moedas.', en: '<strong>The coin:</strong> which coin you pick as the coin puzzle solution.' }, { pt: '<strong>Itens do inventário:</strong> quantas vezes você interage com a Angela\'s Knife, a foto da Mary, a carta da Mary e o lenço.', en: '<strong>Inventory items:</strong> how often you interact with Angela\'s Knife, Mary\'s Photo, Mary\'s Letter and the Handkerchief.' }, { pt: '<strong>A conversa do leito:</strong> se você ouve a conversa inteira antes do chefe final.', en: '<strong>The sickbed conversation:</strong> whether you listen to all of it before the final boss.' } ] },
+    { h: { pt: 'Como isso aponta para cada final', en: 'How that points to each ending' } },
+    { ul: [ { pt: '<strong>Leave:</strong> curar o James, Snake Coin, ouvir a conversa inteira, evitar a carta, a foto, o lenço, a faca e a Maria.', en: '<strong>Leave:</strong> heal James, Snake Coin, listen to the whole conversation, avoid the letter, photo, handkerchief, knife and Maria.' }, { pt: '<strong>Maria:</strong> o oposto do Leave: ver como ela está, protegê-la, Woman Coin, pular a conversa inteira, evitar a carta e a foto.', en: '<strong>Maria:</strong> the opposite of Leave: check on her, protect her, Woman Coin, skip the whole conversation, avoid the letter and photo.' }, { pt: '<strong>In Water:</strong> não se curar, Man Coin, usar a Angela\'s Knife várias vezes, ouvir a conversa inteira, evitar a carta, a foto e a Maria.', en: '<strong>In Water:</strong> do not heal, Man Coin, use Angela\'s Knife repeatedly, listen to the whole conversation, avoid the letter, photo and Maria.' } ] },
+    { destaque: { pt: 'Os guias divergem em alguns pontos (como examinar a foto e a carta da Mary no final Leave). Faça um save manual antes do trecho final e teste os caminhos.', en: 'Guides disagree on some points (like examining Mary\'s photo and letter in the Leave ending). Make a manual save before the final stretch and test the paths.' } },
+    { ir: 'finais', t: { pt: 'Ver todos os finais →', en: 'See all endings →' } }
+  ],
+  enigmas: [
+    { id: 'leste-south-vale', setor: '', img: '',
+      t: { pt: 'Leste de South Vale', en: 'East South Vale' },
+      d: { pt: 'Dois enigmas: o teclado do Grand Market e a jukebox do Neely\'s Bar.', en: 'Two puzzles: the Grand Market keypad and the Neely\'s Bar jukebox.' },
+      legCapa: { pt: '', en: '' },
+      corpo: [
+        { destaque: { pt: 'Em vários enigmas a resposta muda conforme a dificuldade de enigmas escolhida, por isso aqui está o <strong>que fazer</strong>, não as respostas. Os memorandos com as pistas ficam salvos no inventário.', en: 'In several puzzles the answer changes with the puzzle difficulty you picked, so what is here is <strong>what to do</strong>, not the answers. Memos with the clues stay saved in your inventory.' } },
+        { h: { pt: 'Grand Market Keypad', en: 'Grand Market Keypad' } },
+        { p: { pt: 'Um teclado trancando a porta dos fundos. A pista vem de um bilhete achado perto de uma carreta, na Sanders St. <em>(opcional)</em>', en: 'A keypad locking the back door. The clue comes from a note found near a semi-truck on Sanders St. <em>(optional)</em>' } },
+        { h: { pt: 'Neely\'s Bar Jukebox', en: 'Neely\'s Bar Jukebox' } },
+        { p: { pt: 'Junte uma moeda, um disco quebrado, cola e um botão que falta. Depois mexa nas partes mecânicas da jukebox, coloque o disco consertado e toque-o.', en: 'Gather a coin, a broken record, glue and a missing button. Then work the jukebox\'s mechanical parts, insert the repaired record and play it.' } }
+      ] },
+    { id: 'wood-side', setor: '', img: '',
+      t: { pt: 'Wood Side Apartments', en: 'Wood Side Apartments' },
+      d: { pt: 'O cofre do quarto 206 e o armário das moedas.', en: 'The Room 206 safe and the coin cabinet.' },
+      legCapa: { pt: '', en: '' },
+      corpo: [
+        { h: { pt: 'Room 206 Safe', en: 'Room 206 Safe' } },
+        { p: { pt: 'Uma tranca de combinação. As pistas vêm de um poema atrás do cofre e de três desenhos no quarto.', en: 'A combination lock. Clues come from a poem behind the safe and three drawings in the room.' } },
+        { h: { pt: 'Coin Cabinet', en: 'Coin Cabinet' } },
+        { p: { pt: 'Junte três moedas espalhadas pelo prédio (uma exige desentupir um duto) e coloque-as em uma grade seguindo os poemas, virando-as quando preciso.', en: 'Collect three coins around the building (one requires clearing a clogged chute) and place them on a grid following the poems, flipping them as needed.' } }
+      ] },
+    { id: 'blue-creek', setor: '', img: '',
+      t: { pt: 'Blue Creek Apartments', en: 'Blue Creek Apartments' },
+      d: { pt: 'O relógio do 212, a gangorra do 210 e a fechadura das mariposas do 202.', en: 'The Room 212 clock, the Room 210 seesaw and the Room 202 moth lock.' },
+      legCapa: { pt: '', en: '' },
+      corpo: [
+        { h: { pt: 'Room 212 Clock', en: 'Room 212 Clock' } },
+        { p: { pt: 'Junte três ponteiros de relógio, achados em cômodos diferentes, e ponha-os nas posições certas.', en: 'Collect three clock hands from different rooms and set them to the right positions.' } },
+        { h: { pt: 'Room 210 Seesaw', en: 'Room 210 Seesaw' } },
+        { p: { pt: 'Equilibre duas estatuetas em uma gangorra. Uma delas é montada com duas partes achadas pelo caminho.', en: 'Balance two figurines on a seesaw. One of them is assembled from two parts found along the way.' } },
+        { h: { pt: 'Room 202 Moth Lock', en: 'Room 202 Moth Lock' } },
+        { p: { pt: 'Uma tranca de combinação. Conte os símbolos das mariposas pelo prédio e resolva a conta ao lado da tranca.', en: 'A combination lock. Count the moth symbols around the building and solve the equation beside the lock.' } }
+      ] },
+    { id: 'oeste-south-vale', setor: '', img: '',
+      t: { pt: 'Oeste de South Vale', en: 'West South Vale' },
+      d: { pt: 'O cofre do Jacks Inn e o cofre do Pete\'s Bowl-O-Rama.', en: 'The Jacks Inn safe and the Pete\'s Bowl-O-Rama safe.' },
+      legCapa: { pt: '', en: '' },
+      corpo: [
+        { h: { pt: 'Jacks Inn Safe', en: 'Jacks Inn Safe' } },
+        { p: { pt: 'Um cofre cuja dica está em um memorando no quarto 107 do motel.', en: 'A safe whose clue is in a memo in motel Room 107.' } },
+        { h: { pt: 'Pete\'s Bowl-O-Rama Safe', en: 'Pete\'s Bowl-O-Rama Safe' } },
+        { p: { pt: 'Um cofre cuja dica é um bilhete ensanguentado ao lado de um corpo na Nathan Avenue. Leva ao final Bliss. <em>(só no New Game+)</em>', en: 'A safe whose clue is a bloody note beside a body on Nathan Avenue. It leads to the Bliss ending. <em>(New Game+ only)</em>' } }
+      ] },
+    { id: 'brookhaven', setor: '', img: '',
+      t: { pt: 'Brookhaven Hospital', en: 'Brookhaven Hospital' },
+      d: { pt: 'Cinco enigmas: cadeado, teclado, raio-X, mão e cofre da diretoria.', en: 'Five puzzles: padlock, keypad, X-ray, hand and the director\'s safe.' },
+      legCapa: { pt: '', en: '' },
+      corpo: [
+        { h: { pt: 'Reception Office Padlock', en: 'Reception Office Padlock' } },
+        { p: { pt: 'Um cadeado. A dica está em um memorando de enfermeira em uma gaveta da sala de exame 3, no 1º andar.', en: 'A padlock. The clue is in a nurse\'s memo in a drawer in 1F Examination Room 3.' } },
+        { h: { pt: 'Nurses\' Station Keypad', en: 'Nurses\' Station Keypad' } },
+        { p: { pt: 'Um teclado. A dica é um bilhete no mural da sala dos médicos, no 1º andar.', en: 'A keypad. The clue is a note on the bulletin board in the 1F Doctors\' Lounge.' } },
+        { h: { pt: 'X-Ray Viewer', en: 'X-Ray Viewer' } },
+        { p: { pt: 'Coloque duas radiografias consertadas no visor, alinhadas com as marcas de caneta, para revelar os números da tranca da sala D1. As radiografias exigem achar e limpar itens.', en: 'Place two repaired radiographs on the viewer, aligned with the pen marks, to reveal numbers for the Room D1 lock. The radiographs require finding and cleaning items.' } },
+        { h: { pt: 'Director\'s Office Hand', en: 'Director\'s Office Hand' } },
+        { p: { pt: 'Coloque e gire três pulseiras em uma mão, combinando manchas e marcas. As pulseiras ficam em lugares diferentes.', en: 'Place and rotate three bracelets on a hand, matching stains and markings. The bracelets are in different places.' } },
+        { h: { pt: 'Director\'s Office Safe', en: 'Director\'s Office Safe' } },
+        { p: { pt: 'Reorganize livros para casar símbolos astrológicos com números e digite o código com esses símbolos, depois de colocar um botão que falta.', en: 'Rearrange books to match astrological symbols with numbers and enter the code with those symbols after inserting a missing button.' } }
+      ] },
+    { id: 'hospital-outro-mundo', setor: '', img: '',
+      t: { pt: 'Hospital no Outro Mundo', en: 'Otherworld Hospital' },
+      d: { pt: 'A caixa acorrentada e a caixa decorativa da farmácia.', en: 'The chained box and the pharmacy decorative box.' },
+      legCapa: { pt: '', en: '' },
+      corpo: [
+        { h: { pt: 'Chained Box', en: 'Chained Box' } },
+        { p: { pt: 'Pegue uma chave de um manequim em uma cadeira cirúrgica com um instrumento e outra de um Mannequin. Depois digite os códigos de um memorando e de uma maca em duas trancas.', en: 'Get a key from a dummy in a surgical chair using an instrument and another from a Mannequin. Then enter the codes from a memo and a treatment stretcher into two locks.' } },
+        { h: { pt: 'Pharmacy Decorative Box', en: 'Pharmacy Decorative Box' } },
+        { p: { pt: 'Responda a um quiz "Trick or Treat" no elevador. <em>(opcional)</em>', en: 'Answer a "Trick or Treat" quiz in the elevator. <em>(optional)</em>' } }
+      ] },
+    { id: 'sociedade-historica', setor: '', img: '',
+      t: { pt: 'Sociedade Histórica', en: 'Historical Society' },
+      d: { pt: 'O teclado da sala dos insetos.', en: 'The bug room keypad.' },
+      legCapa: { pt: '', en: '' },
+      corpo: [
+        { h: { pt: 'Bug Room Keypad', en: 'Bug Room Keypad' } },
+        { p: { pt: 'Ache o código de três dígitos por tentativa e erro, usando como dígitos os botões acesos e sem mancha.', en: 'Find the three-digit code by trial and error, using the lit, unstained buttons as the digits.' } }
+      ] },
+    { id: 'toluca-prison', setor: '', img: '',
+      t: { pt: 'Toluca Prison', en: 'Toluca Prison' },
+      d: { pt: 'Pesos e balanças, gerador da sala de testemunha e forca.', en: 'Weights and scales, the witness room generator and the gallows.' },
+      legCapa: { pt: '', en: '' },
+      corpo: [
+        { h: { pt: 'Weights and Scales', en: 'Weights and Scales' } },
+        { p: { pt: 'Coloque pesos em balanças para abrir quatro portas e depois distribua todos os pesos por igual para a forca. Os pesos ficam em vários lugares.', en: 'Place weights on scales to unlock four doors and then distribute all weights evenly for the gallows. The weights are in several places.' } },
+        { h: { pt: 'Witness Room Generator', en: 'Witness Room Generator' } },
+        { p: { pt: 'Vire os interruptores em uma ordem específica, empurre o mostrador para a zona vermelha e puxe a alavanca do disjuntor.', en: 'Flip the switches in a specific order, push the dial into the red zone and pull the breaker lever.' } },
+        { h: { pt: 'Gallows', en: 'Gallows' } },
+        { p: { pt: 'Una as metades de poemas para descobrir quem é inocente e puxe a corda certa. Errar leva a uma luta contra um monstro.', en: 'Match poem halves to find the innocent person and pull the matching rope. A wrong choice leads to a monster fight.' } }
+      ] },
+    { id: 'labirinto', setor: '', img: '',
+      t: { pt: 'Labirinto', en: 'Labyrinth' },
+      d: { pt: 'O cubo giratório.', en: 'The rotating cube.' },
+      legCapa: { pt: '', en: '' },
+      corpo: [
+        { h: { pt: 'Rotating Cube', en: 'Rotating Cube' } },
+        { p: { pt: 'Gire um cubo para combinar símbolos nas paredes. Isso abre áreas diferentes.', en: 'Rotate a cube to match symbols on the walls. This opens different areas.' } }
+      ] },
+    { id: 'lakeview-hotel', setor: '', img: '',
+      t: { pt: 'Lakeview Hotel', en: 'Lakeview Hotel' },
+      d: { pt: 'Cinco enigmas, entre eles o do espelho do quarto 202, que pesa no final.', en: 'Five puzzles, including the Room 202 mirror, which weighs on the ending.' },
+      legCapa: { pt: '', en: '' },
+      corpo: [
+        { h: { pt: 'Reading Room Bookshelf', en: 'Reading Room Bookshelf' } },
+        { p: { pt: 'Coloque quatro livros para que as capas casem com um quadro. Um símbolo precisa ser girado.', en: 'Place four books so their covers match a painting. One symbol must be rotated.' } },
+        { h: { pt: 'Room 202 Mirror', en: 'Room 202 Mirror' } },
+        { p: { pt: 'Monte um espelho quebrado com os cacos e ponha uma maçã em um prato diante dele. <strong>A escolha da maçã afeta o final.</strong>', en: 'Assemble a broken mirror from shards and place an apple on a plate in front of it. <strong>The apple you pick affects the ending.</strong>' } },
+        { h: { pt: 'Room 205 Vanity Mirror', en: 'Room 205 Vanity Mirror' } },
+        { p: { pt: 'Combine ferramentas para fazer uma lâmpada, ponha no espelho da penteadeira para revelar uma mensagem e digite-a como código de uma maleta. Alguns itens podem ser pulados.', en: 'Combine tools to make a light bulb, put it in the vanity mirror to reveal a message and enter it as a briefcase code. Some items can be skipped.' } },
+        { h: { pt: 'Gem Box', en: 'Gem Box' } },
+        { p: { pt: 'Coloque três pedras preciosas nos encaixes, casando com um quadro. Alguns passos podem ser pulados.', en: 'Place three gemstones in the slots to match a painting. Some steps can be skipped.' } },
+        { h: { pt: 'Music Box', en: 'Music Box' } },
+        { p: { pt: 'Coloque três estatuetas nos encaixes, arrume placas giratórias em trilhas contínuas e gire chaves um número de vezes indicado pelos poemas.', en: 'Place three figurines in the slots, arrange rotating plates into continuous tracks and turn keys a set number of times based on the poem hints.' } }
+      ] }
+  ],
+  finais: [
+    { id: 'leave', setor: '', img: '',
+      t: { pt: 'Leave', en: 'Leave' },
+      d: { pt: 'Final em que o James aceita a verdade.', en: 'The ending where James accepts the truth.' },
+      legCapa: { pt: '', en: '' },
+      corpo: [
+        { destaque: { pt: '<strong>Spoilers.</strong> Esta página fala da história do jogo.', en: '<strong>Spoilers.</strong> This page discusses the story of the game.' } },
+        { h: { pt: 'Como conseguir', en: 'How to get it' } },
+        { ul: [ { pt: 'Cure o James sempre que puder e evite matar inimigos quando der.', en: 'Heal James whenever you can and avoid killing enemies when possible.' }, { pt: 'Escolha a <strong>Snake Coin</strong> no enigma das moedas.', en: 'Pick the <strong>Snake Coin</strong> in the coin puzzle.' }, { pt: 'No espelho do quarto 202 do Lakeview Hotel, use a Rotten Apple e passe pela porta com o Rust-Colored Egg.', en: 'In the Lakeview Hotel Room 202 mirror, use the Rotten Apple and go through the door with the Rust-Colored Egg.' }, { pt: 'Ouça a conversa inteira do leito antes do chefe final.', en: 'Listen to the whole sickbed conversation before the final boss.' }, { pt: 'Evite examinar a carta da Mary, a foto, o lenço e a Angela\'s Knife, e não fique checando a Maria.', en: 'Avoid examining Mary\'s Letter, the photo, the handkerchief and Angela\'s Knife, and do not keep checking on Maria.' } ] },
+        { h: { pt: 'O que acontece', en: 'What happens' } },
+        { p: { pt: 'O James encara o que aconteceu com a Mary e deixa Silent Hill.', en: 'James faces what happened to Mary and leaves Silent Hill.' } },
+        { destaque: { pt: 'Um dos guias que consultei manda examinar a foto e a carta da Mary de vez em quando; outro manda evitar. Se o final não vier, recarregue o save e teste o outro caminho.', en: 'One of the guides I consulted says to examine Mary\'s photo and letter now and then; another says to avoid them. If the ending does not come, reload your save and try the other way.' } },
+        { ul: [ { pt: 'Troféu: Making Peace.', en: 'Trophy: Making Peace.' } ] }
+      ] },
+    { id: 'maria', setor: '', img: '',
+      t: { pt: 'Maria', en: 'Maria' },
+      d: { pt: 'Final em que o James fica com a Maria.', en: 'The ending where James stays with Maria.' },
+      legCapa: { pt: '', en: '' },
+      corpo: [
+        { destaque: { pt: '<strong>Spoilers.</strong> Esta página fala da história do jogo.', en: '<strong>Spoilers.</strong> This page discusses the story of the game.' } },
+        { h: { pt: 'Como conseguir', en: 'How to get it' } },
+        { ul: [ { pt: 'Fique com a Maria, veja como ela está no Brookhaven Hospital e no Labirinto e proteja-a de dano.', en: 'Stay with Maria, check on her at Brookhaven Hospital and in the Labyrinth and protect her from damage.' }, { pt: 'Escolha a <strong>Woman Coin</strong> no enigma das moedas.', en: 'Pick the <strong>Woman Coin</strong> in the coin puzzle.' }, { pt: 'Ouça as conversas opcionais com a Maria no oeste de South Vale.', en: 'Listen to the optional conversations with Maria in West South Vale.' }, { pt: 'No espelho do quarto 202 do Lakeview Hotel, use a Ripe Apple e passe pela porta com o Scarlet Egg.', en: 'In the Lakeview Hotel Room 202 mirror, use the Ripe Apple and go through the door with the Scarlet Egg.' }, { pt: 'Evite a carta e a foto da Mary e pule a conversa inteira do leito.', en: 'Avoid Mary\'s letter and photo and skip the whole sickbed conversation.' } ] },
+        { h: { pt: 'O que acontece', en: 'What happens' } },
+        { p: { pt: 'O James sai de Silent Hill acompanhado da Maria.', en: 'James leaves Silent Hill with Maria.' } },
+        { ul: [ { pt: 'Troféu: Vicious Circle.', en: 'Trophy: Vicious Circle.' } ] }
+      ] },
+    { id: 'in-water', setor: '', img: '',
+      t: { pt: 'In Water', en: 'In Water' },
+      d: { pt: 'O final mais sombrio da primeira partida.', en: 'The darkest ending of the first run.' },
+      legCapa: { pt: '', en: '' },
+      corpo: [
+        { destaque: { pt: '<strong>Spoilers.</strong> Esta página fala da história do jogo.', en: '<strong>Spoilers.</strong> This page discusses the story of the game.' } },
+        { h: { pt: 'Como conseguir', en: 'How to get it' } },
+        { ul: [ { pt: 'Deixe o James ferido, sem se curar, por bastante tempo.', en: 'Leave James hurt, without healing, for long stretches.' }, { pt: 'Escolha a <strong>Man Coin</strong> no enigma das moedas.', en: 'Pick the <strong>Man Coin</strong> in the coin puzzle.' }, { pt: 'Use a <strong>Angela\'s Knife</strong> no inventário várias vezes, depois de pegá-la no Blue Creek Apartments.', en: 'Use <strong>Angela\'s Knife</strong> in the inventory repeatedly, after getting it in Blue Creek Apartments.' }, { pt: 'No espelho do quarto 202, use a Rotten Apple e passe pela porta com o Rust-Colored Egg.', en: 'In the Room 202 mirror, use the Rotten Apple and go through the door with the Rust-Colored Egg.' }, { pt: 'Ouça a conversa inteira do leito e evite a carta, a foto e a Maria.', en: 'Listen to the whole sickbed conversation and avoid the letter, photo and Maria.' } ] },
+        { h: { pt: 'O que acontece', en: 'What happens' } },
+        { p: { pt: 'O James termina a história no Lago Toluca, em um final triste.', en: 'James ends the story at Toluca Lake, in a sad ending.' } },
+        { ul: [ { pt: 'Troféu: Only Way Out. Este final precisa vir antes do Stillness.', en: 'Trophy: Only Way Out. This ending has to come before Stillness.' } ] }
+      ] },
+    { id: 'rebirth', setor: 'New Game+', img: '',
+      t: { pt: 'Rebirth', en: 'Rebirth' },
+      d: { pt: 'Final do original que exige quatro itens do New Game+.', en: 'Original-game ending that needs four New Game+ items.' },
+      legCapa: { pt: '', en: '' },
+      corpo: [
+        { destaque: { pt: '<strong>Spoilers.</strong> Esta página fala da história do jogo.', en: '<strong>Spoilers.</strong> This page discusses the story of the game.' } },
+        { h: { pt: 'Como conseguir', en: 'How to get it' } },
+        { ul: [ { pt: 'No New Game+, pegue o <strong>Crimson Ceremony</strong> (cemitério de Toluca).', en: 'In New Game+, get the <strong>Crimson Ceremony</strong> (Toluca Graveyard).' }, { pt: 'Pegue o <strong>White Chrism</strong> (varanda da frente da Baldwin Mansion).', en: 'Get the <strong>White Chrism</strong> (Baldwin Mansion front porch).' }, { pt: 'Pegue o <strong>Obsidian Goblet</strong> (Sociedade Histórica).', en: 'Get the <strong>Obsidian Goblet</strong> (Historical Society).' }, { pt: 'Pegue o livro <strong>Lost Memories</strong> (achados e perdidos do Lakeview Hotel).', en: 'Get the <strong>Lost Memories</strong> book (Lakeview Hotel Lost and Found).' }, { pt: 'Termine o jogo: o final acontece sozinho.', en: 'Finish the game: the ending triggers on its own.' } ] },
+        { h: { pt: 'O que acontece', en: 'What happens' } },
+        { p: { pt: 'O James tenta, por meio de um ritual, trazer a Mary de volta.', en: 'James tries, through a ritual, to bring Mary back.' } },
+        { ul: [ { pt: 'Troféu: Defy Even Death.', en: 'Trophy: Defy Even Death.' } ] }
+      ] },
+    { id: 'dog', setor: 'New Game+', img: '',
+      t: { pt: 'Dog', en: 'Dog' },
+      d: { pt: 'Final de brincadeira, só no New Game+.', en: 'Joke ending, New Game+ only.' },
+      legCapa: { pt: '', en: '' },
+      corpo: [
+        { destaque: { pt: '<strong>Spoilers.</strong> Esta página fala da história do jogo.', en: '<strong>Spoilers.</strong> This page discusses the story of the game.' } },
+        { h: { pt: 'Como conseguir', en: 'How to get it' } },
+        { ul: [ { pt: 'Pegue as duas metades da <strong>Broken Key</strong>: uma na loja de animais (Pet Center, leste de South Vale) e outra no quintal de uma casa da Katz St.', en: 'Get the two halves of the <strong>Broken Key</strong>: one at the Pet Center (East South Vale) and the other in a backyard on Katz St.' }, { pt: 'Una as duas no inventário e guarde a chave até o Lakeview Hotel.', en: 'Combine them in the inventory and keep the key until the Lakeview Hotel.' }, { pt: 'Use a chave na porta da sala de observação, no corredor do quarto 312.', en: 'Use the key on the observation room door, in the Room 312 corridor.' } ] },
+        { h: { pt: 'O que acontece', en: 'What happens' } },
+        { p: { pt: 'Um final cômico, com um cachorro.', en: 'A comic ending, with a dog.' } },
+        { ul: [ { pt: 'Troféu: The Goodest Boi.', en: 'Trophy: The Goodest Boi.' } ] }
+      ] },
+    { id: 'ufo', setor: 'New Game+', img: '',
+      t: { pt: 'UFO', en: 'UFO' },
+      d: { pt: 'Final de brincadeira que usa a Blue Gem.', en: 'Joke ending that uses the Blue Gem.' },
+      legCapa: { pt: '', en: '' },
+      corpo: [
+        { destaque: { pt: '<strong>Spoilers.</strong> Esta página fala da história do jogo.', en: '<strong>Spoilers.</strong> This page discusses the story of the game.' } },
+        { h: { pt: 'Como conseguir', en: 'How to get it' } },
+        { ul: [ { pt: 'Pegue a <strong>Blue Gem</strong> na joalheria (leste de South Vale).', en: 'Get the <strong>Blue Gem</strong> from the Jewelry Shop (East South Vale).' }, { pt: 'Use a gema nos Itens-chave no terraço do Saul Street Apartments e no píer do Rosewater Park (antes de conhecer a Maria).', en: 'Use the gem from Key Items on the Saul Street Apartments rooftop and on the Rosewater Park pier (before meeting Maria).' }, { pt: 'Use de novo no píer perto do Lakeview Hotel, depois de remar pelo lago.', en: 'Use it again on the pier near the Lakeview Hotel, after rowing across the lake.' }, { pt: 'Use a quarta vez no quarto 312 do hotel.', en: 'Use it a fourth time in Room 312 of the hotel.' } ] },
+        { h: { pt: 'O que acontece', en: 'What happens' } },
+        { p: { pt: 'Um final cômico, com óvnis.', en: 'A comic ending, with UFOs.' } },
+        { ul: [ { pt: 'Troféu: Tinfoil Hat.', en: 'Trophy: Tinfoil Hat.' } ] }
+      ] },
+    { id: 'bliss', setor: 'New Game+', img: '',
+      t: { pt: 'Bliss', en: 'Bliss' },
+      d: { pt: 'Final novo do remake, só no New Game+.', en: 'New ending in the remake, New Game+ only.' },
+      legCapa: { pt: '', en: '' },
+      corpo: [
+        { destaque: { pt: '<strong>Spoilers.</strong> Esta página fala da história do jogo.', en: '<strong>Spoilers.</strong> This page discusses the story of the game.' } },
+        { h: { pt: 'Como conseguir', en: 'How to get it' } },
+        { ul: [ { pt: 'No oeste de South Vale, abra o cofre novo do Pete\'s Bowl-O-Rama com o código 1887 para pegar a <strong>Rusted Key</strong>.', en: 'In West South Vale, open the new safe at Pete\'s Bowl-O-Rama with code 1887 to get the <strong>Rusted Key</strong>.' }, { pt: 'No gazebo do jardim do Brookhaven Hospital, abra o baú novo com a Rusted Key para pegar a <strong>White Claudia</strong>.', en: 'At the gazebo in the Brookhaven Hospital garden, open the new chest with the Rusted Key to get the <strong>White Claudia</strong>.' }, { pt: 'No quarto 312, use a White Claudia do inventário e depois toque a fita do James (James\' Tape).', en: 'In Room 312, use the White Claudia from your inventory and then play James\' Tape.' } ] },
+        { h: { pt: 'O que acontece', en: 'What happens' } },
+        { p: { pt: 'Final inédito do remake. O que acontece fica para você descobrir no jogo.', en: 'An ending new to the remake. What happens is for you to discover in the game.' } },
+        { destaque: { pt: 'Os códigos de alguns enigmas mudam conforme a dificuldade de enigmas. Este cofre é do New Game+; confira o código no seu jogo.', en: 'The codes of some puzzles change with puzzle difficulty. This safe is New Game+; check the code in your game.' } }
+      ] },
+    { id: 'stillness', setor: 'New Game+', img: '',
+      t: { pt: 'Stillness', en: 'Stillness' },
+      d: { pt: 'Final novo do remake que exige antes o final In Water.', en: 'New ending in the remake that first requires the In Water ending.' },
+      legCapa: { pt: '', en: '' },
+      corpo: [
+        { destaque: { pt: '<strong>Spoilers.</strong> Esta página fala da história do jogo.', en: '<strong>Spoilers.</strong> This page discusses the story of the game.' } },
+        { h: { pt: 'Como conseguir', en: 'How to get it' } },
+        { ul: [ { pt: 'Sua primeira partida tem de ter terminado no final <strong>In Water</strong>.', en: 'Your first run must have ended in the <strong>In Water</strong> ending.' }, { pt: 'Na Wiltse Road, antes do primeiro encontro com inimigo e depois da curva entre as casas, quebre as janelas do carro verde com a motosserra para pegar a <strong>Key of Sorrow</strong>.', en: 'On Wiltse Road, before the first enemy encounter and past the turn between the houses, break the green car\'s windows with the chainsaw to get the <strong>Key of Sorrow</strong>.' }, { pt: 'Mais tarde, no Lakeview Hotel do Outro Mundo, depois da cena do quarto 312, abra o cofre do escritório do gerente: use a Key of Sorrow na fechadura e digite 314 no segredo.', en: 'Later, in the Otherworld Lakeview Hotel after the Room 312 cutscene, open the Manager\'s Office safe: use the Key of Sorrow on the lock and enter 314 on the combination lock.' }, { pt: 'Examine, no inventário, o cartão-postal de Toluca (Toluca Postcard) que estava no cofre para acionar o final.', en: 'Examine the Toluca Postcard from the safe in your inventory to trigger the ending.' } ] },
+        { h: { pt: 'O que acontece', en: 'What happens' } },
+        { p: { pt: 'Final inédito do remake. O que acontece fica para você descobrir no jogo.', en: 'An ending new to the remake. What happens is for you to discover in the game.' } },
+        { destaque: { pt: 'A ordem importa: sem ter visto o In Water, o final não libera.', en: 'Order matters: without having seen In Water, the ending does not unlock.' } }
+      ] }
+  ],
+  segredos: [
+    { id: 'mensagens-ocultas', setor: '', img: '',
+      t: { pt: 'Mensagens ocultas', en: 'Hidden messages' },
+      d: { pt: 'O que jogadores decodificaram em TVs, fotos e pôsteres.', en: 'What players decoded from TVs, photos and posters.' },
+      legCapa: { pt: '', en: '' },
+      corpo: [
+        { destaque: { pt: 'Tudo aqui foi descoberto e decodificado por jogadores. O jogo não explica essas mensagens.', en: 'Everything here was found and decoded by players. The game does not explain these messages.' } },
+        { h: { pt: 'As mensagens', en: 'The messages' } },
+        { ul: [ { pt: '<strong>Fotos estranhas (Polaroids):</strong> reunir todas fornece as peças para decodificar uma mensagem, que diz "you\'ve been here for two decades".', en: '<strong>Strange photos (Polaroids):</strong> collecting them all provides the pieces to decode a message, which reads "you\'ve been here for two decades".' }, { pt: '<strong>TVs da cidade:</strong> ouvindo com atenção, há cliques parecidos com uma "numbers station"; um jogador reduziu o chiado e traduziu os cliques como código Morse.', en: '<strong>Town TVs:</strong> listening closely, there are clicks like a numbers station; one player reduced the hiss and translated the clicks as Morse code.' }, { pt: '<strong>TVs do Brookhaven Hospital:</strong> as duas tocam uma mensagem que traduz para "again and", repetida sem parar.', en: '<strong>Brookhaven Hospital TVs:</strong> both play a message that translates to "again and", repeated endlessly.' }, { pt: '<strong>TV do Wood Side Apartments:</strong> uma mensagem decodificada diz "why did you do it James?".', en: '<strong>Wood Side Apartments TV:</strong> one decoded message reads "why did you do it James?".' }, { pt: '<strong>Pôster e diário:</strong> a frase de um pôster sobre sintomas de depressão perde as duas últimas palavras quando aparece no diário.', en: '<strong>Poster and journal:</strong> a poster phrase about depression symptoms drops its last two words when it appears in the journal.' } ] },
+        { ir: 'teorias', t: { pt: 'Ver Teorias →', en: 'See Theories →' } }
+      ] },
+    { id: 'referencias', setor: '', img: '',
+      t: { pt: 'Referências e easter eggs', en: 'References and easter eggs' },
+      d: { pt: 'Detalhes escondidos, referências a outros jogos e cenas secretas.', en: 'Hidden details, references to other games and secret scenes.' },
+      legCapa: { pt: '', en: '' },
+      corpo: [
+        { h: { pt: 'Referências', en: 'References' } },
+        { ul: [ { pt: '<strong>Mapa do jogo original:</strong> no pátio do Wood Side Apartments.', en: '<strong>Original game map:</strong> in the Wood Side Apartments courtyard.' }, { pt: '<strong>Mapa manchado de sangue:</strong> no Neely\'s Bar, na versão do Outro Mundo do oeste de South Vale.', en: '<strong>Bloodstained map:</strong> at Neely\'s Bar, in the Otherworld version of West South Vale.' }, { pt: '<strong>Chapéu de Douglas Cartland:</strong> no quarto 106 do Jacks Inn, pendurado em uma cadeira.', en: '<strong>Douglas Cartland\'s hat:</strong> in Room 106 at Jacks Inn, hanging on a chair.' }, { pt: '<strong>Vestido clássico da Maria:</strong> no armário do quarto 108 do Jacks Inn, a Maria pergunta ao James se ele cairia bem nela.', en: '<strong>Maria\'s classic dress:</strong> in the Room 108 closet at Jacks Inn, Maria asks James whether it would suit her.' }, { pt: '<strong>Fantasia de enfermeira:</strong> em um reservado perto do palco do Heaven\'s Night, uma referência à fantasia da Eileen em Silent Hill 4.', en: '<strong>Nurse costume:</strong> in a booth near the stage at Heaven\'s Night, a reference to Eileen\'s costume in Silent Hill 4.' }, { pt: '<strong>Fala da pizza:</strong> se você visitar o Pete\'s Bowl-O-Rama antes do Jacks Inn, o James nota uma caixa de pizza e reformula a fala do original.', en: '<strong>Pizza line:</strong> if you visit Pete\'s Bowl-O-Rama before Jacks Inn, James notices a pizza box and rephrases the original line.' }, { pt: '<strong>Animação secreta da motosserra:</strong> parado com a motosserra equipada no New Game+, o James a levanta e grita.', en: '<strong>Secret chainsaw animation:</strong> idling with the chainsaw equipped in New Game+, James raises it and screams.' } ] },
+        { ir: 'curiosidades', t: { pt: 'Ver Curiosidades →', en: 'See Trivia →' } }
+      ] },
+    { id: 'corpos', setor: '', img: '',
+      t: { pt: 'Corpos que lembram o James', en: 'Bodies that look like James' },
+      d: { pt: 'Quase todos os cadáveres do jogo se parecem com ele.', en: 'Almost every corpse in the game looks like him.' },
+      legCapa: { pt: '', en: '' },
+      corpo: [
+        { h: { pt: 'O detalhe', en: 'The detail' } },
+        { p: { pt: 'A maioria dos cadáveres que você encontra se parece com o James ou poderia ser ele, e muitos vestem a jaqueta militar dele. A exceção é o corpo achado junto com o Eddie na cantina da Toluca Prison.', en: 'Most corpses you find look like James or could be him, and many wear his Army jacket. The exception is the corpse found with Eddie in the Toluca Prison canteen.' } },
+        { ir: 'teorias', t: { pt: 'Ver Teorias →', en: 'See Theories →' } }
+      ] }
   ],
   trilha: [],
   detalhes: [],
-  curiosidades: [],
+  curiosidades: [
+    { t: { pt: 'O original é de 2001', en: 'The original is from 2001' }, d: { pt: 'O Silent Hill 2 original foi lançado em 2001, no PS2, pela Konami. O remake de 2024, da Bloober Team, saiu para PS5 e PC.', en: 'The original Silent Hill 2 came out in 2001 on PS2, from Konami. The 2024 remake, by Bloober Team, came out for PS5 and PC.' } },
+    { t: { pt: 'A música voltou com o mesmo compositor', en: 'The music came back with the same composer' }, d: { pt: 'Akira Yamaoka, que fez a trilha do original, voltou para refazer as músicas e criar faixas novas.', en: 'Akira Yamaoka, who scored the original, returned to remake the music and create new tracks.' } },
+    { t: { pt: 'Uma só atriz para Mary e Maria', en: 'One actress for Mary and Maria' }, d: { pt: 'Salóme Gunnarsdóttir interpreta as duas personagens, e Luke Roberts faz o James, com captura de performance.', en: 'Salóme Gunnarsdóttir plays both characters, and Luke Roberts plays James, with performance capture.' } },
+    { t: { pt: 'Quase o dobro de duração', en: 'Nearly twice as long' }, d: { pt: 'Antes do lançamento, falava-se em 16 a 18 horas por partida no remake, contra 8 a 10 no original.', en: 'Before launch, a run of the remake was reported at 16 to 18 hours, against 8 to 10 for the original.' } },
+    { t: { pt: 'Oito finais', en: 'Eight endings' }, d: { pt: 'O original tinha seis finais. O remake acrescenta Bliss e Stillness, que só saem no New Game+.', en: 'The original had six endings. The remake adds Bliss and Stillness, which only come in New Game+.' } },
+    { t: { pt: 'Máscaras no New Game+', en: 'Masks in New Game+' }, d: { pt: 'O New Game+ libera máscaras, como a da Mira, a cachorra, e uma de caixa de pizza do Pyramid Head.', en: 'New Game+ unlocks masks, like the Mira the Dog mask and a Pyramid Head pizza box mask.' } },
+    { t: { pt: 'Pyramid Head tem um criador', en: 'Pyramid Head has a designer' }, d: { pt: 'O Pyramid Head foi desenhado pelo artista Masahiro Ito, do original.', en: 'Pyramid Head was designed by artist Masahiro Ito, of the original.' } },
+    { t: { pt: 'Um quarto, vários segredos', en: 'One room, many secrets' }, d: { pt: 'O Jacks Inn guarda o quarto 106, do troféu All Seems in Order, o chapéu do Douglas Cartland e o vestido da Maria no quarto 108. Veja Segredos.', en: 'Jacks Inn holds Room 106, for the All Seems in Order trophy, Douglas Cartland\'s hat and Maria\'s dress in Room 108. See Secrets.' } }
+  ],
   desenvolvedores: [],
   trofeus: [
     { ex: 'you-made-me-happy', tipo: 'platina', nome: 'You Made Me Happy', desc: { pt: 'Conquiste todos os outros 43 troféus.', en: 'Earn all the other 43 trophies.' } },
@@ -226,7 +635,7 @@ JOGOS['silent-hill-2'] = {
     { ex: 'otherworldly', tipo: 'bronze', nome: 'Otherworldly', desc: { pt: 'Entre no Outro Mundo pela primeira vez.', en: 'Enter the Otherworld for the first time.' }, como: { pt: 'Automático, pela história.', en: 'Automatic, through the story.' } },
     { ex: 'passed', tipo: 'bronze', nome: 'Passed', desc: { pt: 'Saia do Blue Creek Apartments.', en: 'Leave Blue Creek Apartments.' }, como: { pt: 'Automático, pela história.', en: 'Automatic, through the story.' } },
     { ex: 'uncanny', tipo: 'bronze', nome: 'Uncanny', desc: { pt: 'Conheça a Maria.', en: 'Meet Maria.' }, como: { pt: 'Automático, pela história.', en: 'Automatic, through the story.' } },
-    { ex: 'all-seems-in-order', tipo: 'bronze', nome: 'All Seems in Order', desc: { pt: 'Descubra o segredo do quarto 106.', en: 'Discover the secret of Room 106.' }, perdivel: true, como: { pt: 'Descubra o segredo do quarto 106 antes de seguir adiante.', en: 'Discover the secret of Room 106 before moving on.' }, dica: { pt: 'Faça um save manual antes de sair da área.', en: 'Make a manual save before leaving the area.' } },
+    { ex: 'all-seems-in-order', tipo: 'bronze', nome: 'All Seems in Order', desc: { pt: 'Descubra o segredo do quarto 106.', en: 'Discover the secret of Room 106.' }, perdivel: true, como: { pt: 'No Jacks Inn (oeste de South Vale), depois de sair do Brookhaven Hospital, volte ao quarto 106 à noite e interaja com o símbolo revelado atrás do papel de parede rasgado.', en: 'At Jacks Inn (West South Vale), after leaving Brookhaven Hospital, return to Room 106 at night and interact with the symbol revealed behind the torn wallpaper.' }, dica: { pt: 'Não dá para fazer na primeira visita ao quarto. Faça um save manual antes de sair da área.', en: 'You cannot get it on your first visit to the room. Make a manual save before leaving the area.' } },
     { ex: 'leftovers', tipo: 'bronze', nome: 'Leftovers', desc: { pt: 'Encontre a pizza no Pete\'s Bowl-O-Rama.', en: 'Find the pizza in Pete\'s Bowl-O-Rama.' }, perdivel: true, como: { pt: 'Encontre a pizza no Pete\'s Bowl-O-Rama, no oeste de South Vale, enquanto passa por ali.', en: 'Find the pizza in Pete\'s Bowl-O-Rama, in West South Vale, while you are there.' }, dica: { pt: 'Faça um save manual antes de sair de lá.', en: 'Make a manual save before you leave.' } },
     { ex: 'admitted', tipo: 'bronze', nome: 'Admitted', desc: { pt: 'Chegue ao Hospital Brookhaven.', en: 'Reach Brookhaven Hospital.' }, como: { pt: 'Automático, pela história.', en: 'Automatic, through the story.' } },
     { ex: 'nightmare-fuel', tipo: 'bronze', nome: 'Nightmare Fuel', desc: { pt: 'Derrote o Flesh Lip.', en: 'Defeat the Flesh Lip.' }, como: { pt: 'Derrote o chefe Flesh Lip.', en: 'Defeat the Flesh Lip boss.' } },
@@ -263,9 +672,10 @@ JOGOS['silent-hill-2'] = {
     { ex: 'party-like-its-2001', tipo: 'ouro', nome: 'Party Like It\'s 2001', desc: { pt: 'Veja os finais Leave, Maria, In Water, Rebirth e Dog.', en: 'Get the Leave, Maria, In Water, Rebirth and Dog endings.' }, perdivel: 'atencao', como: { pt: 'Veja os cinco finais. O troféu é considerado o mais difícil da lista.', en: 'See all five endings. It is considered the hardest trophy on the list.' }, dica: { pt: 'Confira o contador depois de cada final: houve relatos do troféu travar em 4 de 5.', en: 'Check the tracker after each ending: there were reports of it stalling at 4 out of 5.' } },
     { ex: 'echoes', tipo: 'ouro', nome: 'Echoes', desc: { pt: 'Presencie todos os 26 Vislumbres do Passado (Glimpses of the Past) na mesma jogatina.', en: 'Witness all 26 Glimpses of the Past in one playthrough.' }, perdivel: 'atencao', como: { pt: 'Veja os 26 Glimpses of the Past na mesma partida. Veja o card Coletáveis na aba Perdíveis.', en: 'See all 26 Glimpses of the Past in the same run. See the Collectibles card in the Missables tab.' }, dica: { pt: 'Eles não são marcados nem no modo de alto contraste, e são os mais difíceis de achar.', en: 'They are not highlighted even in High Contrast mode, and they are the hardest to find.' } }
   ],
-  ocultas: ['vozes', 'equipamentos', 'armaduras', 'bestiario', 'dlcs', 'mapas', 'trilha', 'detalhes', 'curiosidades', 'desenvolvedores'],   // abas que ficam escondidas do menu
-  secoesExtra: [],
-  descoberto: { jogabilidade: 40, roteiro: 60, personagens: 30, trofeus: 90, perdiveis: 70 },
+  ocultas: ['vozes', 'armaduras', 'dlcs', 'trilha', 'detalhes', 'desenvolvedores'],   // abas que ficam escondidas do menu
+  secoesExtra: ['comparacoes', 'enigmas', 'finais', 'ngmais', 'segredos', 'documentos', 'simbolismo', 'teorias', 'radio', 'rabiscos', 'comportamentos'],   // páginas extras ligadas neste jogo
+  rotulos: { equipamentos: { pt: 'Armas', en: 'Weapons' } },   // a aba Equipamentos aparece como Armas
+  descoberto: { jogabilidade: 40, roteiro: 60, personagens: 40, bestiario: 40, equipamentos: 50, mapas: 20, curiosidades: 30, comparacoes: 40, enigmas: 60, finais: 70, ngmais: 50, segredos: 30, documentos: 30, simbolismo: 20, teorias: 20, radio: 50, rabiscos: 20, comportamentos: 50, trofeus: 90, perdiveis: 70 },
   notas: {
     perdiveis: { pt: 'Toque no card para abrir o passo a passo. As opções entre aspas e os nomes de itens estão em inglês, como no jogo original; no jogo em português o texto pode variar.', en: 'Tap a card to open its step by step. Options in quotes and item names are in English, as in the original game; in the Portuguese game the text may vary.' },
     trofeus: { pt: 'Troféus do PS5 e do PC. Raridade e EXP ainda não foram preenchidas. As descrições são resumos.', en: 'PS5 and PC trophies. Rarity and EXP are not filled in yet. Descriptions are summaries.' }

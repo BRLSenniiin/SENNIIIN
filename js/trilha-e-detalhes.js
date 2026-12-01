@@ -74,8 +74,7 @@ function trPagina(d) {
   const T = jt('tr'), faixas = d.trilha || []
   const locs = [...new Set(faixas.map(trLocKey).filter(Boolean))]
   if (TR_UI.loc !== 'todos' && !locs.includes(TR_UI.loc)) TR_UI.loc = 'todos'
-  const chip = (v, r, n) => `<button class="tf-chip" type="button" data-action="trloc" data-v="${esc(v)}" aria-pressed="${TR_UI.loc === v}">${esc(r)}<em>${n}</em></button>`
-  const filtros = locs.length > 1 ? `<div class="tr-filtros"><div class="tf-grupo" role="group" aria-label="${T.local}">${chip('todos', T.todos, faixas.length)}${locs.map(k => chip(k, trLocRot(faixas.find(x => trLocKey(x) === k)), faixas.filter(x => trLocKey(x) === k).length)).join('')}</div></div>` : ''
+  const filtros = locs.length > 1 ? `<div class="tr-filtros"><div class="tf-grupo">${fSeletor({ rot: T.local, acao: 'trloc', atual: TR_UI.loc, itens: [{ v: 'todos', r: T.todos, n: faixas.length }].concat(locs.map(k => ({ v: k, r: trLocRot(faixas.find(x => trLocKey(x) === k)), n: faixas.filter(x => trLocKey(x) === k).length }))) })}</div></div>` : ''
   return `${jCab('trilha')}${(d.trilhaTexto || []).length ? jArtigo(d, 'trilhaTexto') : ''}${faixas.length
     ? `<h3 class="jv-sub mono">${T.faixas}<span class="it-n">${faixas.length}</span></h3>${jNota(T.intro)}${filtros}<div id="tr-corpo">${trCorpo(d)}</div>`
     : ((d.trilhaTexto || []).length ? '' : jVazio())}`

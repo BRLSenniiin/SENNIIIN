@@ -10,9 +10,9 @@
 /* Sistemas base reaproveitados pelas páginas que cada jogo liga em secoesExtra: grade de itens (como Objetos), texto corrido (como Jogabilidade),
    fichas (como Personagens) e páginas por parte (como o Guia). Cada página usa um só sistema. */
 const IT_GEN = ['objetos', 'colecionaveis', 'animais', 'veiculos', 'catveiculos', 'propriedades']
-const TXT_SECS = ['policia', 'atributos', 'personalizacao', 'negocios', 'modos', 'dlcs', 'evolucoes', 'recompensas', 'arcanas']
+const TXT_SECS = ['policia', 'atributos', 'personalizacao', 'negocios', 'modos', 'dlcs', 'evolucoes', 'recompensas', 'arcanas', 'comparacoes', 'ngmais', 'documentos', 'simbolismo', 'teorias', 'radio', 'rabiscos', 'comportamentos']
 const FICHA_SECS = ['relacionamento']
-const PARTES_SECS = ['atividades', 'segredos', 'propriedades']
+const PARTES_SECS = ['atividades', 'segredos', 'propriedades', 'enigmas', 'finais']
 const IT_CATS = {
   equipamentos: ['melee', 'ranged', 'ammo', 'throw', 'shield'],
   armaduras: ['headlamp', 'head', 'chest', 'arms', 'legs', 'backpack', 'suit', 'trinket', 'watch', 'hacker'],
@@ -33,7 +33,7 @@ Object.assign(JT.en, { perdx: { abrir: 'See the step by step ▾', fonte: 'Sourc
 Object.assign(JT.pt.slots, { legs: 'Pernas', backpack: 'Mochila', suit: 'Traje completo', trinket: 'Berloque', watch: 'Relógio', hacker: 'Hackeador' })
 Object.assign(JT.en.slots, { legs: 'Legs', backpack: 'Backpack', suit: 'Full body suit', trinket: 'Trinket', watch: 'Wristwatch', hacker: 'Hacking device' })
 JT.pt.it = {
-  busca_ph: 'Buscar item', busca_aria: 'Buscar item pelo nome', todas: 'Todos', ord: 'Ordenar',
+  busca_ph: 'Buscar item', busca_aria: 'Buscar item pelo nome', todas: 'Todos', cat_rot: 'Categoria', ord: 'Ordenar',
   o_jogo: 'Ordem do jogo', o_nome: 'Nome', o_val_eq: 'Dano', o_val_ar: 'Armadura', o_peso: 'Peso',
   mostrando: 'Mostrando {n} de {t}', nenhum: 'Nenhum item com esses filtros.', limpar: 'Limpar filtros',
   dica: 'Toque na imagem de um item para ver os detalhes.', fechar: 'Fechar', ant: 'Item anterior', prox: 'Próximo item', wiki: 'Ver na Wiki →',
@@ -42,7 +42,7 @@ JT.pt.it = {
   tipos: { Blunt: 'Contundente', 'Heavy Blunt': 'Contundente pesada', Sharp: 'Cortante', 'Heavy Sharp': 'Cortante pesada', Science: 'Ciência', Overworld: 'Convencional' }
 }
 JT.en.it = {
-  busca_ph: 'Search items', busca_aria: 'Search items by name', todas: 'All', ord: 'Sort',
+  busca_ph: 'Search items', busca_aria: 'Search items by name', todas: 'All', cat_rot: 'Category', ord: 'Sort',
   o_jogo: 'Game order', o_nome: 'Name', o_val_eq: 'Damage', o_val_ar: 'Armor', o_peso: 'Weight',
   mostrando: 'Showing {n} of {t}', nenhum: 'No items match these filters.', limpar: 'Clear filters',
   dica: 'Tap an item image to see its details.', fechar: 'Close', ant: 'Previous item', prox: 'Next item', wiki: 'See on the Wiki →',
@@ -116,15 +116,37 @@ function itCorpo(d, sec) {
     : `<p class="jv-vazio">${T.nenhum} <button class="link" type="button" data-action="itlimpa">${T.limpar}</button></p>`)
 }
 
+/* SELETOR DE FILTRO (padrão do site para blocos de categorias): em vez de uma parede de botões, um botão mostra a escolha atual e, ao clicar,
+   abre uma lista rolável flutuante (não empurra a página) com as opções girando para dentro uma a uma.
+   Uso: fSeletor({ rot: 'Categoria', acao: 'itcat', aria: '...', atual: 'todas', itens: [ { v, r, n }, ... ] }). 'acao' é o data-action de cada opção.
+   fselSync() atualiza o texto do botão e fecha a lista depois de escolher; fselFecha() só fecha. */
+function fSeletor({ rot, acao, aria, atual, itens }) {
+  const at = itens.find(o => o.v === atual) || itens[0]
+  const opcao = (o, k) => `<button class="tf-chip" type="button" data-action="${acao}" data-v="${esc(o.v)}" data-rot="${esc(o.r)}" data-n="${o.n}" style="--k:${k}" aria-pressed="${at.v === o.v}">${esc(o.r)}<em>${o.n}</em></button>`
+  return `<div class="fsel">
+      <button class="fsel-btn" type="button" data-action="fselabre" aria-expanded="false" aria-haspopup="true"><span class="fsel-rot mono">${esc(rot)}</span><b class="fsel-at">${esc(at.r)}</b><em class="fsel-n">${at.n}</em><svg class="fsel-seta" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="fsel-lista" role="group" aria-label="${esc(aria || rot)}">${itens.map(opcao).join('')}</div>
+    </div>`
+}
+function fselFecha() {
+  document.querySelectorAll('.fsel.aberto').forEach(w => { w.classList.remove('aberto'); w.querySelector('.fsel-btn').setAttribute('aria-expanded', 'false') })
+}
+function fselSync() {
+  document.querySelectorAll('.fsel').forEach(w => {
+    const a = w.querySelector('.tf-chip[aria-pressed="true"]')
+    if (a) { w.querySelector('.fsel-at').textContent = a.dataset.rot; w.querySelector('.fsel-n').textContent = a.dataset.n }
+  })
+  fselFecha()
+}
+
 function itPagina(d, sec) {
   const T = jt('it'), U = IT_UI[sec] || (IT_UI[sec] = { q: '', cat: 'todas', ord: 'jogo' })
   const chave = IT_CHAVE[sec], rot = itRotC(sec), lista = d[sec] || []
   const cats = IT_CATS[sec].concat([...new Set(lista.map(x => x[chave]))].filter(c => !IT_CATS[sec].includes(c))).filter(c => lista.some(x => x[chave] === c))
-  const chip = (v, r, n) => `<button class="tf-chip" type="button" data-action="itcat" data-v="${esc(v)}" aria-pressed="${U.cat === v}">${esc(r)}<em>${n}</em></button>`
   const opcao = (v, r) => `<option value="${v}"${U.ord === v ? ' selected' : ''}>${r}</option>`
   return `<div class="it-wrap" id="it-wrap">
     <div class="tf-bar">
-      <div class="tf-grupo" role="group" aria-label="${esc(jRot(sec))}">${chip('todas', T.todas, lista.length)}${cats.map(c => chip(c, rot[c] || c, lista.filter(x => x[chave] === c).length)).join('')}</div>
+      <div class="tf-grupo">${fSeletor({ rot: T.cat_rot, acao: 'itcat', aria: jRot(sec), atual: U.cat, itens: [{ v: 'todas', r: T.todas, n: lista.length }].concat(cats.map(c => ({ v: c, r: rot[c] || c, n: lista.filter(x => x[chave] === c).length }))) })}</div>
       <div class="tf-grupo">
         <input class="tf-busca" id="it-q" type="search" value="${esc(U.q)}" placeholder="${T.busca_ph}" aria-label="${T.busca_aria}" autocomplete="off">
         <label><span class="sr">${T.ord}</span><select class="it-ord" id="it-ord">${opcao('jogo', T.o_jogo)}${opcao('nome', T.o_nome)}${IT_GEN.includes(sec) ? '' : opcao('valor', sec === 'equipamentos' ? T.o_val_eq : T.o_val_ar) + opcao('peso', T.o_peso)}</select></label>
@@ -140,6 +162,7 @@ function itAtualizar() {
   if (!d || !IT_UI[sec] || !$('it-corpo')) return
   $('it-corpo').innerHTML = itCorpo(d, sec)
   document.querySelectorAll('#it-wrap .tf-chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === IT_UI[sec].cat))
+  fselSync()
 }
 
 function itPopDesenhar(abrir) {

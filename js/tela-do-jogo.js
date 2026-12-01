@@ -3,12 +3,12 @@
 const jt = (k, ...a) => { const v = JT[LANG][k] !== undefined ? JT[LANG][k] : JT.pt[k]; return typeof v === 'function' ? v(...a) : v }
 // Blocos do menu lateral da tela do jogo, agrupados por função. A ordem aqui é a ordem no menu.
 const JGRUPOS = [
-  { id: 'comeco', secs: ['visao', 'novidades', 'dicas', 'trilha', 'detalhes', 'curiosidades', 'vozes', 'desenvolvedores', 'dlcs'] },
-  { id: 'jogo',   secs: ['jogabilidade', 'modos', 'roteiro', 'mapas', 'bestiario', 'personagens'] },
+  { id: 'comeco', secs: ['visao', 'novidades', 'dicas', 'trilha', 'detalhes', 'curiosidades', 'comparacoes', 'vozes', 'desenvolvedores', 'dlcs'] },
+  { id: 'jogo',   secs: ['jogabilidade', 'modos', 'roteiro', 'enigmas', 'finais', 'ngmais', 'mapas', 'bestiario', 'personagens'] },
   { id: 'equip',  secs: ['equipamentos', 'armaduras'] },
   { id: 'mundo',  secs: ['atividades', 'colecionaveis', 'segredos', 'missoes', 'organizacoes', 'servicos', 'animais', 'catveiculos'], extra: true },
-  { id: 'sist',   secs: ['evolucoes', 'recompensas', 'arcanas', 'objetos', 'veiculos', 'profissoes', 'tracos', 'habilidades', 'gatepal', 'policia', 'negocios', 'personalizacao', 'propriedades', 'relacionamento', 'atributos'], extra: true },
-  { id: 'lore',   secs: ['lore', 'compendio', 'hologramas', 'emails', 'registro', 'anteversos'], extra: true },
+  { id: 'sist',   secs: ['evolucoes', 'recompensas', 'arcanas', 'objetos', 'veiculos', 'profissoes', 'tracos', 'habilidades', 'gatepal', 'policia', 'negocios', 'personalizacao', 'propriedades', 'relacionamento', 'atributos', 'radio', 'rabiscos', 'comportamentos'], extra: true },
+  { id: 'lore',   secs: ['lore', 'compendio', 'hologramas', 'emails', 'registro', 'anteversos', 'documentos', 'simbolismo', 'teorias'], extra: true },
   { id: 'estr',   secs: ['gate101', 'metajogo', 'bugs'], extra: true },
   { id: 'trof',   secs: ['trofeus', 'perdiveis'] }
 ]
@@ -16,7 +16,9 @@ const JSECOES = JGRUPOS.flatMap(x => x.secs)
 // Grupos com extra: true (tópicos extras da Wiki) só aparecem no menu dos jogos que listam a seção em JOGOS[id].secoesExtra
 const WIKI_SECS = JGRUPOS.filter(x => x.extra).flatMap(x => x.secs)
 const WIKI_PAG = { objetos: 'Objects', veiculos: 'Vehicles', profissoes: 'Jobs', tracos: 'Traits', habilidades: 'Skills', gatepal: 'GATEPal', lore: 'Lore', compendio: 'Compendium_Entries', hologramas: 'Holograms', emails: 'Emails', registro: 'Immurement_Registry', anteversos: 'Anteverse', gate101: 'GATE-101', bugs: 'Bugs_and_Glitches' }   // página da Wiki de cada tópico
-const jSecsDe = (id, gr) => (gr.extra ? gr.secs.filter(k => ((JOGOS[id] || {}).secoesExtra || []).includes(k)) : gr.secs).filter(k => !((JOGOS[id] || {}).ocultas || []).includes(k))
+// Seções opcionais de grupos que não são "extra" (ficam no lugar lógico do menu, mas só aparecem nos jogos que as listam em secoesExtra)
+const SECS_OPCIONAIS = ['comparacoes', 'enigmas', 'finais', 'ngmais']
+const jSecsDe = (id, gr) => (gr.extra ? gr.secs.filter(k => ((JOGOS[id] || {}).secoesExtra || []).includes(k)) : gr.secs.filter(k => !SECS_OPCIONAIS.includes(k) || ((JOGOS[id] || {}).secoesExtra || []).includes(k))).filter(k => !((JOGOS[id] || {}).ocultas || []).includes(k))
 const jRot = sec => { const o = ((JOGOS[JOGO_UI.id] || {}).rotulos || {})[sec]; return o ? L(o) : jt('s')[sec] }   // rótulo da aba: o jogo pode trocar o nome (rotulos: { equipamentos: { pt, en } })
 /* % descoberto de cada aba do jogo (número pequeno no menu do guia). Só as abas do jogo: Visão geral, Novidades e Dicas não têm.
    Quem manda é o JOGOS[id].descoberto, valor de 0 a 100 que você escreve à mão conforme vai preenchendo a aba.
@@ -49,7 +51,7 @@ function jogoSecCont(id, sec) {            // quantos itens a seção tem (null 
   if (sec === 'mapas') return (d.mapas || []).length
   if (sec === 'trilha') return (d.trilha || []).length
   if (sec === 'detalhes') return (d.detalhes || []).length
-  if (['curiosidades', 'vozes', 'desenvolvedores'].includes(sec)) return (d[sec] || []).length
+  if (['curiosidades', 'vozes', 'desenvolvedores', 'enigmas', 'finais'].includes(sec)) return (d[sec] || []).length
   if (sec === 'jogabilidade') return (d[sec] || []).length ? null : 0   // texto corrido: sem contador de itens
   if (['bestiario', 'personagens', 'equipamentos', 'armaduras', 'novidades'].includes(sec)) return (d[sec] || []).length
   return null
@@ -126,6 +128,18 @@ Object.assign(ICONES_SEC, {   // ícones dos tópicos extras da Wiki (Phosphor I
   bugs: '<path d="M208,128v16a80,80,0,0,1-160,0V128Z" opacity="0.2"/><path d="M144,92a12,12,0,1,1,12,12A12,12,0,0,1,144,92ZM100,80a12,12,0,1,0,12,12A12,12,0,0,0,100,80Zm116,64A87.76,87.76,0,0,1,213,167l22.24,9.72A8,8,0,0,1,232,192a7.89,7.89,0,0,1-3.2-.67L207.38,182a88,88,0,0,1-158.76,0L27.2,191.33A7.89,7.89,0,0,1,24,192a8,8,0,0,1-3.2-15.33L43,167A87.76,87.76,0,0,1,40,144v-8H16a8,8,0,0,1,0-16H40v-8a87.76,87.76,0,0,1,3-23L20.8,79.33a8,8,0,1,1,6.4-14.66L48.62,74a88,88,0,0,1,158.76,0l21.42-9.36a8,8,0,0,1,6.4,14.66L213,89.05a87.76,87.76,0,0,1,3,23v8h24a8,8,0,0,1,0,16H216ZM56,120H200v-8a72,72,0,0,0-144,0Zm64,95.54V136H56v8A72.08,72.08,0,0,0,120,215.54ZM200,144v-8H136v79.54A72.08,72.08,0,0,0,200,144Z"/>'
 })
 ICONES_SEC.catveiculos = ICONES_SEC.veiculos   // Veículos (O Mundo) usa o mesmo ícone de Transportes
+Object.assign(ICONES_SEC, {   // ícones das páginas de narrativa e mecânicas (desenhados no mesmo estilo duotone, viewBox 256)
+  comparacoes: '<rect x="28" y="52" width="104" height="152" rx="10" opacity="0.2"/><path d="M124,52h92a10,10,0,0,1,10,10V194a10,10,0,0,1-10,10H124Z"/>',
+  enigmas: '<path d="M64,64h40a24,24,0,0,1,48,0h40a8,8,0,0,1,8,8v40a24,24,0,0,0,0,48v40a8,8,0,0,1-8,8H64a8,8,0,0,1-8-8V72a8,8,0,0,1,8-8Z" opacity="0.2"/><circle cx="128" cy="136" r="16"/>',
+  finais: '<path d="M72,40H184a8,8,0,0,1,8,8V208H64V48A8,8,0,0,1,72,40Z" opacity="0.2"/><circle cx="160" cy="128" r="10"/><rect x="32" y="204" width="192" height="12" rx="6"/>',
+  ngmais: '<circle cx="128" cy="128" r="96" opacity="0.2"/><rect x="116" y="72" width="24" height="112" rx="8"/><rect x="72" y="116" width="112" height="24" rx="8"/>',
+  documentos: '<path d="M64,32H152l40,40V216a8,8,0,0,1-8,8H64a8,8,0,0,1-8-8V40A8,8,0,0,1,64,32Z" opacity="0.2"/><rect x="84" y="112" width="88" height="12" rx="6"/><rect x="84" y="144" width="88" height="12" rx="6"/><rect x="84" y="176" width="56" height="12" rx="6"/>',
+  simbolismo: '<path d="M128,56C72,56,32,128,32,128s40,72,96,72,96-72,96-72S184,56,128,56Z" opacity="0.2"/><circle cx="128" cy="128" r="32"/>',
+  teorias: '<circle cx="128" cy="128" r="96" opacity="0.2"/><rect x="120" y="172" width="16" height="16" rx="3"/><path d="M128,68c-18,0-34,12-34,30h18c0-8,8-14,16-14s16,6,16,14c0,18-26,18-26,44h18c0-20,28-22,28-44C164,80,146,68,128,68Z"/>',
+  radio: '<rect x="32" y="92" width="192" height="116" rx="16" opacity="0.2"/><circle cx="92" cy="150" r="28"/><rect x="144" y="128" width="56" height="12" rx="6"/><rect x="144" y="160" width="56" height="12" rx="6"/><path d="M64,92L176,36l8,18L72,110Z"/>',
+  rabiscos: '<path d="M48,208l12-52L172,44l40,40L100,196Z" opacity="0.2"/><path d="M172,44l40,40-16,16-40-40Z"/><path d="M60,156l40,40-52,12Z"/>',
+  comportamentos: '<circle cx="128" cy="128" r="96" opacity="0.2"/><circle cx="96" cy="112" r="12"/><circle cx="160" cy="112" r="12"/><rect x="88" y="164" width="80" height="12" rx="6"/>'
+})
 const icoSec = k => ICONES_SEC[k] ? `<svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">${ICONES_SEC[k]}</svg>` : ''
 
 const jGrupoDe = sec => JGRUPOS.find(x => x.secs.includes(sec)).id

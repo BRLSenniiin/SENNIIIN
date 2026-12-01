@@ -77,6 +77,14 @@ Object.assign(ACOES, {                              // Equipamentos / Armaduras:
   itfechar: () => itFechar(),
   itprev:   () => itNav(-1, 'itprev'),
   itnext:   () => itNav(1, 'itnext'),
+  fselabre: el => {                                    // abre/fecha a lista rolável do seletor de filtro
+    const w = el.closest('.fsel'), abrir = !w.classList.contains('aberto')
+    fselFecha()
+    if (!abrir) return
+    w.classList.add('aberto'); el.setAttribute('aria-expanded', 'true')
+    const l = w.querySelector('.fsel-lista'), a = l.querySelector('.tf-chip[aria-pressed="true"]')
+    if (a) l.scrollTop = Math.max(0, a.offsetTop - (l.clientHeight - a.offsetHeight) / 2)   // já abre rolado até a opção escolhida
+  },
   itcat:    el => { IT_UI[JOGO_UI.sec].cat = el.dataset.v; itAtualizar() },
   itlimpa:  () => { Object.assign(IT_UI[JOGO_UI.sec], { q: '', cat: 'todas' }); const q = $('it-q'); if (q) q.value = ''; itAtualizar() }
 })
@@ -103,7 +111,7 @@ Object.assign(ACOES, {                              // Trilha sonora e Detalhes
   cvroda:   el => cvRoda(el),
   og:       el => ogAbre(el),
   ogrola:   el => ogRola(el),
-  trloc:    el => { trParar(); TR_UI.loc = el.dataset.v; $('tr-corpo').innerHTML = trCorpo(JOGOS[JOGO_UI.id]); document.querySelectorAll('.tr-filtros .tf-chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === TR_UI.loc)) },
+  trloc:    el => { trParar(); TR_UI.loc = el.dataset.v; $('tr-corpo').innerHTML = trCorpo(JOGOS[JOGO_UI.id]); document.querySelectorAll('.tr-filtros .tf-chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === TR_UI.loc)); fselSync() },
 })
 document.addEventListener('input', e => {            // barra de posição da faixa
   const s = e.target
@@ -177,6 +185,8 @@ document.addEventListener('keydown', e => {
 const jFechaMenu = () => { const w = document.querySelector('.jv-selwrap.aberto'); if (w) { w.classList.remove('aberto'); w.querySelector('.jv-sel').setAttribute('aria-expanded', 'false') } }
 document.addEventListener('click', e => { const w = document.querySelector('.jv-selwrap.aberto'); if (w && !w.contains(e.target)) jFechaMenu() })   // toque fora fecha a lista de abas
 document.addEventListener('keydown', e => { if (e.key === 'Escape') jFechaMenu() })
+document.addEventListener('click', e => { if (!e.target.closest('.fsel')) fselFecha() })   // toque fora fecha a lista do seletor de filtro
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { const b = document.querySelector('.fsel.aberto .fsel-btn'); fselFecha(); if (b) b.focus() } })
 document.addEventListener('keydown', e => {                   // setas esquerda/direita trocam de aba dentro da ficha
   if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
   const t = e.target.closest && e.target.closest('.bs-tab'); if (!t) return

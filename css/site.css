@@ -1521,6 +1521,23 @@
   .tile-img .poster-glyph, .poster-img .poster-glyph { -webkit-text-stroke-color: hsl(var(--h, 20) calc(80% * var(--sat, 1)) 70% / .4); }
   .tile-img img, .poster-img img { filter: saturate(var(--sat, 1)); }
 
+  /* ── SELETOR DE FILTRO (padrão dos blocos de categorias): botão + lista rolável flutuante; as opções giram para dentro uma a uma ── */
+  .fsel { position: relative; }
+  .fsel-btn { display: inline-flex; align-items: center; gap: .55rem; max-width: 100%; padding: .45rem .8rem; color: var(--text); background: var(--card); border: 1px solid var(--line2); border-radius: 99px; cursor: pointer; font: 600 .82rem/1.2 var(--f-body); }
+  .fsel-btn:hover, .fsel.aberto .fsel-btn { border-color: var(--ember); }
+  .fsel-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .fsel-rot { font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+  .fsel-at { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+  .fsel-n { font: 500 .66rem/1 var(--f-mono); font-style: normal; color: var(--ember); }
+  .fsel-seta { flex: none; width: .75rem; height: .75rem; color: var(--ember); transition: transform .25s; }
+  .fsel.aberto .fsel-seta { transform: rotate(180deg); }
+  .fsel-lista { display: none; position: absolute; z-index: 30; top: calc(100% + .45rem); left: 0; width: min(36rem, calc(100vw - 2rem)); max-height: 15.5rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--ember) transparent;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: .4rem; padding: .55rem; background: var(--card); border: 1px solid var(--line2); border-radius: 14px; box-shadow: 0 18px 40px -12px rgba(0,0,0,.7); transform-origin: top center; }
+  .fsel.aberto .fsel-lista { display: grid; animation: fsel-abre .3s cubic-bezier(.2,.8,.2,1) both; }
+  .fsel-lista .tf-chip { justify-content: space-between; min-width: 0; border-radius: 10px; transform-origin: top center; animation: fsel-gira .42s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(min(var(--k, 0), 16) * 26ms); }
+  @keyframes fsel-abre { from { opacity: 0; transform: perspective(700px) rotateX(-16deg) translateY(-6px); } }
+  @keyframes fsel-gira { from { opacity: 0; transform: perspective(520px) rotateX(-85deg); } }
+
   /* ── ÍCONES DOS BLOCOS DO GUIA: no menu lateral e no cabeçalho de cada seção ── */
   .jv-lb { display: flex; align-items: center; gap: .65rem; min-width: 0; }
   .jv-lb .ico { flex: 0 0 auto; width: 1.3rem; height: 1.3rem; color: var(--mute); transition: color .2s; }
