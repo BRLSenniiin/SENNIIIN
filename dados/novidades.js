@@ -18,6 +18,9 @@
 // badge: 'novo' | 'atualizado' | 'breve'. Use href (arquivo/link) OU aba (id de aba).
 // img (opcional): caminho da imagem do card, ex.: img: 'imagens/abiotic.jpg'. imgAlt (opcional): texto alternativo { pt, en }.
 const NOVIDADES = [
+  { tipo: 'guia', badge: 'novo', data: '2026-12-02', href: '#jogo/alfred-hitchcock-vertigo',
+    titulo: { pt: 'Alfred Hitchcock – Vertigo — guia de platina', en: 'Alfred Hitchcock – Vertigo — platinum guide' },
+    texto: { pt: 'Guia em base: os 32 troféus com a raridade da PSN, os 4 perdíveis confirmados e o roteiro em 2 etapas.', en: 'Guide base: all 32 trophies with PSN rarity, the 4 confirmed missables and a 2-step walkthrough.' } },
   { tipo: 'guia', badge: 'novo', data: '2026-12-02', href: '#jogo/disco-elysium',
     titulo: { pt: 'Disco Elysium — guia de platina', en: 'Disco Elysium — platinum guide' },
     texto: { pt: 'Guia em base: Visão geral, Jogabilidade, roteiro, Troféus e Perdíveis já com o sistema pronto.', en: 'Guide base: Overview, Gameplay, walkthrough, Trophies and Missables with the system ready.' } },

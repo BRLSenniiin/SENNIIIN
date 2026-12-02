@@ -204,6 +204,30 @@ const GUIAS = [
     progresso: 5,
     tags: { pt: ['RPG', 'Narrativo', 'Escolhas', 'Guia em base'], en: ['RPG', 'Narrative', 'Choices', 'Guide in progress'] },
     resumo: { pt: 'RPG de detetive todo em diálogo e perícias: platina de escolhas e testes. Guia em base, com o sistema pronto e o conteúdo chegando.', en: 'A detective RPG built on dialogue and skills: a platinum of choices and checks. Guide in progress, with the system ready and content on the way.' }
+  },
+  // ALFRED HITCHCOCK – VERTIGO (Pendulo Studios / Microids; PC 2021, consoles 2022): 32 troféus (1 platina, 6 ouros, 9 pratas, 16 bronzes), todos offline.
+  // Fontes: guia do PSNProfiles (dif 2/10, 1 jogatina, ~10 h), PlatPursuit/MetaGame.guide (lista e taxas). raridade = taxa PSN da platina (PS5, PlatPursuit, 02/12/2026).
+  // PROVISÓRIO: horasMax 15 vem do tempo de um jogador no PlatPursuit (14,98 h), não de um guia. perdiveis = 4 CONFIRMADOS (Hand, Figurines, Brotherhood, Romance);
+  // a lista completa do guia do PSNProfiles não abriu (bloqueio do site), então pode haver mais. colecionaveis null: o número de figurinhas do Figurines não foi confirmado.
+  {
+    id: 'alfred-hitchcock-vertigo',
+    jogo: 'Alfred Hitchcock – Vertigo',
+    subtitulo: { pt: 'Aventura narrativa · Pendulo Studios', en: 'Narrative adventure · Pendulo Studios' },
+    plataformas: ['PS4', 'PS5', 'Xbox One', 'PC'],
+    href: '#jogo/alfred-hitchcock-vertigo',
+    hue: 350,
+    platina: true,
+    trofeus: 32,
+    dif: 2,
+    horasMin: 10,
+    horasMax: 15,
+    playthroughs: 1,
+    perdiveis: 4,
+    colecionaveis: null,
+    raridade: 16.6,
+    progresso: 44,
+    tags: { pt: ['Aventura narrativa', 'Platina fácil', 'Uma jogatina', '4 perdíveis'], en: ['Narrative adventure', 'Easy platinum', 'One playthrough', '4 missables'] },
+    resumo: { pt: 'Platina curta e simples: 32 troféus em uma jogatina de cerca de 10 horas, metade vinda direto da história. Quatro perdíveis confirmados pedem atenção (Hand, Figurines, Brotherhood e Romance), e a Romance é a única que o chapter select não recupera.', en: 'A short, simple platinum: 32 trophies in a playthrough of about 10 hours, half of them straight from the story. Four confirmed missables need attention (Hand, Figurines, Brotherhood and Romance), and Romance is the only one chapter select cannot recover.' }
   }
   // TODO: adicionar novos guias aqui conforme forem concluídos (sempre com pt e en)
 ]

@@ -21,6 +21,7 @@ const ARQUIVOS_DO_SITE = [
   'dados/guias/silent-hill-2.js',
   'dados/guias/bully.js',
   'dados/guias/disco-elysium.js',
+  'dados/guias/alfred-hitchcock-vertigo.js',
   'js/base.js',
   'js/paginas.js',
   'js/tela-do-jogo.js',
