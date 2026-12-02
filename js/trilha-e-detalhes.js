@@ -27,7 +27,7 @@ Object.assign(ICONES_SEC, {   // Phosphor Icons duotone (MIT), embutidos como os
   desenvolvedores: '<rect x="24" y="48" width="208" height="160" rx="16" opacity="0.2" fill="currentColor"/><rect x="24" y="48" width="208" height="160" rx="16" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M92 104l-28 24 28 24M164 104l28 24-28 24M142 96l-28 64" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
 })
 JPCT_FORA.push('trilha', 'detalhes', 'curiosidades', 'vozes', 'desenvolvedores')                 // sem porcentagem "descoberto": são abas de conteúdo livre
-JT.pt.cv = { intro_c: 'Fatos e bastidores do jogo.', intro_v: 'Quem dá voz aos personagens. Toque em um nome para ver a ficha, com outros trabalhos e galeria.', intro_d: 'Quem criou e desenvolveu o jogo. Toque em um nome para ver a ficha, com outros projetos e galeria.', voz_de: 'Voz de', link: 'Saiba mais', fonte: 'Fontes: créditos na wiki oficial do jogo, Wikipedia e imprensa especializada.',
+JT.pt.cv = { intro_c: 'Fatos e bastidores do jogo.', intro_v: 'Quem dá voz aos personagens. Toque em um nome para ver a ficha, com outros trabalhos e galeria.', intro_d: 'Quem criou e desenvolveu o jogo. Toque em um nome para ver a ficha, com outros projetos e galeria.', voz_de: 'Voz de', link: 'Saiba mais', fonte: '',
   neste: 'Neste jogo', bio: 'Sobre', trabalhos: 'Outros trabalhos', galeria: 'Galeria', todos: 'Todos', trab1: 'trabalho', trabs: 'trabalhos', sem: 'Nenhum outro trabalho cadastrado ainda.', gal_v: 'Personagens mais dublados', gal_d: 'Outros projetos', ant: 'Anterior', prox: 'Próxima', tambem_v: 'Também está em Vozes', tambem_d: 'Também está em Desenvolvedores', fechar: 'Fechar ficha',
   tipos: { jogo: 'Jogos', filme: 'Filmes', serie: 'Séries', anime: 'Animes', livro: 'Livros', outro: 'Outros' }, tipo1: { jogo: 'Jogo', filme: 'Filme', serie: 'Série', anime: 'Anime', livro: 'Livro', outro: 'Outro' } }
 JT.en.cv = { intro_c: 'Facts and behind-the-scenes of the game.', intro_v: 'Who voices the characters. Tap a name to see the profile, with other work and a gallery.', intro_d: 'Who created and developed the game. Tap a name to see the profile, with other projects and a gallery.', voz_de: 'Voice of', link: 'Learn more', fonte: 'Sources: credits on the game\'s official wiki, Wikipedia and specialist press.',
@@ -48,7 +48,7 @@ function jCardFaixa(x, i) {
   const cap = x.img ? `<img class="tr-cap" src="${esc(x.img)}" alt="" loading="lazy" decoding="async" onload="this.parentNode.classList.add('tem')" onerror="this.remove()">` : ''
   const cor = x.cor && /^(#[0-9a-f]{3,8}|var\(--[a-z0-9-]+\))$/i.test(x.cor) ? ` style="--cor:${x.cor}"` : ''
   const onde = trLocRot(x)
-  const url = x.link || (x.youtube ? 'https://www.youtube.com/watch?v=' + encodeURIComponent(x.youtube) : '')
+  const url = ''
   return `<article class="tr-item" id="tr-${i}"${cor}>
     <div class="tr-card">
       <button class="tr-play" type="button" data-action="trplay" data-i="${i}" aria-pressed="false" aria-label="${T.ouvir}: ${nome}"${tem ? '' : ` disabled title="${T.sem_audio}"`}>${cap}${TR_SVG_PL}${TR_SVG_PA}</button>

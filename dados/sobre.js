@@ -103,6 +103,30 @@ const FAQ = [
     a: { pt: 'Veja a escala em "Meu método": a nota considera tempo, habilidade exigida e perdíveis.', en: 'See the scale in "My method": the score considers time, skill required and missables.' } }
 ]
 
+// COR_CAPAS ....... card da aba Sobre que explica as cores das capas dos guias (do cinza até a cor inteira).
+//                   Os intervalos e o valor "sat" de cada nível espelham a função corProg() de js/paginas.js (de 20% em 20%).
+//                   Se mudar a regra lá, mude aqui. sat = quanta cor a capa recebe (0 = cinza, 1 = cor inteira); p = largura da faixa "Em progresso" de exemplo.
+const COR_CAPAS = {
+  k: { pt: 'descoberta do site', en: 'site discovery' },
+  t: { pt: 'Como ler as cores das capas', en: 'How to read the cover colors' },
+  p: [
+    { pt: 'A capa de cada guia muda de cor conforme o guia é preenchido. Ela começa em tons de cinza e ganha cor a cada etapa de cobertura, até chegar à cor própria do jogo quando o guia está completo.',
+      en: 'Each guide\'s cover changes color as the guide gets filled in. It starts in shades of gray and gains color with each coverage step, until it reaches the game\'s own color once the guide is complete.' },
+    { pt: 'Assim, só de olhar a lista de guias você identifica quais já estão firmes e quais ainda estão em construção, sem precisar abrir um por um.',
+      en: 'That way, just by glancing at the guide list you can tell which ones are already solid and which are still being built, without opening them one by one.' }
+  ],
+  niveis: [
+    { de: 0,  ate: 19,  sat: 0,   p: 10, t: { pt: 'Cinza',        en: 'Gray' },         d: { pt: 'Guia recém-aberto: estrutura criada e pouco conteúdo.', en: 'Newly opened guide: structure in place, little content.' } },
+    { de: 20, ate: 39,  sat: 0.2, p: 30, t: { pt: 'Cor discreta', en: 'Faint color' },  d: { pt: 'As primeiras páginas já têm conteúdo.', en: 'The first pages already have content.' } },
+    { de: 40, ate: 59,  sat: 0.4, p: 50, t: { pt: 'Cor moderada', en: 'Moderate color' }, d: { pt: 'Cerca de metade do guia está coberta.', en: 'About half of the guide is covered.' } },
+    { de: 60, ate: 79,  sat: 0.6, p: 70, t: { pt: 'Cor viva',     en: 'Vivid color' },  d: { pt: 'A maior parte está pronta; faltam páginas.', en: 'Most of it is done; some pages are missing.' } },
+    { de: 80, ate: 99,  sat: 0.8, p: 90, t: { pt: 'Quase completa', en: 'Almost full' }, d: { pt: 'Reta final: só falta o acabamento.', en: 'Final stretch: only the finishing touches remain.' } },
+    { de: 100, ate: 100, sat: 1,  p: 0,  t: { pt: 'Cor inteira',  en: 'Full color' },   d: { pt: 'Guia completo: a faixa "Em progresso" some.', en: 'Complete guide: the "In progress" strip disappears.' } }
+  ],
+  nota: { pt: 'A porcentagem é a média da cobertura de cada página do guia (a mesma que aparece ao lado do nome de cada página, dentro do guia) e é mostrada na faixa "Em progresso" no topo da capa. A cor indica quanto do guia já está pronto; não mede a qualidade nem a dificuldade do jogo. As amostras acima usam as cores do Silent Hill 2; cada jogo tem a sua.',
+          en: 'The percentage is the average coverage of each page of the guide (the same one shown next to each page name inside the guide) and appears on the "In progress" strip at the top of the cover. The color shows how much of the guide is already done; it does not measure quality or the game\'s difficulty. The samples above use the colors of Silent Hill 2; each game has its own.' }
+}
+
 const STATUS_FILA = [
   { id: 'fila',      nome: { pt: 'Na fila',   en: 'Queued' } },
   { id: 'jogando',   nome: { pt: 'Jogando',   en: 'Playing' } },

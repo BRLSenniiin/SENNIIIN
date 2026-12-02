@@ -1344,12 +1344,6 @@ JOGOS['gta-vi'] = {
         frases: [],
         mais: [
           { pt: 'Jogar junto com a Lucia só fica disponível depois do Capítulo 2.', en: 'Playing together with Lucia only becomes available after Chapter 2.' }
-        ],
-        fontes: [
-          {
-            n: 'Wikipedia',
-            u: 'https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI'
-          }
         ]
       },
       {
@@ -1381,12 +1375,6 @@ JOGOS['gta-vi'] = {
         ],
         mais: [
           { pt: 'Depois do Capítulo 2, ela e Jason podem jogar juntos.', en: 'After Chapter 2, she and Jason can play together.' }
-        ],
-        fontes: [
-          {
-            n: 'Wikipedia',
-            u: 'https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI'
-          }
         ]
       }
     ],

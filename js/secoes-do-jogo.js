@@ -45,7 +45,7 @@ function cvFicha(x, sec, papel, outro, tr) {
   const tipos = [...new Set(tr.map(cvTipo))]
   const neste = x.neste || x[papel] ? `<section class="cv-sec"><h4>${esc(T.neste)}</h4><p>${sec === 'vozes' && x[papel] ? `${esc(T.voz_de)} <b>${esc(L(x[papel]))}</b>${x.neste ? '. ' : ''}` : ''}${x.neste ? esc(L(x.neste)) : (sec === 'vozes' ? '' : `<b>${esc(L(x[papel]))}</b>`)}</p></section>` : ''
   const bio = x.bio ? `<section class="cv-sec"><h4>${esc(T.bio)}</h4><p>${esc(L(x.bio))}</p></section>` : ''
-  const links = (x.links || []).map(k => `<a class="cv-bt" href="${esc(k.url)}" target="_blank" rel="noopener noreferrer">${esc(k.t || k.url)} ↗</a>`).join('')
+  const links = ''
   const d = JOGOS[JOGO_UI.id] || {}, tambem = (d[outro] || []).some(y => cvNorm(y.nome) === cvNorm(x.nome))
     ? `<a class="cv-bt cv-tambem" href="#jogo/${esc(JOGO_UI.id)}/${outro}">${esc(outro === 'vozes' ? T.tambem_v : T.tambem_d)} →</a>` : ''
   const chips = tipos.length > 1 ? `<div class="cv-chips" role="group">${['todos', ...tipos].map((k, n) => `<button type="button" class="cv-chip" data-action="cvtipo" data-v="${k}" aria-pressed="${n === 0}">${esc(k === 'todos' ? T.todos : T.tipos[k])}</button>`).join('')}</div>` : ''

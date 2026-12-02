@@ -26,7 +26,8 @@ const CATEGORIAS = {
 }
 
 // DICAS: as mais novas ficam no FIM do array (a faixa mostra as últimas LIMITES.dicas, da mais nova para a mais antiga).
-// img (opcional): imagem do card, ex.: img: 'imagens/dica.jpg'. Sem img, o card usa a cor do jogo/categoria.
+// img (opcional): imagem de destaque da dica, ex.: img: 'imagens/dica.jpg'. É a capa da página dedicada da dica e também a imagem do card
+// e da dica rápida na aba Dicas (uma imagem só, sempre a mesma). Sem img, o card usa a cor do jogo/categoria.
 const DICAS = [
   { id: 'd01', cat: 'Perdíveis',
     titulo: { pt: 'Leia a lista antes de apertar start', en: 'Read the list before you hit start' },
@@ -134,7 +135,7 @@ const DICAS = [
         p: { pt: 'Depois da missão <strong>Down to Earth</strong>, converse com a Lucia na cozinha, de manhã. Ela diz que vai meditar e vai para a varanda. Siga-a e aceite a missão opcional de aprender a meditação com ela.', en: 'After the mission <strong>Down to Earth</strong>, talk to Lucia in the kitchen in the morning. She says she is going to meditate and heads to the balcony. Follow her and accept the optional quest to learn meditation from her.' }
       },
       {
-        destaque: { pt: 'O guia consultado não confirma se essa sessão é obrigatória para o troféu. O autor fez e o troféu liberou depois, então a escolha segura é não pular.', en: 'The guide consulted does not confirm whether this session is required for the trophy. The author did it and the trophy unlocked afterwards, so the safe choice is not to skip it.' }
+        destaque: { pt: 'Não está confirmado se essa sessão é obrigatória para o troféu. O autor fez e o troféu liberou depois, então a escolha segura é não pular.', en: 'It is not confirmed whether this session is required for the trophy. The author did it and the trophy unlocked afterwards, so the safe choice is not to skip it.' }
       },
       {
         ir: 'perdiveis',
@@ -187,5 +188,7 @@ const DICAS = [
 
 // Dicas rápidas (stories no topo da aba Dicas). Um objeto por dica, as mais novas primeiro.
 // Campos: id, titulo { pt, en }, texto { pt, en }. Opcionais: jogo ('Abiotic Factor'), cat (chave de CATEGORIAS), img ('imagens/arquivo.jpg').
+// IMAGEM: a imagem de uma dica é UMA só, a capa da página dedicada dela (campo img da dica em DICAS). Para uma dica rápida usar essa mesma imagem,
+// ponha em RAPIDAS o MESMO id da dica oficial (ex.: id: 'd12'); a imagem é lida da dica oficial e o img escrito aqui é ignorado.
 // Enquanto estiver vazio, a faixa mostra as dicas mais recentes de DICAS.
 const RAPIDAS = []

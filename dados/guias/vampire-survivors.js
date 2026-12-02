@@ -114,7 +114,9 @@ JOGOS['vampire-survivors'] = {
     { id: 'inimigo-exemplo', tipo: 'criatura', nome: 'Exemplo: inimigo', img: '',
       resumo: { pt: 'Resumo do inimigo: onde aparece e o que faz.', en: 'Enemy summary: where it appears and what it does.' },
       locais: ['Exemplo: fase'],
-      stats: [ { rot: { pt: 'Vida', en: 'Health' }, v: { pt: 'a preencher', en: 'to fill in' } } ] }
+      stats: [ { rot: { pt: 'Vida', en: 'Health' }, v: { pt: 'a preencher', en: 'to fill in' } } ],
+      info: [ { k: 'comportamento', gif: '', itens: [ { pt: 'Exemplo: como o inimigo se move.', en: 'Example: how the enemy moves.' } ] },
+              { k: 'ataques', gif: ['', ''], itens: [ { pt: 'Exemplo: primeiro ataque.', en: 'Example: first attack.' }, { pt: 'Exemplo: segundo ataque.', en: 'Example: second attack.' } ] } ] }   // gif: [ ... ] = galeria rolável (mais de uma demonstração)
   ],
   personagens: [                 // EXEMPLO (formato do GTA VI)
     { id: 'personagem-exemplo', nome: 'Exemplo: personagem', funcao: { pt: 'Personagem jogável', en: 'Playable character' }, img: '',
@@ -453,7 +455,7 @@ JOGOS['vampire-survivors'] = {
       legCapa: { pt: '', en: '' },
       corpo: [
         { h: { pt: 'O que já existe', en: 'What already exists' } },
-        { ul: [ { pt: 'Visão geral do jogo.', en: 'Game overview.' }, { pt: 'Lista com os 284 troféus, na ordem do Exophase.', en: 'The 284-trophy list, in Exophase order.' } ] },
+        { ul: [ { pt: 'Visão geral do jogo.', en: 'Game overview.' }, { pt: 'Lista com os 284 troféus.', en: 'The 284-trophy list.' } ] },
         { h: { pt: 'O que vem a seguir', en: 'What comes next' } },
         { p: { pt: 'As abas de jogabilidade, fases, armas e sistemas.', en: 'The gameplay, stages, weapons and systems tabs.' } }
       ] }

@@ -19,6 +19,8 @@ const ARQUIVOS_DO_SITE = [
   'dados/guias/until-dawn.js',
   'dados/guias/ball-x-pit.js',
   'dados/guias/silent-hill-2.js',
+  'dados/guias/bully.js',
+  'dados/guias/disco-elysium.js',
   'js/base.js',
   'js/paginas.js',
   'js/tela-do-jogo.js',

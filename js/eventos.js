@@ -19,6 +19,10 @@ const ACOES = {
     c.querySelectorAll('.bs-painel').forEach(p => { p.hidden = p.dataset.k !== k })
     BS_UI[c.dataset.bid] = Object.assign(BS_UI[c.dataset.bid] || {}, { tab: k })
   },
+  galrol: el => {                                     // galeria de GIFs do Bestiário: anterior / próximo
+    const f = el.closest('.bs-gal').querySelector('.bs-gal-faixa')
+    f.scrollBy({ left: (+el.dataset.d) * f.clientWidth * .9, behavior: 'smooth' })
+  },
   jnovh:  el => { const h = document.getElementById('jv-nh-' + el.dataset.h); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }) },
   ref:    el => jRefAbrir(el),
   ttipo:  el => { TROF_UI.tipo = el.dataset.v; trofAtualizar() },                         // Troféus: filtro por tipo
@@ -169,11 +173,37 @@ document.addEventListener('submit', e => {
     e.preventDefault()
     const nome = form.elements.nome.value.trim().slice(0, 60)
     if (!nome || ESTADO.fila.length >= 100) return
-    ESTADO.fila.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), nome, status: form.elements.status.value })
+    const achados = filaBuscar(nome)
+    const guia = GUIAS.find(g => g.id === form.dataset.jogo && norm(g.jogo) === norm(nome)) || GUIAS.find(g => norm(g.jogo) === norm(nome)) || (achados.length === 1 ? achados[0] : null)   // só entra jogo que tem guia no site: escolhido na pesquisa, digitado por inteiro ou o único que começa com o texto
+    if (!guia) { renderFilaSug(); return }   // sem guia no site: não adiciona e mostra o aviso na lista
+    if (ESTADO.fila.some(x => x.jogo === guia.id)) { form.elements.nome.value = ''; delete form.dataset.jogo; filaSugFechar(); return }   // já está na fila
+    const item = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), nome: guia.jogo, status: form.elements.status.value, jogo: guia.id }
+    ESTADO.fila.push(item)
     form.elements.nome.value = ''
+    delete form.dataset.jogo
+    filaSugFechar()
     salvar(); renderFila()
   }
 })
+
+/* Minha fila — pesquisa de jogos do site: digitar abre a lista (só os que COMEÇAM com o que foi digitado); setas e Enter escolhem; Esc ou clicar fora fecham */
+document.addEventListener('input', e => {
+  if (e.target && e.target.form && e.target.form.id === 'fila-form' && e.target.name === 'nome') { delete e.target.form.dataset.jogo; renderFilaSug() }   // a cada letra a lista se fecha mais
+})
+document.addEventListener('keydown', e => {
+  if (!e.target || e.target.name !== 'nome' || !e.target.form || e.target.form.id !== 'fila-form') return
+  const aberta = FILA_SUG.lista.length > 0
+  if (e.key === 'ArrowDown' && aberta) { e.preventDefault(); filaSugMarcar(FILA_SUG.i + 1) }
+  else if (e.key === 'ArrowUp' && aberta) { e.preventDefault(); filaSugMarcar(FILA_SUG.i - 1) }
+  else if (e.key === 'Enter' && aberta && FILA_SUG.i >= 0) { e.preventDefault(); filaSugEscolher(FILA_SUG.i) }   // sem item marcado, Enter adiciona o texto digitado
+  else if (e.key === 'Escape' && !$('fila-sug').hidden) { e.preventDefault(); filaSugFechar() }
+})
+document.addEventListener('mousedown', e => {                           // mousedown (e não click): escolhe antes de o campo perder o foco
+  const it = e.target.closest && e.target.closest('#fila-sug .fila-sug-item')
+  if (it) { e.preventDefault(); filaSugEscolher(+it.dataset.i) }
+})
+document.addEventListener('click', e => { if (!$('fila-sug').hidden && !e.target.closest('#fila-form')) filaSugFechar() })
+document.addEventListener('focusin', e => { if (!$('fila-sug').hidden && !e.target.closest('#fila-form')) filaSugFechar() })
 
 document.addEventListener('keydown', e => {
   if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return
@@ -194,3 +224,13 @@ document.addEventListener('keydown', e => {                   // setas esquerda/
   const prox = abas[(abas.indexOf(t) + (e.key === 'ArrowRight' ? 1 : abas.length - 1)) % abas.length]
   e.preventDefault(); prox.focus(); prox.click()
 })
+
+/* Galeria de GIFs do Bestiário: o contador "1 / 3" e as setas acompanham a rolagem (scroll não borbulha, por isso captura) */
+document.addEventListener('scroll', e => {
+  const f = e.target
+  if (!f || !f.classList || !f.classList.contains('bs-gal-faixa')) return
+  const g = f.closest('.bs-gal'), n = f.children.length
+  const i = Math.max(0, Math.min(n - 1, Math.round(f.scrollLeft / Math.max(1, (f.scrollWidth - f.clientWidth) / Math.max(1, n - 1)))))
+  g.querySelector('.bs-gal-n').textContent = (i + 1) + ' / ' + n
+  const b = g.querySelectorAll('.bs-gal-b'); b[0].disabled = i === 0; b[1].disabled = i === n - 1
+}, true)

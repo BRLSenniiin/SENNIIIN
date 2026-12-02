@@ -36,7 +36,11 @@ JOGOS['ID-DO-JOGO'] = {
   bestiario: [                   // tipo = criatura | humano | robo
     { id: 'inimigo-exemplo', tipo: 'criatura', nome: 'Exemplo: inimigo', img: '',
       resumo: { pt: 'Resumo do inimigo.', en: 'Enemy summary.' }, locais: ['Exemplo: local'],
-      stats: [ { rot: { pt: 'Vida', en: 'Health' }, v: { pt: 'a preencher', en: 'to fill in' } } ] }
+      stats: [ { rot: { pt: 'Vida', en: 'Health' }, v: { pt: 'a preencher', en: 'to fill in' } } ],
+      info: [ { k: 'comportamento', gif: '', itens: [ { pt: 'Exemplo: como o inimigo se move.', en: 'Example: how the enemy moves.' } ] },
+              { k: 'ataques', gif: ['', ''], itens: [ { pt: 'Exemplo: primeiro ataque.', en: 'Example: first attack.' }, { pt: 'Exemplo: segundo ataque.', en: 'Example: second attack.' } ] } ],
+      // Botões: onde | comportamento | ataques | poderes | formas | fracos | enfrentar | detalhes. gif: '' = uma moldura; gif: [ 'a.gif', 'b.gif' ] = galeria rolável (botão com mais de uma coisa).
+    }
   ],
   personagens: [
     { id: 'personagem-exemplo', nome: 'Exemplo: personagem', funcao: { pt: 'Função', en: 'Role' }, img: '',

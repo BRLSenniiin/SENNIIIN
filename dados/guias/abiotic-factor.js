@@ -60,12 +60,12 @@ JOGOS['abiotic-factor'] = {
         passos: [
           { cap: { pt: 'Hidroplanta · Robotics', en: 'Hydroplant · Robotics' }, t: { pt: 'Use um Hyper-Dense Neural Chip no tanque com o cérebro da Kylie Muir, na Robotics, para obter a Kylie (berloque). Comece assim que chegar lá, em vez de deixar para o fim.', en: 'Use a Hyper-Dense Neural Chip on the tank with Kylie Muir\'s brain in Robotics to get Kylie (trinket). Start as soon as you get there instead of leaving it for the end.' } },
           { cap: { pt: 'Até o fim', en: 'To the end' }, t: { pt: 'Leve a Kylie aos laboratórios botânicos, coloque-a em um robô de segurança e vá até o Albatross.', en: 'Bring Kylie to the botanical labs, put her in a security bot and go to the Albatross.' } },
-          { cap: { pt: 'Se já terminou o jogo', en: 'If you already finished the game' }, t: { pt: 'Ainda dá para fazer depois dos créditos, segundo jogadores do Steam. Se a Kylie já foi transferida para outro corpo, leve a versão dela em gerador no inventário (sem equipar) para colocá-la no corpo.', en: 'It can still be done after the credits, according to Steam players. If Kylie was already moved into another body, carry her generator version in your inventory (not equipped) to put her in the body.' }, sub: [{ pt: 'Relatos da comunidade, sem confirmação oficial: um jogador diz que concluiu depois do remake dela.', en: 'Community reports, not officially confirmed: one player says they finished it after her remake.' }] }
+          { cap: { pt: 'Se já terminou o jogo', en: 'If you already finished the game' }, t: { pt: 'Ainda dá para fazer depois dos créditos, mas confirme no seu jogo. Se a Kylie já foi transferida para outro corpo, leve a versão dela em gerador no inventário (sem equipar) para colocá-la no corpo.', en: 'It can still be done after the credits, but check it in your own game. If Kylie was already moved into another body, carry her generator version in your inventory (not equipped) to put her in the body.' }, sub: [{ pt: 'Sem confirmação oficial: há quem tenha concluído depois do remake dela.', en: 'Not officially confirmed: some have finished it after her remake.' }] }
         ],
         fonte: { pt: 'Análise própria.', en: 'Own analysis.' } },
-      { cor: 'rose', onde: 'Registro', t: { pt: 'Entradas do Registro que se perdem', en: 'Registry entries that can be lost' }, d: { pt: 'Algumas entradas do Registro dependem de conversar com NPCs que mudam de lugar, mudam de fala ou morrem com o avanço da história. Passado o ponto, elas somem.', en: 'Some Registry entries depend on talking to NPCs who move, change their dialogue or die as the story advances. Once you pass that point, they are gone.' }, trofeus: [], passos: [{ cap: { pt: 'Quais entradas', en: 'Which entries' }, t: { pt: 'Segundo relatos, as que mais escapam são as ligadas a estes NPCs:', en: 'According to reports, the ones that slip away most are tied to these NPCs:' }, sub: [{ pt: 'Ferreiro e Order Grunt: falar antes de encontrar a Frake.', en: 'Blacksmith and Order Grunt: talk to them before you meet Frake.' }, { pt: 'Marion: falar antes da segunda metade do diálogo dele. Hoje ele vira trader e repete essa metade, mas a primeira se perde.', en: 'Marion: talk to him before the second half of his dialogue. He now becomes a trader and repeats that half, but the first half is lost.' }, { pt: 'Manufacturing West: a NPC da entrada morre.', en: 'Manufacturing West: the NPC for the entry dies.' }, { pt: 'Dark Lens: a NPC se muda e precisa ser contatada antes de certo ponto da história.', en: 'Dark Lens: the NPC moves and must be talked to before a certain story point.' }, { pt: 'Order Medic (primeira entrada): quem dispara a entrada deixa de aparecer no lugar.', en: 'Order Medic (first entry): the one that triggers the entry no longer spawns in place.' }] }, { cap: { pt: 'Antes de avançar', en: 'Before moving on' }, t: { pt: 'Converse com todos os NPCs do setor antes de cruzar um marco de história, principalmente os que se mudam.', en: 'Talk to every NPC in the sector before crossing a story milestone, especially the ones who relocate.' } }, { cap: { pt: 'Se já perdeu', en: 'If you already missed one' }, t: { pt: 'Jogadores de PC relatam que dá para copiar os dados do personagem para um mundo novo e reiniciar a história para pegar as entradas.', en: 'PC players report you can copy your character data to a new world and restart the story to get the entries.' }, sub: [{ pt: 'Faça backup de todos os saves antes. Em geral só funciona em solo.', en: 'Back up all your saves first. It usually only works in solo.' }, { pt: 'Deixe o personagem novo e o antigo perto do elevador inicial. Você perde o progresso de história, mas mantém o equipamento.', en: 'Leave the new and old characters near the starting elevator. You lose story progress but keep your gear.' }, { pt: 'Esse truque é de edição de arquivo no PC (Steam); não há relato dele no console.', en: 'This trick is a PC (Steam) file edit; there are no reports of it on console.' }] }], fonte: { pt: 'Análise própria.', en: 'Own analysis.' } },
+      { cor: 'rose', onde: 'Registro', t: { pt: 'Entradas do Registro que se perdem', en: 'Registry entries that can be lost' }, d: { pt: 'Algumas entradas do Registro dependem de conversar com NPCs que mudam de lugar, mudam de fala ou morrem com o avanço da história. Passado o ponto, elas somem.', en: 'Some Registry entries depend on talking to NPCs who move, change their dialogue or die as the story advances. Once you pass that point, they are gone.' }, trofeus: [], passos: [{ cap: { pt: 'Quais entradas', en: 'Which entries' }, t: { pt: 'As que mais escapam são as ligadas a estes NPCs:', en: 'The ones that slip away most are tied to these NPCs:' }, sub: [{ pt: 'Ferreiro e Order Grunt: falar antes de encontrar a Frake.', en: 'Blacksmith and Order Grunt: talk to them before you meet Frake.' }, { pt: 'Marion: falar antes da segunda metade do diálogo dele. Hoje ele vira trader e repete essa metade, mas a primeira se perde.', en: 'Marion: talk to him before the second half of his dialogue. He now becomes a trader and repeats that half, but the first half is lost.' }, { pt: 'Manufacturing West: a NPC da entrada morre.', en: 'Manufacturing West: the NPC for the entry dies.' }, { pt: 'Dark Lens: a NPC se muda e precisa ser contatada antes de certo ponto da história.', en: 'Dark Lens: the NPC moves and must be talked to before a certain story point.' }, { pt: 'Order Medic (primeira entrada): quem dispara a entrada deixa de aparecer no lugar.', en: 'Order Medic (first entry): the one that triggers the entry no longer spawns in place.' }] }, { cap: { pt: 'Antes de avançar', en: 'Before moving on' }, t: { pt: 'Converse com todos os NPCs do setor antes de cruzar um marco de história, principalmente os que se mudam.', en: 'Talk to every NPC in the sector before crossing a story milestone, especially the ones who relocate.' } }, { cap: { pt: 'Se já perdeu', en: 'If you already missed one' }, t: { pt: 'No PC dá para copiar os dados do personagem para um mundo novo e reiniciar a história para pegar as entradas.', en: 'On PC you can copy your character data to a new world and restart the story to get the entries.' }, sub: [{ pt: 'Faça backup de todos os saves antes. Em geral só funciona em solo.', en: 'Back up all your saves first. It usually only works in solo.' }, { pt: 'Deixe o personagem novo e o antigo perto do elevador inicial. Você perde o progresso de história, mas mantém o equipamento.', en: 'Leave the new and old characters near the starting elevator. You lose story progress but keep your gear.' }, { pt: 'Esse truque é de edição de arquivo no PC (Steam); não há relato dele no console.', en: 'This trick is a PC (Steam) file edit; there are no reports of it on console.' }] }], fonte: { pt: 'Análise própria.', en: 'Own analysis.' } },
       { cor: 'butter', onde: 'IS-0091 · Leyak', t: { pt: 'Friendly Presence: prenda um Leyak', en: 'Friendly Presence: trap a Leyak' }, d: { pt: 'O troféu pede reconter o IS-0091 (ou uma variante). Não é um perdível de verdade, mas exige preparo: uma Unidade de Contenção.', en: 'The trophy asks you to re-contain IS-0091 (or a variant). It is not a true missable, but it needs preparation: a Containment Unit.' }, trofeus: ['956816-friendly-presence'], passos: [{ cap: { pt: 'Prepare', en: 'Prepare' }, t: { pt: 'Fabrique a Containment Unit: 91.', en: 'Craft the Containment Unit: 91.' } }, { cap: { pt: 'Prenda', en: 'Trap it' }, t: { pt: 'Use uma lâmpada de raio-X ou uma torre de raio-X em um Leyak perto da unidade, para prendê-lo dentro dela.', en: 'Use an X-ray lamp or X-ray tower on a Leyak near the unit to trap it inside.' } }, { cap: { pt: 'Alternativa', en: 'Alternative' }, t: { pt: 'Também funciona com um Krause, nas áreas congeladas. O autor achou o Leyak mais fácil porque ele nunca deixa o jogador em paz.', en: 'It also works with a Krause in the frozen areas. The author found the Leyak easier because it never leaves you alone.' } }, { cap: { pt: 'Depois de prender', en: 'After trapping' }, t: { pt: 'Manter o Leyak contido exige o Greyeb, mas não é necessário: só prendê-lo já libera o troféu.', en: 'Keeping the Leyak contained takes Greyeb, but you do not need it: just trapping it unlocks the trophy.' } }], fonte: { pt: 'Análise própria.', en: 'Own analysis.' } },
-      { cor: 'butter', onde: 'Mines', t: { pt: 'Dummy: o boneco atrás do portal', en: 'Dummy: the pet dummy behind the portal' }, d: { pt: 'O troféu está numa área escondida nas Minas. É fácil de passar batido e exige levar um jump pad para chegar lá.', en: 'The trophy sits in a hidden area in the Mines. It is easy to overlook and you must bring a jump pad to reach it.' }, trofeus: ['956802-dummy'], passos: [{ cap: { pt: 'Leve um jump pad', en: 'Bring a jump pad' }, t: { pt: 'Você precisa de um jump pad para subir até o ponto do portal.', en: 'You need a jump pad to climb up to the portal.' } }, { cap: { pt: 'Nas Minas', en: 'In the Mines' }, t: { pt: 'Vá à sala onde dá para definir o ponto de respawn. Na sala em frente, com armários, há um caminho elevado com uma escada quebrada.', en: 'Go to the room where you can set your respawn point. In the room across from it, with lockers, there is a raised path with a broken ladder.' } }, { cap: { pt: 'Suba', en: 'Climb up' }, t: { pt: 'Use o jump pad para chegar ao caminho elevado.', en: 'Use the jump pad to reach the raised path.' }, sub: [{ pt: 'Dica da comunidade: dá para pular no banco, depois na máquina de venda e passar o corrimão. Cadeiras ajudam a ganhar altura, e há algumas no escritório ao lado.', en: 'Community tip: you can jump onto the bench, then the vending machine, then over the rail. Chairs help with height, and there are some in the office next door.' }] }, { cap: { pt: 'O portal', en: 'The portal' }, t: { pt: 'Lá em cima há um portal para a área do tutorial. Interaja com o Pest Dummy que está lá para liberar o troféu.', en: 'Up there is a portal to the tutorial area. Interact with the Pest Dummy there to unlock the trophy.' } }], fonte: { pt: 'Análise própria.', en: 'Own analysis.' } },
+      { cor: 'butter', onde: 'Mines', t: { pt: 'Dummy: o boneco atrás do portal', en: 'Dummy: the pet dummy behind the portal' }, d: { pt: 'O troféu está numa área escondida nas Minas. É fácil de passar batido e exige levar um jump pad para chegar lá.', en: 'The trophy sits in a hidden area in the Mines. It is easy to overlook and you must bring a jump pad to reach it.' }, trofeus: ['956802-dummy'], passos: [{ cap: { pt: 'Leve um jump pad', en: 'Bring a jump pad' }, t: { pt: 'Você precisa de um jump pad para subir até o ponto do portal.', en: 'You need a jump pad to climb up to the portal.' } }, { cap: { pt: 'Nas Minas', en: 'In the Mines' }, t: { pt: 'Vá à sala onde dá para definir o ponto de respawn. Na sala em frente, com armários, há um caminho elevado com uma escada quebrada.', en: 'Go to the room where you can set your respawn point. In the room across from it, with lockers, there is a raised path with a broken ladder.' } }, { cap: { pt: 'Suba', en: 'Climb up' }, t: { pt: 'Use o jump pad para chegar ao caminho elevado.', en: 'Use the jump pad to reach the raised path.' }, sub: [{ pt: 'Dica: dá para pular no banco, depois na máquina de venda e passar o corrimão. Cadeiras ajudam a ganhar altura, e há algumas no escritório ao lado.', en: 'Tip: you can jump onto the bench, then the vending machine, then over the rail. Chairs help with height, and there are some in the office next door.' }] }, { cap: { pt: 'O portal', en: 'The portal' }, t: { pt: 'Lá em cima há um portal para a área do tutorial. Interaja com o Pest Dummy que está lá para liberar o troféu.', en: 'Up there is a portal to the tutorial area. Interact with the Pest Dummy there to unlock the trophy.' } }], fonte: { pt: 'Análise própria.', en: 'Own analysis.' } },
       { cor: 'butter', onde: 'Mycofields', t: { pt: 'Mycelium about the Consilium: o Mushroom Helmet', en: 'Mycelium about the Consilium: the Mushroom Helmet' }, d: { pt: 'O troféu pede fabricar e vestir o Mushroom Helmet. Não é perdível, mas precisa de três materiais, um deles um crânio.', en: 'The trophy asks you to craft and wear the Mushroom Helmet. It is not missable, but it takes three materials, one of them a skull.' }, trofeus: ['956786-mycelium-about-the-consilium'], passos: [{ cap: { pt: 'Materiais', en: 'Materials' }, t: { pt: 'Junte 1 Mushroom Peccary Skull, 1 Giga Glue e 2 Refined Carbon.', en: 'Gather 1 Mushroom Peccary Skull, 1 Giga Glue and 2 Refined Carbon.' } }, { cap: { pt: 'Fabrique', en: 'Craft' }, t: { pt: 'Fabrique o Mushroom Helmet com esses materiais.', en: 'Craft the Mushroom Helmet with those materials.' } }, { cap: { pt: 'Vista', en: 'Wear it' }, t: { pt: 'Equipe o capacete para liberar o troféu.', en: 'Equip the helmet to unlock the trophy.' } }], fonte: { pt: 'Análise própria.', en: 'Own analysis.' } },
       { cor: 'butter', onde: 'Village Den da\'ko Yeer', t: { pt: 'The Village: o portal vermelho', en: 'The Village: the red portal' }, d: { pt: 'O troféu libera ao sair da Village Den da\'ko Yeer pelo portal vermelho, que só aparece depois de obter a Anti-Fungal Gelatin.', en: 'The trophy unlocks when you leave Village Den da\'ko Yeer through the red portal, which only appears after you obtain the Anti-Fungal Gelatin.' }, trofeus: ['956809-the-village'], passos: [{ cap: { pt: 'Antes de sair', en: 'Before leaving' }, t: { pt: 'Obtenha a Anti-Fungal Gelatin dentro da Village Den da\'ko Yeer.', en: 'Obtain the Anti-Fungal Gelatin inside Village Den da\'ko Yeer.' } }, { cap: { pt: 'O portal', en: 'The portal' }, t: { pt: 'Depois de obtê-la, aparece um portal vermelho.', en: 'After you get it, a red portal appears.' } }, { cap: { pt: 'Saia', en: 'Exit' }, t: { pt: 'Saia da Village pelo portal vermelho para liberar o troféu.', en: 'Exit the Village through the red portal to unlock the trophy.' } }], fonte: { pt: 'Análise própria.', en: 'Own analysis.' } }
     ],
@@ -76,7 +76,6 @@ JOGOS['abiotic-factor'] = {
     ocultas: ['dlcs'],   // a aba DLCs só aparece onde o jogo a usa (hoje: Vampire Survivors)
     descoberto: { jogabilidade: 5, roteiro: 5, mapas: 0, bestiario: 5, personagens: 5, equipamentos: 5, armaduras: 5, trofeus: 100, perdiveis: 100,
       objetos: 0, veiculos: 0, profissoes: 0, tracos: 0, habilidades: 0, gatepal: 0, lore: 0, compendio: 0, hologramas: 0, emails: 0, registro: 0, anteversos: 0, gate101: 0, metajogo: 0, bugs: 0 },
-    wiki: 'https://abioticfactor.wiki.gg/wiki/',
     // Objetos (aba Objetos): grade de 3 colunas; cada item abre um pop-up centralizado. Campos opcionais por item:
     //   nome, cat: 'recurso', img: 'imagens/objetos/arquivo.png', tipo: { pt, en }, peso, dur, reparo,
     //   dados: [ [ { pt, en } (rótulo), { pt, en } ou texto (valor) ] ], efeito: { pt, en }, nota: { pt, en }
@@ -282,7 +281,12 @@ JOGOS['abiotic-factor'] = {
     //   vida: [ { rot: { pt, en }, v: 120 }, ... ]   barras por parte do corpo (a maior define a escala); some se não houver
     //   stats: [ { rot: { pt, en }, v: { pt, en } | 'texto' }, ... ]   números rápidos (dano, origem, reaparição...)
     //   alerta: { t: { pt, en }, ir: 'perdiveis' }   aviso em destaque que liga a outra página do guia
-    //   info: [ { k: 'onde'|'comportamento'|'ataques'|'fracos'|'enfrentar'|'detalhes', itens: [ { pt, en }, ... ] }, ... ]   uma aba por item
+    //   info: [ { k: 'onde'|'comportamento'|'ataques'|'poderes'|'fracos'|'enfrentar'|'detalhes', itens: [ { pt, en }, ... ] }, ... ]   uma aba (botão) por item
+    //         Cada botão pode ter, além do texto (itens), um GIF que aparece ao clicar nele: gif: 'imagens/nome.gif'  legGif: { pt, en } (legenda, opcional).
+    //         Ex.: { k: 'ataques', gif: 'imagens/leyak-ataque.gif', itens: [ ... ] }. gif: '' mostra a moldura vazia; sem o campo gif, o botão só mostra o texto.
+    //         Botão que fala de MAIS DE UMA coisa (vários ataques, formas, poderes) usa uma GALERIA rolável: gif: [ 'imagens/a.gif', { src: 'imagens/b.gif', leg: { pt, en } }, '' ].
+    //         Cada item é uma moldura; '' deixa a moldura vazia. Com um só item, ou gif como texto, aparece uma moldura simples. Botões novos: 'formas' (Formas) além dos já existentes.
+    //         Para um botão com outro nome, use rot: { pt: 'Nome', en: 'Name' } (o ícone é o da chave k; 'detalhes' se a chave não tiver ícone).
     //   solta: [ 'Item' | { n: 'Item', p: '100%' } ]   coleta: [ ... ]   soltaNota: { pt, en }   (a aba "Drops" aparece sozinha)
     //   fontes: [ { n: 'Nome da fonte', u: 'https://...' } ]
     //   img: 'imagens/nome.png'   retrato da criatura. Use PNG com fundo transparente: ele fica sobre o brilho da cor do tipo. Vazio ('') mostra a moldura vazia. Mantenha o ícone/moldura se o arquivo não carregar.
@@ -297,30 +301,29 @@ JOGOS['abiotic-factor'] = {
           { rot: { pt: 'Origem', en: 'Origin' }, v: 'Anteverse 33' }
         ],
         info: [
-          { k: 'onde', itens: [
+          { k: 'onde', gif: '', itens: [
             { pt: 'Aparece depois que você entra em XR Containment, em Cascade Laboratories.', en: 'Appears after you enter XR Containment in Cascade Laboratories.' },
             { pt: 'Não aparece nos Mundos de Portal (exceto Rise e The Pool Room) nem no Security Sector.', en: 'Cannot appear in Portal Worlds (except Rise and The Pool Room) or in the Security Sector.' }
           ] },
-          { k: 'ataques', itens: [
+          { k: 'ataques', gif: ['', '', ''], itens: [
             { pt: 'O ataque causa 100 de dano cortante e ignora a armadura.', en: 'Her attack deals 100 sharp damage and ignores armor.' },
             { pt: 'Ataca se você chega perto demais e persegue quem corre.', en: 'She attacks if you get too close and chases players who run.' },
             { pt: 'Mira um jogador por vez, e só ele consegue vê-la.', en: 'She targets one player at a time, and only that player can see her.' }
           ] },
-          { k: 'fracos', itens: [
+          { k: 'fracos', gif: '', itens: [
             { pt: 'Só se move quando você não a vê em linha reta ou está além de certa distância.', en: 'She only moves when not in your direct line of sight or beyond a certain distance.' },
             { pt: 'Some depois de 10 a 30 segundos sendo observada sem obstáculos.', en: 'She vanishes after about 10 to 30 seconds of unobstructed observation.' },
             { pt: 'Não atravessa paredes, mas passa por portas e itens colocados.', en: 'She cannot pass through walls, but can pass through doors and deployables.' },
             { pt: 'Dano de campo de raios X a afeta; meios convencionais não a ferem.', en: 'X-Ray Field damage affects her; conventional means cannot harm her.' }
           ] },
-          { k: 'enfrentar', itens: [
+          { k: 'enfrentar', gif: '', itens: [
             { pt: 'Afaste-a com X-Ray Tower, X-Ray Lamp ou as variantes OX.', en: 'Repel her with an X-Ray Tower, X-Ray Lamp or the OX variants.' },
             { pt: 'Janelas quebráveis parecem contar como "encarar"; portas, janelas inquebráveis e cercas, em geral, não.', en: 'Breakable windows seem to count as staring; doors, unbreakable windows and fences generally do not.' },
             { pt: 'O Sensory Companion ou o pet Leyak Pest protegem bastante contra ela.', en: 'Equipping the Sensory Companion or the Leyak Pest pet mostly protects against her.' }
           ] }
         ],
         solta: ['Leyak Essence'],
-        soltaNota: { pt: 'Com a Containment Unit: 91 abastecida (bastam dois Greyeb, que duram uma semana no jogo), a Leyak Essence cai da calha toda vez que chega às 6h.', en: 'With Containment Unit: 91 fueled (two Greyeb are enough, lasting one in-game week), the Leyak Essence drops from the chute every time it hits 6 AM.' },
-        fontes: [ { n: 'Wiki do jogo', u: 'https://abioticfactor.wiki.gg/wiki/Leyak' }, { n: 'Game Rant', u: 'https://gamerant.com/abiotic-factor-all-enemies-types-strengths-weaknesses-what-they-do/' } ] },
+        soltaNota: { pt: 'Com a Containment Unit: 91 abastecida (bastam dois Greyeb, que duram uma semana no jogo), a Leyak Essence cai da calha toda vez que chega às 6h.', en: 'With Containment Unit: 91 fueled (two Greyeb are enough, lasting one in-game week), the Leyak Essence drops from the chute every time it hits 6 AM.' } },
       { id: 'lab-rat', tipo: 'humano', nome: 'Lab Rat', codigo: 'Order: Inquisitor',
         img: '',
         resumo: { pt: 'Soldado neutro da Order que prefere fugir a lutar. Um deles precisa ser capturado vivo para o troféu Rato de Laboratório.', en: 'A neutral Order soldier that would rather flee than fight. One must be captured alive for the Lab Rat trophy.' },
@@ -335,21 +338,21 @@ JOGOS['abiotic-factor'] = {
         ],
         alerta: { t: { pt: 'Perdível: construa o Net Launcher antes de matar todos os Lab Rats.', en: 'Missable: build the Net Launcher before you kill all the Lab Rats.' }, ir: 'perdiveis' },
         info: [
-          { k: 'onde', itens: [
+          { k: 'onde', gif: '', itens: [
             { pt: 'Encontrado nas Facilities; aparece mais conforme você avança, principalmente no Office Sector.', en: 'Found in the Facilities; it appears more as you progress, mostly in the Office Sector.' },
             { pt: 'Patrulha áreas das Facilities e usa scanners para procurar ameaças.', en: 'Patrols Facilities areas and uses scanners to look for threats.' }
           ] },
-          { k: 'comportamento', itens: [
+          { k: 'comportamento', gif: '', itens: [
             { pt: 'Costuma fugir em vez de lutar, mas às vezes revida.', en: 'Usually flees instead of fighting, but sometimes fights back.' },
             { pt: 'Ataca inimigos que não são da Order em autodefesa.', en: 'Attacks non-Order enemies in self-defense.' },
             { pt: 'Tem audição melhor que a de outros humanos e pode virar hostil se ouvir você.', en: 'Has better hearing than other humans and may turn hostile if it hears you.' }
           ] },
-          { k: 'ataques', itens: [
+          { k: 'ataques', gif: ['', '', ''], itens: [
             { pt: 'Golpe corpo a corpo de 65 de dano contundente.', en: 'Melee strike for 65 blunt damage.' },
             { pt: 'Às vezes dá uma única pancada forte, com muito empurrão.', en: 'Occasionally throws a single powerful swipe with heavy knockback.' },
             { pt: 'Emite radiação em um raio pequeno; ficar exposto demais dá o status Radiação.', en: 'Emits radiation in a small radius; staying exposed too long gives you the Radiation status.' }
           ] },
-          { k: 'enfrentar', itens: [
+          { k: 'enfrentar', gif: '', itens: [
             { pt: 'Chegue por trás, em silêncio, com uma arma forte. Ele só luta corpo a corpo, então atacar de longe também funciona.', en: 'Sneak up from behind with a strong weapon. It only fights in melee, so attacking from range also works.' },
             { pt: 'Se ele fugir, siga as partículas de radiação e o rastro de itens que deixa.', en: 'If it flees, follow the radiation particles and the item trail it leaves.' },
             { pt: 'Proteja-se da radiação ao lutar de perto.', en: 'Protect yourself from radiation when fighting up close.' },
@@ -359,8 +362,7 @@ JOGOS['abiotic-factor'] = {
         ],
         solta: [ { n: 'Rat Scanner', p: '100%' }, { n: 'Rat Pack', p: '100% · Net Launcher' }, { n: 'Ornate Key', p: '3%' } ],
         coleta: [ { n: 'Human Skull', p: '100%' }, { n: 'Human Arm (Military)', p: '50%' }, { n: 'Rat Suit', p: '7,5%' }, 'Bio Scrap' ],
-        soltaNota: { pt: 'Em fuga, ele também larga 1 sucata (Tech, Metal, Glass, Plastic ou Cloth) pelo caminho. Há drops que dependem do progresso, como Lodestone Fragment, Hexwood e Arcane Scrap.', en: 'While fleeing, it also drops 1 scrap (Tech, Metal, Glass, Plastic or Cloth) behind it. Some drops depend on progress, such as Lodestone Fragment, Hexwood and Arcane Scrap.' },
-        fontes: [ { n: 'Wiki do jogo', u: 'https://abioticfactor.wiki.gg/wiki/Lab_Rat' }, { n: 'Game Rant', u: 'https://gamerant.com/abiotic-factor-all-enemies-types-strengths-weaknesses-what-they-do/' } ] },
+        soltaNota: { pt: 'Em fuga, ele também larga 1 sucata (Tech, Metal, Glass, Plastic ou Cloth) pelo caminho. Há drops que dependem do progresso, como Lodestone Fragment, Hexwood e Arcane Scrap.', en: 'While fleeing, it also drops 1 scrap (Tech, Metal, Glass, Plastic or Cloth) behind it. Some drops depend on progress, such as Lodestone Fragment, Hexwood and Arcane Scrap.' } },
       { id: 'containment-bot', tipo: 'robo', nome: 'Containment Bot', codigo: 'G.A.I.A.',
         img: '',
         resumo: { pt: 'Variante mais forte do Security Bot: dorme no pod de carga de dia, patrulha à noite e tenta capturar em vez de matar.', en: 'A stronger Security Bot variant: sleeps in its charging pod by day, patrols at night and tries to capture rather than kill.' },
@@ -375,29 +377,29 @@ JOGOS['abiotic-factor'] = {
           { rot: { pt: 'Movimento', en: 'Movement' }, v: { pt: 'corre em velocidade maior', en: 'sprints at increased speed' } }
         ],
         info: [
-          { k: 'onde', itens: [
+          { k: 'onde', gif: '', itens: [
             { pt: 'Cascade Laboratories, logo antes da porta da Vacuum Chamber que leva ao Security Sector.', en: 'Cascade Laboratories, right before the Vacuum Chamber Door leading to the Security Sector.' },
             { pt: 'Wildlife Pens Lobby, perto do bonde, no Aquarium.', en: 'Wildlife Pens Lobby, by the tram in the Aquarium.' },
             { pt: 'Adjustment Wing.', en: 'Adjustment Wing.' },
             { pt: 'Containment Block Dirac, no posto de segurança antes do Containment Block Anning.', en: 'Containment Block Dirac, at the security checkpoint before Containment Block Anning.' }
           ] },
-          { k: 'comportamento', itens: [
+          { k: 'comportamento', gif: '', itens: [
             { pt: 'Fica no pod de carga durante o dia e patrulha à noite.', en: 'Stays in its charging pod by day and patrols at night.' },
             { pt: 'Ativa quando algo chega perto do pod, marcado por listras roxas de perigo.', en: 'Activates when anything comes near its pod, marked by purple hazard stripes.' },
             { pt: 'É hostil a jogadores, soldados da Order e objetos colocados perto da rota de patrulha.', en: 'Hostile to players, Order soldiers and player-placed objects near its patrol path.' },
             { pt: 'Tenta capturar em vez de matar: prende o alvo numa cela.', en: 'Tries to capture targets rather than kill them, imprisoning them in a holding cell.' }
           ] },
-          { k: 'ataques', itens: [
+          { k: 'ataques', gif: ['', '', ''], itens: [
             { pt: '<strong>Thunder Fist:</strong> golpe corpo a corpo que atordoa quem está com escudo.', en: '<strong>Thunder Fist:</strong> a melee swing that stuns a shielded player.' },
             { pt: '<strong>Capture Target:</strong> agarra o alvo, impede usar itens e armas e sempre quebra uma perna (se não houver uma já quebrada).', en: '<strong>Capture Target:</strong> grabs the target, blocks item and weapon use, and always breaks a leg (unless one is already broken).' },
             { pt: 'Não consegue agarrar entidades não humanas: contra elas, ataca até matar.', en: 'Cannot grab non-human entities, so it attacks them until they die.' }
           ] },
-          { k: 'fracos', itens: [
+          { k: 'fracos', gif: '', itens: [
             { pt: 'Armas de alcance estendido, como lanças.', en: 'Extended-reach weapons, such as spears.' },
             { pt: 'Sofre menos dano de Door Bash.', en: 'Less affected by Door Bash damage.' },
             { pt: 'Zerar a vida do tronco não o mata: os golpes seguintes vão para a cabeça. Só pelo tronco, são na prática 800 de vida; acertar o olho (a cabeça) é a alternativa.', en: 'Torso reaching 0 HP does not kill it: further hits go to the head pool. Torso-only, that is effectively 800 HP; hitting the eye (its head) is the alternative.' }
           ] },
-          { k: 'enfrentar', itens: [
+          { k: 'enfrentar', gif: '', itens: [
             { pt: 'Electro-Thrower e Electron Grenade matam rápido.', en: 'The Electro-Thrower and Electron Grenade kill quickly.' },
             { pt: 'Shock Traps e Tesla Coils perto do pod são um método de baixo risco; o Glow Shard reduz o risco dos Tesla Coils.', en: 'Shock Traps and Tesla Coils near a pod are a relatively low-risk method; the Glow Shard reduces the risk from Tesla Coils.' },
             { pt: 'Com o Night Pass, ele ignora você e dá para passar pelos pods com segurança.', en: 'With the Night Pass it ignores you, letting you pass the pods safely.' },
@@ -406,8 +408,7 @@ JOGOS['abiotic-factor'] = {
         ],
         solta: [ { n: 'Jailbroken CPU', p: '100%' }, { n: 'Vit', p: '100%' }, { n: 'Fizz Bang', p: '100%' }, { n: 'Rootbear', p: '100%' }, { n: 'Pop Snarkle', p: '100%' }, { n: 'Kizz Cola', p: '100%' } ],
         coleta: [ { n: 'Metal Scrap', p: '×10' }, { n: 'Tech Scrap', p: '×5' }, { n: 'Glass Scrap', p: '×1' }, { n: 'Coil', p: '×1' }, { n: 'Robot Oil', p: '100%' } ],
-        soltaNota: { pt: 'Na coleta, as quantidades são garantidas e há 50% de chance de um pouco mais.', en: 'On harvest, the amounts are guaranteed and there is a 50% chance of a few more.' },
-        fontes: [ { n: 'Wiki do jogo', u: 'https://abioticfactor.wiki.gg/wiki/Containment_Bot' }, { n: 'Game Rant', u: 'https://gamerant.com/abiotic-factor-all-enemies-types-strengths-weaknesses-what-they-do/' } ] }
+        soltaNota: { pt: 'Na coleta, as quantidades são garantidas e há 50% de chance de um pouco mais.', en: 'On harvest, the amounts are guaranteed and there is a 50% chance of a few more.' } }
     ],
     // Personagens: cada pessoa pode ser um cartão simples ({ nome, papel, nota }) ou uma FICHA DE PESSOA (retrato em pé à direita, duas por fileira).
     // Campos da ficha (todos opcionais, exceto nome):
@@ -429,8 +430,7 @@ JOGOS['abiotic-factor'] = {
         mais: [
           { pt: 'Ao se despedir, aconselha: "Se esconda em algum lugar, mas não aqui, certo? Feche a porta!"', en: 'As you leave, he advises: "Hide somewhere, but not here, alright? Close the door!"' },
           { pt: 'Curiosidade: o nome Gaz, lido de trás para frente, é "Zag", o diretor de design do jogo. Na versão 1.0, o personagem foi atualizado para ficar mais parecido com ele.', en: 'Trivia: Gaz spelled backwards is "Zag", the game\'s design director. In version 1.0 the character was updated to look more like him.' }
-        ],
-        fontes: [ { n: 'Wiki do jogo', u: 'https://abioticfactor.wiki.gg/wiki/Gaz' } ] },
+        ] },
       { id: 'warren-bunning', nome: 'Warren Bunning', funcao: { pt: 'Oficial de segurança', en: 'Security Officer' },
         img: '',
         resumo: { pt: 'Ex-segurança de shopping de Sydney que virou especialista em segurança subterrânea. Esperava bom salário e trabalho tranquilo, mas a mudança para Cascade "não saiu como esperado".', en: 'A Sydney ex-mall cop turned subterranean security specialist. He expected good pay and an easy job, but the move to Cascade "hasn\'t gone quite as expected".' },
@@ -446,9 +446,8 @@ JOGOS['abiotic-factor'] = {
           { pt: '<strong>Troca:</strong> Night Essence por Magnetic Alloy (liberada ao abrir o Gate 2 no Security Sector).', en: '<strong>Trade:</strong> Night Essence for Magnetic Alloy (unlocked by opening Gate 2 in the Security Sector).' },
           { pt: '<strong>Troca:</strong> Raw Antefish Filet por Stapler (liberada ao passar pelo portal de saída do Far Garden).', en: '<strong>Trade:</strong> Raw Antefish Filet for Stapler (unlocked by going through the Far Garden exit portal).' },
           { pt: '<strong>Troca:</strong> Peccary Skull por Employee Locator.', en: '<strong>Trade:</strong> Peccary Skull for Employee Locator.' },
-          { pt: 'Segundo a wiki, outros funcionários da GATE o chamam de incompetente.', en: 'According to the wiki, other GATE staff call him incompetent.' }
-        ],
-        fontes: [ { n: 'Wiki do jogo', u: 'https://abioticfactor.wiki.gg/wiki/Warren_Bunning' } ] },
+          { pt: 'Outros funcionários da GATE o chamam de incompetente.', en: 'Other GATE staff call him incompetent.' }
+        ] },
       { id: 'kylie-muir', nome: 'Kylie Muir', funcao: { pt: 'Sujeita de experimento', en: 'Experimental Subject' },
         img: '',
         resumo: { pt: 'Paciente tratada de câncer linfático antes de ser recrutada pelo Dr. Stewart Wakeman. Curiosa, grata e carinhosa, chama você de "amigo".', en: 'A patient treated for lymphatic cancer before Dr. Stewart Wakeman recruited her. Curious, grateful and caring, she calls you "friend".' },
@@ -464,8 +463,7 @@ JOGOS['abiotic-factor'] = {
           { pt: 'Ela pode ser um Trinket ou evoluir para um Shield Generator.', en: 'She can be a Trinket or upgrade into a Shield Generator.' },
           { pt: 'Na Botanical Wing, é colocada num Defense Bot modificado (exige entrar no "futuro", Divarication) e depois ajuda em Albatross com seu morteiro e foguetes.', en: 'In the Botanical Wing she is uploaded into a modified Defense Bot (requires entering the "future", Divarication) and later helps at Albatross with her mortar and rockets.' },
           { pt: 'O morteiro causa 200 de dano com 20 s de recarga; o ataque à distância causa 100.', en: 'Her mortar deals 200 damage with a 20 s cooldown; her ranged attack deals 100.' }
-        ],
-        fontes: [ { n: 'Wiki do jogo', u: 'https://abioticfactor.wiki.gg/wiki/Kylie_Muir' } ] }
+        ] }
     ],
     // Equipamentos: { cat: 'melee'|'ranged'|'throw'|'shield', nome: '...', dano: número|null, nota: { pt, en } }
     equipamentos: [
@@ -546,7 +544,7 @@ JOGOS['abiotic-factor'] = {
     detalhes: [
       // EXEMPLOS (fotos da Wikimedia Commons, licença livre, só para demonstrar): troque 'img' e os textos pelos seus, ou apague os itens.
       // As imagens ficam coladas no mural. Ao clicar em uma que tem 'notas', ela abre ali mesmo mostrando as linhas, os textos e as fotos.
-      { t: { pt: 'Exemplo 1: farol', en: 'Example 1: lighthouse' }, larg: 2, img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Westerhever_Nordostblick.jpg?width=1600', alt: { pt: 'Farol de exemplo', en: 'Example lighthouse' },
+      { t: { pt: 'Exemplo 1: farol', en: 'Example 1: lighthouse' }, larg: 2, img: '', alt: { pt: 'Farol de exemplo', en: 'Example lighthouse' },
         d: { pt: 'Clique na imagem para abrir; clique de novo para fechar. Cada texto fica preso por uma linha a um ponto da imagem.', en: 'Click the image to open it; click again to close. Each text is tied by a line to a point on the image.' },
         notas: [
           { x: 18, y: 16, t: { pt: 'Primeiro ponto', en: 'First point' }, d: { pt: 'Texto sobre este detalhe da imagem.', en: 'Text about this detail of the image.' } },
@@ -554,19 +552,19 @@ JOGOS['abiotic-factor'] = {
           { x: 30, y: 80, d: { pt: 'Um texto também pode ficar sem título.', en: 'A text can also have no title.' } },
           { x: 86, y: 70, img: 'data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22 viewBox=%220 0 200 200%22%3E%3Crect width=%22200%22 height=%22200%22 fill=%22%232a1218%22/%3E%3Ccircle cx=%22100%22 cy=%2278%22 r=%2238%22 fill=%22%23a42a44%22/%3E%3Cpath d=%22M28 200 C34 138 70 122 100 122 C130 122 166 138 172 200 Z%22 fill=%22%23a42a44%22/%3E%3C/svg%3E', alt: { pt: 'Autor da imagem', en: 'Image author' } }
         ] },
-      { t: { pt: 'Exemplo: imagem comum', en: 'Example: plain image' }, img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Upper_Yosemite_fall_with_reflection_1.jpg?width=900' },
-      { t: { pt: 'Exemplo 2: cachoeira', en: 'Example 2: waterfall' }, img: 'https://commons.wikimedia.org/wiki/Special:FilePath/038_Svartifoss_waterfall_(Iceland)_Photo_by_Giles_Laurent.jpg?width=900', alt: { pt: 'Cachoeira de exemplo', en: 'Example waterfall' },
+      { t: { pt: 'Exemplo: imagem comum', en: 'Example: plain image' }, img: '' },
+      { t: { pt: 'Exemplo 2: cachoeira', en: 'Example 2: waterfall' }, img: '', alt: { pt: 'Cachoeira de exemplo', en: 'Example waterfall' },
         d: { pt: 'Cada imagem tem a sua própria largura e altura.', en: 'Each image has its own width and height.' },
         notas: [
           { x: 50, y: 30, t: { pt: 'Ponto em foco', en: 'Focus point' }, d: { pt: 'Descrição do que está em destaque.', en: 'Description of what is in focus.' } },
           { x: 24, y: 72, d: { pt: 'Texto solto, ligado a um ponto qualquer.', en: 'Loose text, tied to any point.' } },
           { x: 78, y: 62, img: 'data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22 viewBox=%220 0 200 200%22%3E%3Crect width=%22200%22 height=%22200%22 fill=%22%232a1218%22/%3E%3Ccircle cx=%22100%22 cy=%2278%22 r=%2238%22 fill=%22%23a42a44%22/%3E%3Cpath d=%22M28 200 C34 138 70 122 100 122 C130 122 166 138 172 200 Z%22 fill=%22%23a42a44%22/%3E%3C/svg%3E', alt: { pt: 'Quem criou', en: 'Who made it' } }
         ] },
-      { t: { pt: 'Exemplo: imagem comum', en: 'Example: plain image' }, img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pigeon_Point_Lighthouse_(2016).jpg?width=900' },
-      { t: { pt: 'Exemplo: imagem larga', en: 'Example: wide image' }, img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Dry_Falls.jpg?width=1200', larg: 2 },
-      { t: { pt: 'Exemplo: imagem comum', en: 'Example: plain image' }, img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Wahkeena_Falls_October_2019.jpg?width=900' },
-      { t: { pt: 'Exemplo: imagem comum', en: 'Example: plain image' }, img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Elakala_Waterfalls_Swirling_Pool_Mossy_Rocks.jpg?width=900' },
-      { t: { pt: 'Exemplo: imagem comum', en: 'Example: plain image' }, img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Rainbows_on_Yosemite_Lower_Falls.jpg?width=900' }
+      { t: { pt: 'Exemplo: imagem comum', en: 'Example: plain image' }, img: '' },
+      { t: { pt: 'Exemplo: imagem larga', en: 'Example: wide image' }, img: '', larg: 2 },
+      { t: { pt: 'Exemplo: imagem comum', en: 'Example: plain image' }, img: '' },
+      { t: { pt: 'Exemplo: imagem comum', en: 'Example: plain image' }, img: '' },
+      { t: { pt: 'Exemplo: imagem comum', en: 'Example: plain image' }, img: '' }
     ],
     // Curiosidades, Vozes e Desenvolvedores: dados de exemplo reais (wiki do jogo e Wikipedia). Troque, apague ou acrescente à vontade.
     curiosidades: [
@@ -583,8 +581,7 @@ JOGOS['abiotic-factor'] = {
         neste: { pt: 'Também faz outras vozes do jogo.', en: 'Also voices other characters in the game.' },
         trabalhos: [
           { t: 'Abiotic Factor', ano: 2025, tipo: 'jogo', papel: { pt: 'Diretor de narrativa e de produção; voz de Abe', en: 'Narrative and Production Director; voice of Abe' }, d: { pt: 'Aparece nos créditos como Diretor de narrativa, Diretor de produção e voz de Abe.', en: 'Credited as Narrative Director, Production Director and voice of Abe.' } }
-        ],
-        links: [ { t: 'Créditos na wiki', url: 'https://abioticfactor.wiki.gg/wiki/Credits' } ] },
+        ] },
       { nome: 'Julia "CrissCrossGal" Rendell', papel: { pt: 'Janet', en: 'Janet' } },
       { nome: 'Alanah Pearce', papel: { pt: 'Kylie Muir', en: 'Kylie Muir' },
         neste: { pt: 'Também é roteirista: trabalhou na equipe de roteiro de God of War Ragnarök.', en: 'She is also a writer: she was on the writing team of God of War Ragnarök.' },
@@ -602,8 +599,7 @@ JOGOS['abiotic-factor'] = {
           { img: 'data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22900%22%20height=%221000%22%20viewBox=%220%200%20900%201000%22%3E%3Crect%20width=%22900%22%20height=%221000%22%20fill=%22%231c1517%22/%3E%3Cpath%20d=%22M0%200L900%201000%20M900%200L0%201000%22%20stroke=%22%233a2b2f%22%20stroke-width=%223%22/%3E%3Ctext%20x=%2250%25%22%20y=%2250%25%22%20fill=%22%238c7378%22%20font-family=%22sans-serif%22%20font-size=%2290%22%20text-anchor=%22middle%22%20dominant-baseline=%22middle%22%3EPERSONAGEM%203%3C/text%3E%3C/svg%3E', t: { pt: 'Exemplo: personagem 3', en: 'Example: character 3' } },
           { img: 'data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22700%22%20height=%22900%22%20viewBox=%220%200%20700%20900%22%3E%3Crect%20width=%22700%22%20height=%22900%22%20fill=%22%231c1517%22/%3E%3Cpath%20d=%22M0%200L700%20900%20M700%200L0%20900%22%20stroke=%22%233a2b2f%22%20stroke-width=%223%22/%3E%3Ctext%20x=%2250%25%22%20y=%2250%25%22%20fill=%22%238c7378%22%20font-family=%22sans-serif%22%20font-size=%2270%22%20text-anchor=%22middle%22%20dominant-baseline=%22middle%22%3EPERSONAGEM%204%3C/text%3E%3C/svg%3E', t: { pt: 'Exemplo: personagem 4', en: 'Example: character 4' } },
           { img: 'data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22800%22%20height=%221000%22%20viewBox=%220%200%20800%201000%22%3E%3Crect%20width=%22800%22%20height=%221000%22%20fill=%22%231c1517%22/%3E%3Cpath%20d=%22M0%200L800%201000%20M800%200L0%201000%22%20stroke=%22%233a2b2f%22%20stroke-width=%223%22/%3E%3Ctext%20x=%2250%25%22%20y=%2250%25%22%20fill=%22%238c7378%22%20font-family=%22sans-serif%22%20font-size=%2280%22%20text-anchor=%22middle%22%20dominant-baseline=%22middle%22%3EPERSONAGEM%205%3C/text%3E%3C/svg%3E', t: { pt: 'Exemplo: personagem 5', en: 'Example: character 5' } }
-        ],
-        links: [ { t: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Alanah_Pearce' } ] },
+        ] },
       { nome: 'Sarah Daymond', papel: { pt: 'Tracy', en: 'Tracy' } }
     ],
     desenvolvedores: [
@@ -619,8 +615,7 @@ JOGOS['abiotic-factor'] = {
           { img: 'data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221000%22%20height=%22800%22%20viewBox=%220%200%201000%20800%22%3E%3Crect%20width=%221000%22%20height=%22800%22%20fill=%22%231c1517%22/%3E%3Cpath%20d=%22M0%200L1000%20800%20M1000%200L0%20800%22%20stroke=%22%233a2b2f%22%20stroke-width=%223%22/%3E%3Ctext%20x=%2250%25%22%20y=%2250%25%22%20fill=%22%238c7378%22%20font-family=%22sans-serif%22%20font-size=%22100%22%20text-anchor=%22middle%22%20dominant-baseline=%22middle%22%3EPROJETO%202%3C/text%3E%3C/svg%3E', t: { pt: 'Exemplo: projeto 2', en: 'Example: project 2' } },
           { img: 'data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221200%22%20height=%22700%22%20viewBox=%220%200%201200%20700%22%3E%3Crect%20width=%221200%22%20height=%22700%22%20fill=%22%231c1517%22/%3E%3Cpath%20d=%22M0%200L1200%20700%20M1200%200L0%20700%22%20stroke=%22%233a2b2f%22%20stroke-width=%223%22/%3E%3Ctext%20x=%2250%25%22%20y=%2250%25%22%20fill=%22%238c7378%22%20font-family=%22sans-serif%22%20font-size=%22120%22%20text-anchor=%22middle%22%20dominant-baseline=%22middle%22%3EPROJETO%203%3C/text%3E%3C/svg%3E', t: { pt: 'Exemplo: projeto 3', en: 'Example: project 3' } },
           { img: 'data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22900%22%20height=%22800%22%20viewBox=%220%200%20900%20800%22%3E%3Crect%20width=%22900%22%20height=%22800%22%20fill=%22%231c1517%22/%3E%3Cpath%20d=%22M0%200L900%20800%20M900%200L0%20800%22%20stroke=%22%233a2b2f%22%20stroke-width=%223%22/%3E%3Ctext%20x=%2250%25%22%20y=%2250%25%22%20fill=%22%238c7378%22%20font-family=%22sans-serif%22%20font-size=%2290%22%20text-anchor=%22middle%22%20dominant-baseline=%22middle%22%3EPROJETO%204%3C/text%3E%3C/svg%3E', t: { pt: 'Exemplo: projeto 4', en: 'Example: project 4' } }
-        ],
-        links: [ { t: 'Créditos na wiki', url: 'https://abioticfactor.wiki.gg/wiki/Credits' } ] },
+        ] },
       { nome: 'Playstack', cargo: { pt: 'Publicadora', en: 'Publisher' } },
       { nome: 'Geoff "Zag" Keene', cargo: { pt: 'Diretor de design e designer de níveis-chefe', en: 'Design Director and Lead Level Designer' },
         trabalhos: [
@@ -637,7 +632,7 @@ JOGOS['abiotic-factor'] = {
       { nome: 'Tim Ponting', cargo: { pt: 'Diretor de desenvolvimento de negócios', en: 'Business Development Director' } }
     ],
     // Novidades do jogo: cada uma abre uma página própria (#jogo/ID/novidades/ID-DA-NOVIDADE). As mais novas primeiro.
-    // Campos: id (curto, sem espaços), badge: 'novo'|'atualizado', data: 'AAAA-MM-DD', t: { pt, en }, d: { pt, en } (resumo do card e abertura da página).
+    // Campos: id (curto, sem espaços), badge: 'novo'|'atualizado', data: 'AAAA-MM-DD' (dia em que foi postado; aparece sempre como "Publicado em dd/mm/aaaa"), t: { pt, en }, d: { pt, en } (resumo do card e abertura da página).
     // Opcionais: img: 'imagens/capa.jpg' (capa larga da página e do card; sem img a página mostra a moldura vazia), legCapa: { pt, en },
     //            corpo: [ ...blocos da página, mesmos tipos da Visão geral: h, p, ul, destaque, dest, ir, img ]. Os títulos (h) viram o índice "Nesta novidade".
     novidades: [

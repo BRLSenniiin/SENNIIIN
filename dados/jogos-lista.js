@@ -160,6 +160,50 @@ const GUIAS = [
     progresso: 35,
     tags: { pt: ['Terror', 'Perdíveis', 'Múltiplos finais', 'Novo Jogo+'], en: ['Horror', 'Missables', 'Multiple endings', 'New Game+'] },
     resumo: { pt: 'Platina de dificuldade baixa, mas com muita coisa perdível: 44 troféus, 120 coletáveis na mesma partida e cinco finais, três deles só no Novo Jogo+.', en: 'A low-difficulty platinum with a lot of missables: 44 trophies, 120 collectibles in the same run and five endings, three of them only in New Game+.' }
+  },
+  // BULLY (Rockstar, 2006; PS4 = jogo original do PS2 relançado, vale no PS5): guia em BASE, só o sistema.
+  // PROVISÓRIO: trofeus (0 = lista ainda não preenchida), dif (4), horasMin/horasMax (20/30), playthroughs e progresso são estimativas minhas, a conferir no PS5.
+  {
+    id: 'bully',
+    jogo: 'Bully',
+    subtitulo: { pt: 'Aventura de mundo aberto · Bullworth Academy', en: 'Open-world adventure · Bullworth Academy' },
+    plataformas: ['PS4', 'PS5', 'Xbox Series X|S', 'PC'],
+    href: '#jogo/bully',
+    hue: 95,
+    platina: true,
+    trofeus: 0,
+    dif: 4,
+    horasMin: 20,
+    horasMax: 30,
+    playthroughs: 1,
+    perdiveis: 0,
+    colecionaveis: 0,
+    raridade: null,
+    progresso: 5,
+    tags: { pt: ['Mundo aberto', 'Colecionáveis', 'Uma jogatina', 'Guia em base'], en: ['Open world', 'Collectibles', 'One playthrough', 'Guide in progress'] },
+    resumo: { pt: 'Platina de mundo aberto da Rockstar: história, tarefas livres e colecionáveis em uma só jogatina. Guia em base, com o sistema pronto e o conteúdo chegando.', en: 'A Rockstar open-world platinum: story, free tasks and collectibles in a single playthrough. Guide in progress, with the system ready and content on the way.' }
+  },
+  // DISCO ELYSIUM (ZA/UM, 2019; The Final Cut, 2021): guia em BASE, só o sistema.
+  // PROVISÓRIO: trofeus (0 = lista ainda não preenchida), dif (3), horasMin/horasMax (25/40), playthroughs e progresso são estimativas minhas, a conferir no PS5.
+  {
+    id: 'disco-elysium',
+    jogo: 'Disco Elysium',
+    subtitulo: { pt: 'RPG de detetive · The Final Cut', en: 'Detective RPG · The Final Cut' },
+    plataformas: ['PS4', 'PS5', 'Xbox Series X|S', 'Switch', 'PC'],
+    href: '#jogo/disco-elysium',
+    hue: 55,
+    platina: true,
+    trofeus: 0,
+    dif: 3,
+    horasMin: 25,
+    horasMax: 40,
+    playthroughs: 1,
+    perdiveis: 0,
+    colecionaveis: 0,
+    raridade: null,
+    progresso: 5,
+    tags: { pt: ['RPG', 'Narrativo', 'Escolhas', 'Guia em base'], en: ['RPG', 'Narrative', 'Choices', 'Guide in progress'] },
+    resumo: { pt: 'RPG de detetive todo em diálogo e perícias: platina de escolhas e testes. Guia em base, com o sistema pronto e o conteúdo chegando.', en: 'A detective RPG built on dialogue and skills: a platinum of choices and checks. Guide in progress, with the system ready and content on the way.' }
   }
   // TODO: adicionar novos guias aqui conforme forem concluídos (sempre com pt e en)
 ]

@@ -64,10 +64,15 @@ function cardDica(d, i) {
 }
 
 /* Faixa "Dicas de caçador": cards com imagem, rolagem lateral, as últimas LIMITES.dicas dicas */
+/* Imagem de destaque de uma dica = a capa da PÁGINA DEDICADA dela (campo img da dica em DICAS). Uma imagem só, em todos os lugares:
+   card da aba Dicas, dica rápida, miniatura no guia e capa da página. Se o item (ex.: de RAPIDAS) tiver o mesmo id de uma dica oficial, vale a imagem da oficial. */
+const dicaOficial = d => (d && d.id && DICAS.find(x => x.id === d.id)) || d
+
 function cardDicaImg(d, i) {
   const fav = !!ESTADO.favs[d.id]
   const cat = CATEGORIAS[d.cat]
-  const foto = d.img ? `<img src="${esc(d.img)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''
+  const imgOficial = dicaOficial(d).img
+  const foto = imgOficial ? `<img src="${esc(imgOficial)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''
   const g = d.jogo ? GUIAS.find(x => x.jogo === d.jogo) : null
   const letra = (d.jogo || L(cat.rot)).charAt(0)
   return `
@@ -191,6 +196,15 @@ function hojeISO() {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
 
+/* Data exata de uma novidade, sempre com dia, mês e ano: pt = 02/12/2026 · en = 02 Dec 2026 (sem ambiguidade de dia/mês). iso = 'AAAA-MM-DD'. */
+function dataExata(iso) {
+  if (!iso) return ''
+  const [y, m, d] = iso.split('-').map(Number)
+  const dd = String(d).padStart(2, '0')
+  if (LANG === 'en') return `${dd} ${new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'short' })} ${y}`
+  return `${dd}/${String(m).padStart(2, '0')}/${y}`
+}
+
 function quando(iso) {
   if (!iso) return tx('t_preparo')
   const [y, m, d] = iso.split('-').map(Number)
@@ -200,7 +214,7 @@ function quando(iso) {
   if (dias === 1) return tx('t_ontem')
   if (dias < 7) return tx('t_dias', dias)
   if (dias < 30) return tx('t_semanas', Math.floor(dias / 7))
-  return new Date(y, m - 1, d).toLocaleDateString(loc())
+  return dataExata(iso)   // passou de 1 mês: mostra a data exata (dd/mm/aaaa)
 }
 
 const ICONE_IMG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>'
@@ -416,7 +430,8 @@ function renderRapidas() {
   box.classList.toggle('rp-uma', n < 2)
   const slides = itens.map((r, i) => {
     const cat = CATEGORIAS[r.cat]
-    const foto = r.img ? `<img src="${esc(r.img)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''
+    const imgOficial = dicaOficial(r).img
+    const foto = imgOficial ? `<img src="${esc(imgOficial)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''
     const rotulo = [cat ? L(cat.rot) : '', r.jogo || ''].filter(Boolean).join(' · ')
     const letra = (r.jogo || (cat ? L(cat.rot) : '') || '#').charAt(0)
     return `
@@ -540,6 +555,49 @@ function renderEscala() {
     <div class="escala-desc"><b>${UI.escala}/10</b><p>${esc(L(ESCALA[UI.escala - 1]))}</p></div>`
 }
 
+/* Minha fila — jogos do site: o item guarda x.jogo (id do guia) quando foi escolhido na pesquisa; o nome vira link para o guia.
+   A pesquisa é por INÍCIO do nome (digitou "S" → só os jogos que começam com S) e só mostra jogos quando a pessoa digita.
+   A fila aceita SÓ jogos que têm guia no site (itens antigos digitados à mão continuam aparecendo). */
+const filaGuia = x => (x && x.jogo ? GUIAS.find(g => g.id === x.jogo) : null) || null
+const filaBuscar = q => {
+  const n = norm(q.trim())
+  return n ? GUIAS.filter(g => norm(g.jogo).startsWith(n)).sort((a, b) => a.jogo.localeCompare(b.jogo, loc())) : []
+}
+const FILA_SUG = { lista: [], i: -1 }
+function filaSugFechar() {
+  FILA_SUG.lista = []; FILA_SUG.i = -1
+  const ul = $('fila-sug'), inp = $('fila-form').elements.nome
+  ul.hidden = true; ul.innerHTML = ''
+  inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant')
+}
+function filaSugMarcar(i) {
+  const n = FILA_SUG.lista.length; if (!n) return
+  FILA_SUG.i = (i + n) % n
+  document.querySelectorAll('#fila-sug .fila-sug-item').forEach((el, k) => el.setAttribute('aria-selected', k === FILA_SUG.i))
+  $('fila-form').elements.nome.setAttribute('aria-activedescendant', 'fila-sug-' + FILA_SUG.i)
+  $('fila-sug-' + FILA_SUG.i).scrollIntoView({ block: 'nearest' })
+}
+function renderFilaSug() {
+  const inp = $('fila-form').elements.nome, ul = $('fila-sug')
+  FILA_SUG.lista = filaBuscar(inp.value); FILA_SUG.i = -1
+  if (!FILA_SUG.lista.length) {
+    if (!inp.value.trim()) { filaSugFechar(); return }
+    ul.innerHTML = `<li class="fila-sug-vazio" role="status">${esc(tx('f_sem_guia', inp.value.trim()))}</li>`   // nada no site começa com isso
+    ul.hidden = false; inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant'); return
+  }
+  ul.innerHTML = FILA_SUG.lista.map((g, i) =>
+    `<li class="fila-sug-item" id="fila-sug-${i}" role="option" aria-selected="false" data-i="${i}"><b>${esc(g.jogo)}</b><span class="mono">${esc(g.plataformas.join(' · '))}</span></li>`).join('')
+  ul.hidden = false
+  inp.setAttribute('aria-expanded', 'true'); inp.removeAttribute('aria-activedescendant')
+}
+function filaSugEscolher(i) {                                   // coloca o nome do jogo no campo e lembra qual guia é
+  const g = FILA_SUG.lista[i], f = $('fila-form'); if (!g) return
+  f.elements.nome.value = g.jogo
+  f.dataset.jogo = g.id
+  filaSugFechar()
+  f.elements.nome.focus()
+}
+
 function renderFila() {
   const f = ESTADO.fila
   const plats = f.filter(x => x.status === 'platinado').length
@@ -549,7 +607,7 @@ function renderFila() {
   $('fila-lista').innerHTML = f.length
     ? f.slice().sort((a, b) => ordem(a.status) - ordem(b.status)).map(x => `
         <li class="fila-item" data-s="${esc(x.status)}">
-          <span class="fila-nome">${esc(x.nome)}</span>
+          ${filaGuia(x) ? `<a class="fila-nome fila-link" href="${esc(filaGuia(x).href)}" title="${esc(tx('f_abrir_guia', x.nome))}">${esc(x.nome)}</a>` : `<span class="fila-nome">${esc(x.nome)}</span>`}
           <select data-action="st" data-id="${esc(x.id)}" aria-label="${esc(tx('f_aria_st', x.nome))}">
             ${STATUS_FILA.map(s => `<option value="${s.id}" ${s.id === x.status ? 'selected' : ''}>${esc(L(s.nome))}</option>`).join('')}
           </select>
@@ -566,6 +624,27 @@ function renderSobre() {
   $('s-links').innerHTML = links.map(l => l.url
     ? `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(L(l.nome))} <span aria-hidden="true">→</span></a></li>`
     : `<li><span>${esc(L(l.nome))} <em>${tx('s_breve')}</em></span></li>`).join('')
+  const corEx = GUIAS.find(g => g.id === 'silent-hill-2') || GUIAS[0] || { hue: 346, jogo: 'Guia', plataformas: [] }   // o mesmo guia real em cada etapa, para comparar
+  $('s-cores').innerHTML = `
+    <details class="cor-card" aria-labelledby="s-cores-t">
+      <summary><span><span class="kicker">${esc(L(COR_CAPAS.k))}</span><span class="cor-tit" id="s-cores-t">${esc(L(COR_CAPAS.t))}</span></span></summary>
+      <div class="cor-corpo">
+      ${COR_CAPAS.p.map(p => `<p>${esc(L(p))}</p>`).join('')}
+      <ol class="cor-escala">${COR_CAPAS.niveis.map(n => `
+        <li class="cor-nivel">
+          <span class="tile cor-ex" style="--h:${corEx.hue};--sat:${n.sat}" aria-hidden="true">
+            <span class="tile-img"><span class="poster-glyph">${esc(corEx.jogo.charAt(0))}</span></span>
+            ${n.p ? `<em class="prog" style="--p:${n.p}%"><b>${tx('c_prog')}</b><i>${n.p}%</i></em>` : `<span class="pill plat tile-badge">${tx('c_plat')}</span>`}
+            <span class="tile-info"><b class="tile-nome">${esc(corEx.jogo)}</b></span>
+          </span>
+          <b>${esc(L(n.t))}</b>
+          <span class="mono">${n.de === n.ate ? n.de : n.de + '–' + n.ate}%</span>
+          <span>${esc(L(n.d))}</span>
+        </li>`).join('')}
+      </ol>
+      <p class="cor-nota">${esc(L(COR_CAPAS.nota))}</p>
+      </div>
+    </details>`
   $('s-faq').innerHTML = FAQ.map(f => `<details><summary>${esc(L(f.q))}</summary><p>${esc(L(f.a))}</p></details>`).join('')
   $('foot-a').textContent = `© ${new Date().getFullYear()} ${L(SITE.nome)}`
 }

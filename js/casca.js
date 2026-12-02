@@ -149,9 +149,10 @@ document.body.insertAdjacentHTML('afterbegin', `<header class="nav">
       </div>
       <p class="lead" data-i18n="f_lead">Monte sua lista de jogos e acompanhe o que já virou platina. Fica salva neste navegador — sem cadastro.</p>
       <form class="form" id="fila-form">
-        <input type="text" name="nome" maxlength="60" data-i18n-ph="f_ph" data-i18n-aria="f_ph" placeholder="Nome do jogo" aria-label="Nome do jogo" autocomplete="off" required>
+        <input type="text" name="nome" maxlength="60" data-i18n-ph="f_ph" data-i18n-aria="f_ph" placeholder="Nome do jogo" aria-label="Nome do jogo" autocomplete="off" required role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fila-sug">
         <select name="status" data-i18n-aria="f_status" aria-label="Status"></select>
         <button class="btn" type="submit" data-i18n="f_add">Adicionar</button>
+        <ul class="fila-sug" id="fila-sug" role="listbox" data-i18n-aria="f_sug_aria" aria-label="Jogos do site" hidden></ul>
       </form>
       <div class="progresso">
         <span class="mono" id="fila-resumo"></span>
@@ -173,6 +174,7 @@ document.body.insertAdjacentHTML('afterbegin', `<header class="nav">
           <ul class="links" id="s-links"></ul>
         </div>
       </div>
+      <section class="sec" id="s-cores"></section>
       <section class="sec">
         <h2 class="h2" style="margin-bottom:1rem" data-i18n="s_faq">Perguntas rápidas</h2>
         <div id="s-faq"></div>

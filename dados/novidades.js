@@ -9,10 +9,21 @@
 // DICA: novidade DENTRO de um jogo (aba Novidades do guia) não é aqui: fica em dados/guias/<id>.js, em "novidades".
 // ══════════════════════════════════════════════════════════════════════════
 
+// SISTEMA DE DATAS (vale para todo o site):
+//  • data = 'AAAA-MM-DD' do dia em que foi POSTADO (ex.: '2026-12-02' = 02/12/2026). Quem escreve a data é você; o site não a gera sozinho.
+//  • DENTRO de cada jogo (aba Novidades, dados/guias/<id>.js): a data exata aparece SEMPRE, no card e na página, como "Publicado em 02/12/2026".
+//  • No INÍCIO (faixa Novidades e blocos "jogo a jogo"): até 30 dias aparece a idade (hoje, ontem, há N dias, há N semanas);
+//    quando passa de 1 mês (30 dias), troca sozinho pela data exata (dd/mm/aaaa). Funções: dataExata() e quando(), em js/paginas.js.
 // Feed de novidades (topo do Início). data = 'AAAA-MM-DD' ou null.
 // badge: 'novo' | 'atualizado' | 'breve'. Use href (arquivo/link) OU aba (id de aba).
 // img (opcional): caminho da imagem do card, ex.: img: 'imagens/abiotic.jpg'. imgAlt (opcional): texto alternativo { pt, en }.
 const NOVIDADES = [
+  { tipo: 'guia', badge: 'novo', data: '2026-12-02', href: '#jogo/disco-elysium',
+    titulo: { pt: 'Disco Elysium — guia de platina', en: 'Disco Elysium — platinum guide' },
+    texto: { pt: 'Guia em base: Visão geral, Jogabilidade, roteiro, Troféus e Perdíveis já com o sistema pronto.', en: 'Guide base: Overview, Gameplay, walkthrough, Trophies and Missables with the system ready.' } },
+  { tipo: 'guia', badge: 'novo', data: '2026-12-02', href: '#jogo/bully',
+    titulo: { pt: 'Bully — guia de platina', en: 'Bully — platinum guide' },
+    texto: { pt: 'Guia em base: Visão geral, Jogabilidade, roteiro, Mapas e Troféus já com o sistema pronto.', en: 'Guide base: Overview, Gameplay, walkthrough, Maps and Trophies with the system ready.' } },
   { tipo: 'guia', badge: 'novo', data: '2026-11-30', href: '#jogo/silent-hill-2',
     titulo: { pt: 'Silent Hill 2 — guia de platina', en: 'Silent Hill 2 — platinum guide' },
     texto: { pt: 'Remake de 2024: 44 troféus, roteiro em 3 etapas, os perdíveis e a receita dos finais.', en: '2024 remake: 44 trophies, a 3-step roadmap, the missables and the ending recipes.' } },

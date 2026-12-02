@@ -61,7 +61,6 @@ function trofDetalhe(t, k) {
     ${aviso}
     <div class="tf-bloco"><h4>${T.como}</h4>${t.como ? `<p>${esc(L(t.como))}</p>` : `<p class="tf-vazio">${T.sem_guia}</p>`}</div>
     ${t.dica ? `<div class="tf-bloco"><h4>${T.dica}</h4><p>${esc(L(t.dica))}</p></div>` : ''}
-    ${/^\d+-/.test(t.ex || '') ? `<p class="tf-fonte">${T.fonte} <a href="https://www.exophase.com/trophy/abiotic-factor-psn/${esc(t.ex)}" target="_blank" rel="noopener noreferrer">Exophase</a></p>` : ''}
   </li>`
 }
 

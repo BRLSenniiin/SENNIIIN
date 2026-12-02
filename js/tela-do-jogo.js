@@ -157,24 +157,35 @@ const BS_ICO = {
   ataques: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
   fracos: '<circle cx="12" cy="12" r="7.5"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>',
   enfrentar: '<path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6z"/>',
+  poderes: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.8L21.5 17.5l-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/>',
   solta: '<path d="M6 8h12l1 12H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
   detalhes: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'
 }
 const bsIco = k => `<svg class="bs-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BS_ICO[k] || BS_ICO.detalhes}</svg>`
 const bsChips = arr => `<ul class="bs-chips">${arr.map(c => { c = typeof c === 'string' ? { n: c } : c; return `<li>${esc(c.n)}${c.p ? `<em>${esc(c.p)}</em>` : ''}</li>` }).join('')}</ul>`
+/* GIF do botão do Bestiário. gif: '' / 'imagens/x.gif' = uma moldura; gif: [ 'a.gif', { src: 'b.gif', leg: { pt, en } }, ... ] = galeria rolável (vários GIFs no mesmo botão, para quando ele fala de mais de uma coisa: vários ataques, formas, poderes). */
+function bsGif(g, nome, leg) {
+  const it = (Array.isArray(g) ? g : [g]).map(v => (v && typeof v === 'object') ? v : { src: v })
+  if (it.length < 2) return jBloco({ img: it[0] && it[0].src || '', razao: '16 / 9', alt: nome, leg: leg || (it[0] && it[0].leg) })
+  const B = jt('bs')
+  return `<div class="bs-gal" role="group" aria-label="${esc(B.gal)}">
+    <div class="bs-gal-faixa" tabindex="0">${it.map(v => jBloco({ img: v.src || '', razao: '16 / 9', alt: nome, leg: v.leg })).join('')}</div>
+    <div class="bs-gal-nav"><button class="bs-gal-b" type="button" data-action="galrol" data-d="-1" aria-label="${esc(B.gal_ant)}" disabled>‹</button><span class="mono bs-gal-n" aria-live="polite">1 / ${it.length}</span><button class="bs-gal-b" type="button" data-action="galrol" data-d="1" aria-label="${esc(B.gal_prox)}">›</button></div>
+  </div>`
+}
 function jFichaBest(x) {
   const B = jt('bs'), id = x.id || x.nome.toLowerCase().replace(/[^a-z0-9]+/g, '-')
   const num = String(((JOGOS[JOGO_UI.id] || {}).bestiario || []).indexOf(x) + 1).padStart(2, '0')
   const cls = x.tipo === 'criatura' ? 'warn' : x.tipo === 'robo' ? 'plat' : ''
   const cor = x.tipo === 'criatura' ? 'var(--butter)' : x.tipo === 'robo' ? 'var(--plat)' : 'var(--rose)'
-  const abas = (x.info || []).map(b => ({ k: b.k, itens: b.itens }))
+  const abas = (x.info || []).map(b => ({ k: b.k, itens: b.itens, rot: b.rot, gif: b.gif, legGif: b.legGif }))   // rot = nome próprio do botão; gif = animação mostrada ao abrir o botão
   if ((x.solta && x.solta.length) || (x.coleta && x.coleta.length)) abas.push({ k: 'solta' })
   const st = BS_UI[id] || {}
   const ativa = abas.some(a => a.k === st.tab) ? st.tab : (abas[0] || {}).k
   const max = Math.max(1, ...(x.vida || []).map(v => v.v))
   const painel = a => a.k === 'solta'
     ? `${x.solta && x.solta.length ? `<h4 class="mono">${jt('solta')}</h4>${bsChips(x.solta)}` : ''}${x.coleta && x.coleta.length ? `<h4 class="mono">${B.coleta}</h4>${bsChips(x.coleta)}` : ''}${x.soltaNota ? `<p class="bs-nota">${esc(L(x.soltaNota))}</p>` : ''}`
-    : `<ul class="bs-ul">${a.itens.map(t => `<li>${L(t)}</li>`).join('')}</ul>`
+    : `${a.gif !== undefined ? bsGif(a.gif, x.nome, a.legGif) : ''}${a.itens && a.itens.length ? `<ul class="bs-ul">${a.itens.map(t => `<li>${L(t)}</li>`).join('')}</ul>` : ''}`
   return `<article class="jv-card bs-card${st.open ? ' aberto' : ''}" data-bid="${esc(id)}" style="--cor:${cor}">
     <button class="bs-cab" type="button" data-action="bsab" aria-expanded="${!!st.open}" aria-controls="bs-c-${esc(id)}">
       <span class="bs-retrato${x.img ? '' : ' vazio'}">${ICONE_IMG}${x.img ? `<img src="${esc(x.img)}" alt="${esc(x.nome)}" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('vazio');this.remove()">` : ''}</span>
@@ -192,9 +203,8 @@ function jFichaBest(x) {
         ${x.alerta ? `<aside class="jv-art-dest bs-alerta"><span>${esc(L(x.alerta.t))}</span>${x.alerta.ir ? ` <button class="link" type="button" data-action="jsec" data-sec="${esc(x.alerta.ir)}">${jt('s')[x.alerta.ir]} →</button>` : ''}</aside>` : ''}
       </div>
       <div class="bs-col">
-        ${abas.length ? `<div class="bs-tabs" role="tablist" aria-label="${esc(x.nome)}">${abas.map(a => `<button class="bs-tab" type="button" role="tab" data-action="bstab" data-k="${a.k}" aria-selected="${a.k === ativa}" tabindex="${a.k === ativa ? 0 : -1}">${bsIco(a.k)}<span>${B.abas[a.k] || a.k}</span></button>`).join('')}</div>
+        ${abas.length ? `<div class="bs-tabs" role="tablist" aria-label="${esc(x.nome)}">${abas.map(a => `<button class="bs-tab" type="button" role="tab" data-action="bstab" data-k="${a.k}" aria-selected="${a.k === ativa}" tabindex="${a.k === ativa ? 0 : -1}">${bsIco(a.k)}<span>${a.rot ? esc(L(a.rot)) : (B.abas[a.k] || a.k)}</span></button>`).join('')}</div>
         ${abas.map(a => `<div class="bs-painel" role="tabpanel" data-k="${a.k}"${a.k === ativa ? '' : ' hidden'}>${painel(a)}</div>`).join('')}` : ''}
-        ${x.fontes && x.fontes.length ? `<p class="bs-fonte mono">${B.fontes}: ${x.fontes.map(f => `<a href="${esc(f.u)}" target="_blank" rel="noopener noreferrer">${esc(f.n)}</a>`).join(' · ')}</p>` : ''}
       </div>
     </div>
   </article>`
@@ -220,7 +230,7 @@ function jFichaPers(x) {
     ? `<details class="pe-mais"><summary><span>${P.mais}</span>${x.spoiler ? `<span class="pill warn">${P.spoiler}</span>` : ''}</summary>
         ${extra}
         ${x.mais && x.mais.length ? `<ul class="bs-ul">${x.mais.map(t => `<li>${L(t)}</li>`).join('')}</ul>` : ''}
-        ${x.fontes && x.fontes.length ? `<p class="bs-fonte mono">${jt('bs').fontes}: ${x.fontes.map(f => `<a href="${esc(f.u)}" target="_blank" rel="noopener noreferrer">${esc(f.n)}</a>`).join(' · ')}</p>` : ''}</details>` : ''
+        </details>` : ''
   return `<article class="jv-card pe-card" style="--cor:var(--ember)">
     <div class="pe-topo">
       <div class="pe-info">
@@ -253,10 +263,11 @@ function jCardArm(x) {
     <h3>${esc(x.nome)}</h3>${st}${x.nota ? `<p>${esc(L(x.nota))}</p>` : ''}</article>`
 }
 const nvId = (x, i) => x.id || String(i)
+const dataPub = d => d ? jt('pub', dataExata(d)) : ''   // "Publicado em 02/12/2026" (sempre a data exata)
 function jCardNov(x, i) {
   const b = BADGES_NV[x.badge] !== undefined ? x.badge : 'novo'
   const capa = x.img ? `<span class="jv-nov-thumb"><img src="${esc(x.img)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></span>` : ''
-  return `<button class="jv-card jv-nov" type="button" data-action="jnov" data-nid="${esc(nvId(x, i))}">${capa}<header><span class="pill ${BADGES_NV[b]}">${tx('b_' + b)}</span><span class="mono">${esc(quando(x.data))}</span></header><h3>${esc(L(x.t))}</h3><p>${esc(L(x.d))}</p><span class="jv-nov-go" aria-hidden="true">${jt('ler')}</span></button>`
+  return `<button class="jv-card jv-nov" type="button" data-action="jnov" data-nid="${esc(nvId(x, i))}">${capa}<header><span class="pill ${BADGES_NV[b]}">${tx('b_' + b)}</span><span class="mono">${esc(dataPub(x.data))}</span></header><h3>${esc(L(x.t))}</h3><p>${esc(L(x.d))}</p><span class="jv-nov-go" aria-hidden="true">${jt('ler')}</span></button>`
 }
 /* Página própria de uma novidade: capa larga, título, abertura, índice "Nesta novidade", corpo em blocos (mesmos da Visão geral) e vizinhas. */
 function jNovPagina(lista, i) {
@@ -268,11 +279,11 @@ function jNovPagina(lista, i) {
   const txt = [L(x.d)].concat(corpo.map(k => k.p ? L(k.p) : k.destaque ? L(k.destaque) : k.ul ? k.ul.map(L).join(' ') : '')).join(' ')
   const min = Math.max(1, Math.round(txt.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length / 200))
   const viz = (k, rot) => k < 0 || k >= lista.length ? '' :
-    `<button class="jv-nov-viz-b" type="button" data-action="jnov" data-nid="${esc(nvId(lista[k], k))}"><span class="mono">${rot}</span><b>${esc(L(lista[k].t))}</b><span class="mono">${esc(quando(lista[k].data))}</span></button>`
+    `<button class="jv-nov-viz-b" type="button" data-action="jnov" data-nid="${esc(nvId(lista[k], k))}"><span class="mono">${rot}</span><b>${esc(L(lista[k].t))}</b><span class="mono">${esc(dataExata(lista[k].data))}</span></button>`
   return `<div class="jv-nov-pag">
     <button class="link jv-nov-volta" type="button" data-action="jsec" data-sec="novidades">${jt('voltar_nov')}</button>
     <div class="jv-nov-capa">${jBloco({ img: x.img || '', razao: '21 / 9', alt: x.t, leg: x.legCapa })}</div>
-    <div class="jv-nov-cab"><span class="pill ${BADGES_NV[b]}">${tx('b_' + b)}</span><span class="mono">${esc(quando(x.data))}</span><span class="mono">${jt('leitura', min)}</span></div>
+    <div class="jv-nov-cab"><span class="pill ${BADGES_NV[b]}">${tx('b_' + b)}</span><span class="mono">${esc(dataPub(x.data))}</span><span class="mono">${jt('leitura', min)}</span></div>
     <h1 class="h1 jv-nov-h1">${esc(L(x.t))}</h1>
     <p class="jv-nov-lead">${esc(L(x.d))}</p>
     ${idx.length > 1 ? `<nav class="jv-nov-idx" aria-label="${jt('nesta')}"><p class="mono">${jt('nesta')}</p><ol>${idx.map((k, j) => `<li><button class="link" type="button" data-action="jnovh" data-h="${j}">${esc(L(k.h))}</button></li>`).join('')}</ol></nav>` : ''}
@@ -488,6 +499,6 @@ function jRefAbrir(btn) {
    que você cadastrar em JOGOS[id][nome-da-seção] (campos: tag, t: { pt, en }, d: { pt, en } — mesmo formato dos cartões da Jogabilidade). */
 function jExtra(g, d, sec) {
   const itens = d[sec] || [], pag = WIKI_PAG[sec]
-  const link = d.wiki && pag ? `<p class="jv-nota" style="margin:1rem 0 0"><a href="${esc(d.wiki + pag)}" target="_blank" rel="noopener noreferrer">${jt('wk_link')}</a></p>` : ''
+  const link = ''
   return `${jCab(sec)}${jNota(jt('wk')[sec])}${itens.length ? `<div class="jv-lista">${itens.map(jCardJog).join('')}</div>` : jVazio()}${link}`
 }

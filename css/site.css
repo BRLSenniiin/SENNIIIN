@@ -1817,3 +1817,59 @@
     .jv-ico { width: 2.6rem; height: 2.6rem; border-radius: 12px; }
     .jv-ico .ico { width: 1.45rem; height: 1.45rem; }
   }
+
+  /* ── MINHA FILA: pesquisa de jogos do site (a lista só aparece enquanto a pessoa digita) e nome do jogo como link para o guia ── */
+  .form { position: relative; }
+  .fila-sug { list-style: none; position: absolute; z-index: 30; top: calc(100% + .35rem); left: 0; right: 0; max-height: 15rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--ember) transparent; padding: .3rem; background: var(--card2); border: 1px solid var(--line2); border-radius: 12px; box-shadow: 0 18px 40px -18px rgba(0,0,0,.8); }
+  .fila-sug[hidden] { display: none; }
+  .fila-sug-item { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .55rem .7rem; border-radius: 8px; cursor: pointer; }
+  .fila-sug-item b { font: 700 1rem/1.2 var(--f-display); }
+  .fila-sug-item .mono { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--mute); font-size: .72rem; }
+  .fila-sug-item[aria-selected="true"] { background: var(--card); box-shadow: inset 3px 0 0 var(--ember); }
+  @media (hover: hover) { .fila-sug-item:hover { background: var(--card); } }
+  .fila-sug-vazio { padding: .6rem .7rem; color: var(--mute); font-size: .85rem; }
+  .fila-link { color: inherit; text-decoration: none; }
+  .fila-link::after { content: ' →'; color: var(--ember); }
+  @media (hover: hover) { .fila-link:hover { text-decoration: underline; text-underline-offset: 3px; } }
+
+  /* ── SOBRE: card "Como ler as cores das capas" (as amostras usam a mesma fórmula de cor das capas: --sat de 0 a 1, ver COR DA CAPA acima) ── */
+  .cor-card { padding: 1.5rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); }
+  .cor-card h3 { font: 800 1.5rem/1.1 var(--f-display); letter-spacing: -.02em; }
+  .cor-card > summary { align-items: center; }
+  .cor-card > summary .kicker { display: block; }
+  .cor-tit { display: block; font: 800 1.5rem/1.1 var(--f-display); letter-spacing: -.02em; }
+  .cor-corpo { display: grid; gap: 1rem; margin-top: 1.1rem; }
+  .cor-ex { border: 1px solid var(--line2); border-radius: 10px; background: var(--card2); }
+  .cor-nivel .cor-ex .prog b { font: 500 .6rem/1 var(--f-mono); white-space: nowrap; }
+  .cor-nivel .cor-ex .tile-nome { font: 700 1rem/1.15 var(--f-display); }
+  .cor-nivel .cor-ex .tile-info { font-size: inherit; line-height: normal; color: var(--text); }
+  .cor-card p { max-width: 46rem; color: var(--dim); }
+  .cor-escala { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .7rem; margin: .3rem 0; }
+  .cor-nivel { display: grid; align-content: start; gap: .35rem; }
+  .cor-amostra {
+    position: relative; overflow: hidden; aspect-ratio: 4 / 3; border: 1px solid var(--line2); border-radius: 10px;
+    background:
+      radial-gradient(120% 100% at 100% 0%, hsl(var(--h, 346) calc(85% * var(--sat, 1)) 55% / .5), transparent 60%),
+      linear-gradient(155deg, hsl(var(--h, 346) calc(35% * var(--sat, 1)) 17%), hsl(var(--h, 346) calc(25% * var(--sat, 1)) 8%));
+  }
+  .cor-amostra i { position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, var(--ember) var(--p, 0%), rgba(18,17,16,.84) var(--p, 0%)); }
+  .cor-nivel b { font: 700 .95rem/1.2 var(--f-display); }
+  .cor-nivel .mono { color: var(--mute); font-size: .7rem; letter-spacing: .06em; }
+  .cor-nivel span:last-child { color: var(--dim); font-size: .8rem; line-height: 1.45; }
+  .cor-nota { padding-top: .9rem; border-top: 1px solid var(--line); font-size: .9rem; }
+  @media (max-width: 860px) { .cor-escala { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .cor-escala { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cor-card { padding: 1.1rem; } }
+
+  /* ── BESTIÁRIO: GIF dentro do botão (aba) da ficha — usa a mesma moldura de imagem das páginas (.jv-fig); só aparece quando a aba tem gif ── */
+  .bs-painel > .jv-fig { margin: 0 0 1rem; }
+  .bs-painel > .jv-fig .jv-fig-img img { object-fit: contain; }
+  /* galeria rolável de GIFs (botão do Bestiário com mais de uma demonstração) */
+  .bs-gal { margin: 0 0 1rem; display: grid; gap: .6rem; }
+  .bs-gal-faixa { display: flex; gap: .8rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: .5rem; scrollbar-width: thin; }
+  .bs-gal-faixa > .jv-fig { flex: 0 0 86%; margin: 0; scroll-snap-align: start; }
+  .bs-gal-faixa .jv-fig-img img { object-fit: contain; }
+  .bs-gal-faixa:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; border-radius: 6px; }
+  .bs-gal-nav { display: flex; align-items: center; justify-content: center; gap: .9rem; color: var(--mute); font-size: .74rem; }
+  .bs-gal-b { width: 2rem; height: 2rem; display: grid; place-items: center; border: 1px solid var(--line2); border-radius: 50%; background: none; color: var(--text); font: 700 1.1rem/1 var(--f-display); cursor: pointer; }
+  .bs-gal-b:disabled { opacity: .3; cursor: default; }
+  @media (hover: hover) { .bs-gal-b:not(:disabled):hover { border-color: var(--ember); color: var(--ember); } }
