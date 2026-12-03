@@ -22,6 +22,7 @@ const ARQUIVOS_DO_SITE = [
   'dados/guias/bully.js',
   'dados/guias/disco-elysium.js',
   'dados/guias/alfred-hitchcock-vertigo.js',
+  'dados/guias/subnautica.js',
   'js/base.js',
   'js/paginas.js',
   'js/tela-do-jogo.js',

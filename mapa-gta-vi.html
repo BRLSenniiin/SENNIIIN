@@ -397,10 +397,10 @@ const PESS = {l:'Pins Pessoais', i:'📌', c:'#555b6e'}; // categoria genérica 
 // O primeiro mapa precisa ter id 'geral' (é o que o sistema abre ao carregar). Para mais mapas (ex.: uma cidade), copie o bloco, mude o id; os pins usam esse id em mapId.
 const MAPS = [
   { id:'geral', name:'Mapa de Leonida', icon:'🗺️', desc:'Mapa completo de Leonida.',
-    // TILES do MapTiler Engine: as pastas de zoom (8, 9, 10 … 14) ficam direto em Images/MAPAS/GTA VI/, cada uma com {x}/{y}.webp dentro.
+    // TILES do MapTiler Engine: as pastas de zoom (8, 9, 10 … 13) ficam direto em Images/MAPAS/GTA VI/, cada uma com {x}/{y}.webp dentro.
     // bounds/minzoom/maxzoom vêm do metadata.json do MapTiler (bounds = [oeste, sul, leste, norte]). Se refizer o corte, copie os valores novos daqui.
-    tiles:{ url:'Images/MAPAS/GTA VI/{z}/{x}/{y}.webp', bounds:[0, -0.83049862, 0.60890311, 0], minzoom:8, maxzoom:14, tileSize:256 }
-    // Imagem inteira (MAPAGTAVI.webp) como alternativa: apague a linha 'tiles' acima e use:  img:'Images/MAPAS/GTA VI/MAPAGTAVI.webp'
+    tiles:{ url:'Images/MAPAS/GTA VI/{z}/{x}/{y}.webp', bounds:[0, -0.94848915, 0.72711154, 0], minzoom:8, maxzoom:13, tileSize:256 }
+    // Imagem inteira (MAP GTA6.webp) como alternativa: apague a linha 'tiles' acima e use:  img:'Images/MAPAS/GTA VI/MAP GTA6.webp'
   },
 ];
 

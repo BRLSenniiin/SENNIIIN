@@ -228,6 +228,31 @@ const GUIAS = [
     progresso: 44,
     tags: { pt: ['Aventura narrativa', 'Platina fácil', 'Uma jogatina', '4 perdíveis'], en: ['Narrative adventure', 'Easy platinum', 'One playthrough', '4 missables'] },
     resumo: { pt: 'Platina curta e simples: 32 troféus em uma jogatina de cerca de 10 horas, metade vinda direto da história. Quatro perdíveis confirmados pedem atenção (Hand, Figurines, Brotherhood e Romance), e a Romance é a única que o chapter select não recupera.', en: 'A short, simple platinum: 32 trophies in a playthrough of about 10 hours, half of them straight from the story. Four confirmed missables need attention (Hand, Figurines, Brotherhood and Romance), and Romance is the only one chapter select cannot recover.' }
+  },
+  // SUBNAUTICA (Unknown Worlds, 2018; PS4 2018, PS5 2021): 18 troféus (1 platina, 9 ouros, 7 pratas, 1 bronze), 1 jogatina.
+  // PROVISÓRIO: dif 4 e horasMin/horasMax (35/43) vêm das notas da comunidade no PlatPursuit (4/10; ~35 h para platinar; estimativa de 42,6 h), não de um guia.
+  // raridade = null: a taxa da PSN da platina varia muito entre versões (de ~5% a ~25%) e não achei uma fonte única.
+  // perdiveis = 0: nenhuma fonte consultada marca troféu como perdível permanente; os 3 pontos de atenção estão na aba Perdíveis.
+  // A checagem de perdíveis no Exophase e no PlayStationTrophies não foi feita (bloqueio de acesso automático).
+  {
+    id: 'subnautica',
+    jogo: 'Subnautica',
+    subtitulo: { pt: 'Sobrevivência submarina · Planeta 4546B', en: 'Underwater survival · Planet 4546B' },
+    plataformas: ['PS4', 'PS5', 'Xbox One', 'Switch', 'PC'],
+    href: '#jogo/subnautica',
+    hue: 185,
+    platina: true,
+    trofeus: 18,
+    dif: 4,
+    horasMin: 35,
+    horasMax: 43,
+    playthroughs: 1,
+    perdiveis: 0,
+    colecionaveis: null,
+    raridade: null,
+    progresso: 40,
+    tags: { pt: ['Sobrevivência', 'Mundo aberto', 'Uma jogatina', 'Ponto sem volta'], en: ['Survival', 'Open world', 'One playthrough', 'Point of no return'] },
+    resumo: { pt: 'Platina de exploração e paciência: 18 troféus em uma jogatina, quase todos por marcos da história. O cuidado é um só: lançar o foguete encerra o jogo, então deixe tudo pronto antes.', en: 'A platinum of exploration and patience: 18 trophies in a single playthrough, almost all from story milestones. The caution is a single one: launching the rocket ends the game, so have everything ready first.' }
   }
   // TODO: adicionar novos guias aqui conforme forem concluídos (sempre com pt e en)
 ]

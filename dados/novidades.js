@@ -18,6 +18,9 @@
 // badge: 'novo' | 'atualizado' | 'breve'. Use href (arquivo/link) OU aba (id de aba).
 // img (opcional): caminho da imagem do card, ex.: img: 'imagens/abiotic.jpg'. imgAlt (opcional): texto alternativo { pt, en }.
 const NOVIDADES = [
+  { tipo: 'guia', badge: 'novo', data: '2026-12-03', href: '#jogo/subnautica',
+    titulo: { pt: 'Subnautica — guia de platina', en: 'Subnautica — platinum guide' },
+    texto: { pt: 'Guia em base: os 18 troféus com o "como fazer", roteiro em 4 etapas e os 3 pontos de atenção, com o ponto sem volta do foguete.', en: 'Guide base: all 18 trophies with the "how to", a 4-step walkthrough and the 3 heads-up points, including the rocket point of no return.' } },
   { tipo: 'guia', badge: 'novo', data: '2026-12-02', href: '#jogo/alfred-hitchcock-vertigo',
     titulo: { pt: 'Alfred Hitchcock – Vertigo — guia de platina', en: 'Alfred Hitchcock – Vertigo — platinum guide' },
     texto: { pt: 'Guia em base: os 32 troféus com a raridade da PSN, os 4 perdíveis confirmados e o roteiro em 2 etapas.', en: 'Guide base: all 32 trophies with PSN rarity, the 4 confirmed missables and a 2-step walkthrough.' } },
