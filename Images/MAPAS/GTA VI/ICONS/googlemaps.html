@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Maptiles</title>
+<title>MAP TILES</title>
 <meta name="viewport" content="initial-scale=1.0, user-scalable=no" />
 <style type="text/css">
 html { overflow: hidden; }
@@ -32,10 +32,10 @@ body { background: #f4f4f4;}
 <script type="text/javascript">
 var map;
 var mapBounds = new google.maps.LatLngBounds(
-    new google.maps.LatLng(-0.830499, 0.000000),
-    new google.maps.LatLng(0.000000, 0.608903));
+    new google.maps.LatLng(-0.948489, 0.000000),
+    new google.maps.LatLng(0.000000, 0.727112));
 var mapMinZoom = 8;
-var mapMaxZoom = 14;
+var mapMaxZoom = 13;
 var maptiler = new google.maps.ImageMapType({
     getTileUrl: function(coord, zoom) { 
         var proj = map.getProjection();
@@ -64,7 +64,7 @@ function init() {
     var opts = {
         tilt:0,
         streetViewControl: false,
-        center: new google.maps.LatLng(-0.415249, 0.304452),
+        center: new google.maps.LatLng(-0.474245, 0.363556),
         zoom: 8
     };
     map = new google.maps.Map(document.getElementById("map"), opts);
