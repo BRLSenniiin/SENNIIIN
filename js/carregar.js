@@ -13,6 +13,7 @@ const ARQUIVOS_DO_SITE = [
   'dados/sobre.js',
   'dados/textos.js',
   'dados/noticias.js',
+  'dados/noticias-publicadas.js',
   'dados/calendario.js',
   'dados/guias/base-jogos.js',
   'dados/guias/abiotic-factor.js',

@@ -1892,7 +1892,7 @@
   .nt-corpo { display: flex; flex-direction: column; gap: .65rem; min-width: 0; padding: 1.3rem 1.5rem; }
   .nt-meta { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; }
   .nt-titulo { font: 800 clamp(1.4rem, 3vw, 1.9rem)/1.1 var(--f-display); letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere; }
-  .nt-texto { max-width: 62ch; color: var(--dim); line-height: 1.6; overflow-wrap: anywhere; }
+  .nt-texto { max-width: 62ch; color: var(--dim); line-height: 1.6; overflow-wrap: anywhere; white-space: pre-line; }   /* pre-line: a linha em branco do texto vira parágrafo novo */
   .nt-pe { display: flex; align-items: center; gap: .6rem 1.2rem; flex-wrap: wrap; margin-top: auto; padding-top: .5rem; }
   .nt-go { color: var(--ember); font: 500 .8rem/1 var(--f-mono); text-decoration: none; }
   .nt-go:hover { text-decoration: underline; }

@@ -1,0 +1,65 @@
+/* editor/editor.css — visual do editor de notícias (mesma paleta do site; independente de css/site.css) */
+
+/* ── Cores e base ── */
+:root {
+  --bg: #121110; --card: #1c1916; --card2: #241f1a; --line: #2f2a24; --line2: #433b32;
+  --text: #f1ebe0; --dim: #b3a99b; --mute: #8a8073; --ember: #a42a44; --sage: #8fc79a; --butter: #f2c55c;
+  --f-body: 'Segoe UI', system-ui, sans-serif; --f-mono: ui-monospace, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.55 var(--f-body); }
+code { padding: .1rem .35rem; border-radius: 5px; background: var(--card2); font: .85em var(--f-mono); }
+
+/* ── Estrutura da página ── */
+.ed { max-width: 52rem; margin: 0 auto; padding: 1.5rem 16px 4rem; }
+.ed-topo h1 { margin: 0 0 .8rem; font-size: clamp(1.8rem, 5vw, 2.4rem); line-height: 1.1; }
+.ed-k { margin: 0 0 .4rem; color: var(--ember); font: 500 .72rem/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; }
+.ed-passos { margin: 0 0 1rem; padding-left: 1.2rem; color: var(--dim); }
+.ed-passos li { margin-bottom: .3rem; }
+.ed-sec { margin-top: 2rem; padding: 1.3rem; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+.ed-sec h2 { margin: 0 0 1rem; font-size: 1.25rem; }
+.ed-tag { margin-left: .5rem; padding: .15rem .55rem; border: 1px solid var(--line2); border-radius: 999px; color: var(--dim); font: 500 .7rem/1.4 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; }
+
+/* ── Avisos ── */
+.ed-aviso { padding: .7rem 1rem; border: 1px dashed #6b5420; border-radius: 10px; background: #362b10; color: var(--butter); font-size: .9rem; }
+.ed-ok { color: var(--sage); font-size: .9rem; }
+.ed-aviso[hidden], .ed-ok[hidden] { display: none; }
+.ed-dica { margin: .2rem 0 1rem; color: var(--mute); font-size: .82rem; }
+
+/* ── Formulário ── */
+label { display: block; margin-bottom: .9rem; color: var(--dim); font-size: .85rem; }
+input, select, textarea { display: block; width: 100%; margin-top: .3rem; padding: .6rem .75rem; border: 1px solid var(--line2); border-radius: 8px; background: var(--card2); color: var(--text); font: inherit; }
+textarea { resize: vertical; line-height: 1.5; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
+.ed-linha { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0 1rem; }
+.ed-det { margin-bottom: 1rem; padding: .7rem 1rem 0; border: 1px solid var(--line); border-radius: 10px; }
+.ed-det summary { margin-bottom: .7rem; cursor: pointer; color: var(--dim); }
+
+/* ── Botões ── */
+.ed-botoes { display: flex; flex-wrap: wrap; gap: .6rem; margin: .5rem 0 1rem; }
+.ed-btn { padding: .7rem 1.1rem; border: 1px solid var(--ember); border-radius: 999px; background: var(--ember); color: #fbeff0; font: 600 .9rem/1 var(--f-body); cursor: pointer; }
+.ed-btn.ghost { background: transparent; border-color: var(--line2); color: var(--text); }
+.ed-btn.mini { padding: .4rem .8rem; font-size: .78rem; }
+.ed-btn.perigo { color: #ff7070; border-color: #6b2a2a; }
+
+/* ── Prévia do card (parecido com o card grande da aba Notícias) ── */
+.ed-card { padding: 1.1rem 1.3rem; background: var(--bg); border: 1px solid var(--line); border-left: 3px solid var(--ember); border-radius: 14px; }
+.ed-card .meta { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; margin-bottom: .6rem; color: var(--mute); font: 500 .7rem/1.3 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
+.ed-card .pill { padding: .2rem .6rem; border: 1px solid var(--line2); border-radius: 999px; color: var(--dim); }
+.ed-card h3 { margin: 0 0 .6rem; font-size: 1.5rem; line-height: 1.15; }
+.ed-card p { margin: 0; color: var(--dim); white-space: pre-line; overflow-wrap: anywhere; }
+.ed-card .vazio { color: var(--mute); font-style: italic; }
+
+/* ── Lista de notícias ── */
+.ed-lista { display: grid; gap: .7rem; }
+.ed-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; padding: .8rem 1rem; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.ed-item.editando { border-color: var(--ember); }
+.ed-item b { display: block; overflow-wrap: anywhere; }
+.ed-item small { color: var(--mute); font: 500 .7rem/1.4 var(--f-mono); letter-spacing: .06em; }
+.ed-item .acoes { display: flex; gap: .5rem; }
+.ed-vazio { color: var(--mute); }
+
+/* ── Arquivo pronto ── */
+.ed-codigo { margin-top: .5rem; font: .78rem/1.45 var(--f-mono); color: var(--dim); white-space: pre; overflow: auto; }
+
+@media (max-width: 700px) { .ed-sec { padding: 1rem; } }

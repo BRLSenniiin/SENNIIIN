@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Editor de notícias — SENNIIIN</title>
+<!-- PÁGINA SÓ PARA VOCÊ: serve apenas para criar/editar notícias. Não aparece no menu nem no sitemap do site.
+     Ela NÃO publica sozinha: gera o arquivo dados/noticias-publicadas.js, que você sobe no GitHub (veja o passo a passo na própria página).
+     Organização: este HTML = só a estrutura; editor/editor.css = visual; editor/editor.js = funcionamento. -->
+<link rel="stylesheet" href="editor/editor.css">
+</head>
+<body>
+<main class="ed">
+
+  <header class="ed-topo">
+    <p class="ed-k">só para criar informações</p>
+    <h1>Editor de notícias</h1>
+    <ol class="ed-passos">
+      <li><b>Escreva</b> a notícia abaixo e clique em <em>Salvar na lista</em>.</li>
+      <li>Em <em>Arquivo pronto</em>, clique em <em>Baixar arquivo</em>.</li>
+      <li>No GitHub, troque o arquivo <code>dados/noticias-publicadas.js</code> por esse. A aba Notícias atualiza sozinha.</li>
+    </ol>
+    <p class="ed-aviso" id="ed-aviso" hidden></p>
+  </header>
+
+  <!-- ══ 1. FORMULÁRIO ══ -->
+  <section class="ed-sec" aria-labelledby="ed-h-form">
+    <h2 id="ed-h-form">1. Escrever a notícia <span id="ed-modo" class="ed-tag"></span></h2>
+    <form id="ed-form" autocomplete="off">
+      <div class="ed-linha">
+        <label>Categoria
+          <select id="f-cat">
+            <option value="futuro">Jogos futuros</option>
+            <option value="empresas">Empresas e planos</option>
+            <option value="criadores">Criadores e design</option>
+            <option value="mecanicas">Mecânicas e criação</option>
+          </select>
+        </label>
+        <label>Data da postagem <input type="date" id="f-data" required></label>
+      </div>
+
+      <label>Título (português) <input type="text" id="f-titulo-pt" maxlength="160" required></label>
+      <label>Texto (português) <textarea id="f-texto-pt" rows="9" required></textarea></label>
+      <p class="ed-dica">Deixe uma linha em branco entre um parágrafo e outro. Não precisa se preocupar com aspas nem acentos.</p>
+
+      <details class="ed-det">
+        <summary>Versão em inglês (opcional)</summary>
+        <label>Título (inglês) <input type="text" id="f-titulo-en" maxlength="160"></label>
+        <label>Texto (inglês) <textarea id="f-texto-en" rows="9"></textarea></label>
+        <p class="ed-dica">Se deixar vazio, o site mostra o texto em português também no modo inglês.</p>
+      </details>
+
+      <details class="ed-det">
+        <summary>Imagem e identificação (opcional)</summary>
+        <label>Imagem (caminho no site, ex.: imagens/ghostlights.jpg) <input type="text" id="f-img" placeholder="vazio = card sem foto"></label>
+        <label>Identificador (id) <input type="text" id="f-id" placeholder="gerado sozinho a partir do título"></label>
+        <p class="ed-dica">O id é o "nome interno" da notícia. É ele que você usa no Calendário (campo <code>noticia</code>) para ligar os dois. Ao editar uma notícia, não troque o id.</p>
+      </details>
+
+      <div class="ed-botoes">
+        <button type="submit" class="ed-btn" id="b-salvar">Salvar na lista</button>
+        <button type="button" class="ed-btn ghost" id="b-limpar">Limpar formulário</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ══ 2. PRÉVIA ══ -->
+  <section class="ed-sec" aria-labelledby="ed-h-previa">
+    <h2 id="ed-h-previa">2. Prévia do card</h2>
+    <div id="ed-previa" class="ed-card"></div>
+  </section>
+
+  <!-- ══ 3. LISTA ══ -->
+  <section class="ed-sec" aria-labelledby="ed-h-lista">
+    <h2 id="ed-h-lista">3. Notícias na lista <span id="ed-conta" class="ed-tag"></span></h2>
+    <div id="ed-lista" class="ed-lista"></div>
+  </section>
+
+  <!-- ══ 4. ARQUIVO PRONTO ══ -->
+  <section class="ed-sec" aria-labelledby="ed-h-saida">
+    <h2 id="ed-h-saida">4. Arquivo pronto</h2>
+    <p class="ed-dica">Este é o conteúdo completo de <code>dados/noticias-publicadas.js</code>, sempre atualizado com a lista acima.</p>
+    <div class="ed-botoes">
+      <button type="button" class="ed-btn" id="b-baixar">Baixar arquivo</button>
+      <button type="button" class="ed-btn ghost" id="b-copiar">Copiar tudo</button>
+      <button type="button" class="ed-btn ghost" id="b-recarregar">Descartar rascunho e voltar ao arquivo do site</button>
+    </div>
+    <p class="ed-ok" id="ed-ok" role="status" hidden></p>
+    <textarea id="ed-saida" class="ed-codigo" rows="14" readonly aria-label="Conteúdo do arquivo noticias-publicadas.js"></textarea>
+  </section>
+
+</main>
+
+<!-- Lê as notícias já publicadas. O NOTICIAS vazio abaixo é só para o arquivo funcionar fora do site (no site ele vem de dados/noticias.js). -->
+<script>const NOTICIAS = []</script>
+<script src="dados/noticias-publicadas.js"></script>
+<script src="editor/editor.js"></script>
+</body>
+</html>
