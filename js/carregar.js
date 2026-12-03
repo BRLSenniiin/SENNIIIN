@@ -12,6 +12,7 @@ const ARQUIVOS_DO_SITE = [
   'dados/dicas.js',
   'dados/sobre.js',
   'dados/textos.js',
+  'dados/noticias.js',
   'dados/guias/base-jogos.js',
   'dados/guias/abiotic-factor.js',
   'dados/guias/gta-vi.js',
@@ -23,6 +24,7 @@ const ARQUIVOS_DO_SITE = [
   'dados/guias/disco-elysium.js',
   'dados/guias/alfred-hitchcock-vertigo.js',
   'dados/guias/subnautica.js',
+  'dados/guias/this-war-of-mine-the-little-ones.js',
   'js/base.js',
   'js/paginas.js',
   'js/tela-do-jogo.js',
@@ -32,6 +34,7 @@ const ARQUIVOS_DO_SITE = [
   'js/secoes-do-jogo.js',
   'js/busca.js',
   'js/eventos.js',
+  'js/noticias.js',
   'js/inicio.js'
 ]
 ARQUIVOS_DO_SITE.forEach(f => document.write('<script src="' + f + '"><\/script>'))

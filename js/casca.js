@@ -141,6 +141,28 @@ document.body.insertAdjacentHTML('afterbegin', `<header class="nav">
     </div>
   </div>
 
+  <!-- ══ NOTÍCIAS ══ -->
+  <div class="panel" id="panel-noticias">
+    <div class="wrap">
+      <section class="nt-rec" aria-labelledby="nt-rec-t">
+        <div class="sec-head">
+          <div><p class="kicker" data-i18n="nt_rec_k">acabou de sair</p><h2 class="h2" id="nt-rec-t" data-i18n="nt_rec_h">Notícias recentes</h2></div>
+        </div>
+        <div class="nv-lista" id="nt-recentes"></div>
+      </section>
+
+      <section class="nt-sec" aria-labelledby="nt-lista-t">
+        <div class="sec-head">
+          <div><p class="kicker" data-i18n="nt_k">em detalhe</p><h2 class="h2" id="nt-lista-t" data-i18n="nt_h">Todas as notícias</h2></div>
+          <p class="count mono" id="nt-count"></p>
+        </div>
+        <div class="chips nt-cats" id="nt-cats"></div>
+        <div class="nt-lista" id="nt-lista"></div>
+        <div class="mais" id="nt-mais"></div>
+      </section>
+    </div>
+  </div>
+
   <!-- ══ MINHA FILA ══ -->
   <div class="panel" id="panel-fila">
     <div class="wrap">

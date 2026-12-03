@@ -253,6 +253,29 @@ const GUIAS = [
     progresso: 40,
     tags: { pt: ['Sobrevivência', 'Mundo aberto', 'Uma jogatina', 'Ponto sem volta'], en: ['Survival', 'Open world', 'One playthrough', 'Point of no return'] },
     resumo: { pt: 'Platina de exploração e paciência: 18 troféus em uma jogatina, quase todos por marcos da história. O cuidado é um só: lançar o foguete encerra o jogo, então deixe tudo pronto antes.', en: 'A platinum of exploration and patience: 18 trophies in a single playthrough, almost all from story milestones. The caution is a single one: launching the rocket ends the game, so have everything ready first.' }
+  },
+  // THIS WAR OF MINE: THE LITTLE ONES (11 bit studios; PS4, jan/2016): guia em BASE, só o sistema.
+  // Confirmado: 29 troféus (1 platina, 5 ouros, 12 pratas, 11 bronzes), todos offline, 28 ocultos (PSTHC, PlatPursuit). dif 4 e 15–20 h: PlatPrices (tempo crowdsourced).
+  // PROVISÓRIO: playthroughs e perdiveis (0 = ainda não levantado) sem fonte confirmada; raridade não preenchida; progresso estimado.
+  {
+    id: 'this-war-of-mine-the-little-ones',
+    jogo: 'This War of Mine: The Little Ones',
+    subtitulo: { pt: 'Sobrevivência · Cidade sitiada', en: 'Survival · Besieged city' },
+    plataformas: ['PS4'],
+    href: '#jogo/this-war-of-mine-the-little-ones',
+    hue: 25,
+    platina: true,
+    trofeus: 29,
+    dif: 4,
+    horasMin: 15,
+    horasMax: 20,
+    playthroughs: 1,
+    perdiveis: 0,
+    colecionaveis: null,
+    raridade: null,
+    progresso: 5,
+    tags: { pt: ['Sobrevivência', 'Todos offline', 'Troféus ocultos', 'Guia em base'], en: ['Survival', 'All offline', 'Hidden trophies', 'Guide in progress'] },
+    resumo: { pt: 'Platina de sobrevivência e paciência: 29 troféus, todos offline e quase todos ocultos. Guia em base, com o sistema pronto e o conteúdo chegando.', en: 'A platinum of survival and patience: 29 trophies, all offline and almost all hidden. Guide in progress, with the system ready and content on the way.' }
   }
   // TODO: adicionar novos guias aqui conforme forem concluídos (sempre com pt e en)
 ]
