@@ -30,7 +30,7 @@ function noticiasTodas() {
   })
   NOTICIAS.forEach((n, i) => {
     lista.push({
-      dom: 'nt-' + ntSeguro(n.id || i), cat: n.cat, data: n.data || '', img: n.img || '', imgAlt: n.imgAlt || n.titulo,
+      dom: 'nt-' + ntSeguro(n.id || i), nid: n.id, cat: n.cat, data: n.data || '', img: n.img || '', imgAlt: n.imgAlt || n.titulo,
       titulo: L(n.titulo), texto: L(n.texto), fonte: n.fonte && ntHttp(n.fonte.href) ? n.fonte : null
     })
   })
@@ -60,13 +60,15 @@ function ntCardGrande(n, i) {
     ? `<a class="nt-go" href="${esc(n.href)}">${tx('nt_ler_guia')}</a>`
     : n.fonte ? `<a class="nt-go" href="${esc(n.fonte.href)}" target="_blank" rel="noopener noreferrer">${tx('nt_ler_fonte')}</a>` : ''
   const fonte = n.fonte && n.fonte.nome ? `<span class="mono">${tx('nt_fonte')}: ${esc(n.fonte.nome)}</span>` : ''
+  const cal = n.nid && typeof EVENTOS_CAL !== 'undefined' ? EVENTOS_CAL.find(e => e.noticia === n.nid) : null   // destaque do Calendário ligado a esta notícia (campo "noticia" em dados/calendario.js)
+  const verCal = cal ? `<button class="nt-go" type="button" data-action="calir" data-id="${esc(cal.id)}">${tx('cal_ver_cal')}</button>` : ''
   return `<article class="nt-card${foto ? '' : ' sem-img'}" id="${esc(n.dom)}" tabindex="-1" style="--i:${i}">
     ${foto}
     <div class="nt-corpo">
       <div class="nt-meta"><span class="pill">${esc(ntCat(n))}</span><span class="mono">${esc(exata)}${idade !== exata ? ' · ' + esc(idade) : ''}</span></div>
       <h3 class="nt-titulo">${esc(n.titulo)}</h3>
       <p class="nt-texto">${esc(n.texto)}</p>
-      ${link || fonte ? `<div class="nt-pe">${link}${fonte}</div>` : ''}
+      ${link || fonte || verCal ? `<div class="nt-pe">${link}${verCal}${fonte}</div>` : ''}
     </div>
   </article>`
 }

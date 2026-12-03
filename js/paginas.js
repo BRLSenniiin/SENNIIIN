@@ -671,7 +671,7 @@ function aplicarIdioma() {
   sel.innerHTML = STATUS_FILA.map(s => `<option value="${s.id}">${esc(L(s.nome))}</option>`).join('')
   if (atual) sel.value = atual
 
-  renderHome(); renderUltimos(); renderGuias(); renderRapidas(); renderDicas(); renderNoticias(); renderFila(); renderSobre()
+  renderHome(); renderUltimos(); renderGuias(); renderRapidas(); renderDicas(); renderNoticias(); renderCalendario(); renderFila(); renderSobre()
   if (BUSCA.aberta) renderBusca()
   if ($('panel-jogo').classList.contains('active')) renderJogo()
 }

@@ -1901,3 +1901,61 @@
     .nt-img { min-height: 0; aspect-ratio: 16 / 9; border-right: 0; border-bottom: 1px solid var(--line2); }
     .nt-corpo { padding: 1.1rem 1.1rem 1.2rem; }
   }
+
+  /* ── CALENDÁRIO (aba do topo): próximo destaque, mês com setas, lista do mês e seção "sem data fechada" ── */
+  .c-ember { --cc: var(--ember); }
+  .c-teal  { --cc: var(--teal); }
+  .cal-prox { display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; flex-wrap: wrap; margin-bottom: 1.6rem; padding: 1rem 1.3rem; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--ember); border-radius: var(--r); }
+  .cal-prox[hidden], .cal-tipos[hidden], #cal-ver-mes[hidden], .cal-sec[hidden] { display: none; }
+  .cal-prox .kicker { margin-bottom: .4rem; }
+  .cal-prox-t { display: block; margin-bottom: .25rem; font: 800 clamp(1.25rem, 2.6vw, 1.6rem)/1.1 var(--f-display); letter-spacing: -.02em; overflow-wrap: anywhere; }
+  .cal-tipos { margin-bottom: 1rem; }
+  .cal-barra { display: flex; align-items: center; gap: .6rem; margin-bottom: .9rem; }
+  .cal-mes { flex: 1; min-width: 0; font: 800 clamp(1.3rem, 3vw, 1.8rem)/1.1 var(--f-display); letter-spacing: -.02em; text-align: center; }
+  .cal-seta { flex: none; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; border: 1px solid var(--line2); border-radius: 50%; background: none; color: var(--text); font: 700 1.1rem/1 var(--f-display); }
+  .cal-seta:hover { border-color: var(--ember); color: var(--ember); }
+  .cal-hoje:disabled { opacity: .35; cursor: default; }
+  .cal-grade { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .35rem; }
+  .cal-sem { padding: .2rem 0 .3rem; text-align: center; }
+  .cal-dia { position: relative; display: flex; flex-direction: column; gap: .3rem; min-width: 0; min-height: 6.4rem; padding: .4rem .45rem; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 10px; color: var(--text); font: inherit; }
+  .cal-dia.fora { background: transparent; border-color: transparent; }
+  .cal-n { font: 700 .82rem/1 var(--f-mono); color: var(--dim); }
+  .cal-dia.antes .cal-n { color: var(--mute); }
+  .cal-dia.hoje { border-color: var(--ember); }
+  .cal-dia.hoje .cal-n { align-self: flex-start; padding: .18rem .38rem; border-radius: 6px; background: var(--ember); color: #fbeff0; }
+  .cal-dia.tem { cursor: pointer; transition: border-color .15s, background .15s; }
+  .cal-dia.tem:hover { border-color: var(--mute); }
+  .cal-dia.sel { border-color: var(--text); background: var(--card2); }
+  .cal-evs { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
+  .cal-ev { display: block; padding: .15rem .35rem; overflow: hidden; border-left: 3px solid var(--cc); border-radius: 5px; background: color-mix(in srgb, var(--cc) 18%, var(--card2)); color: var(--text); font: 500 .68rem/1.25 var(--f-body); text-overflow: ellipsis; white-space: nowrap; }
+  .cal-ev.passou { opacity: .55; }
+  .cal-mais { color: var(--mute); font: 500 .62rem/1 var(--f-mono); }
+  .cal-pts { display: none; flex-wrap: wrap; gap: .25rem; }
+  .cal-pts i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--cc); }
+  .cal-sec { margin-top: clamp(32px, 6vw, 56px); }
+  .cal-lista { display: grid; gap: 1.1rem; }
+  .cal-sub { margin: .4rem 0 -.3rem; }
+  .cal-card { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); overflow: hidden; scroll-margin-top: 5.5rem; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--cc); border-radius: var(--r); animation: rise .45s both; animation-delay: calc(var(--i, 0) * 45ms); }
+  .cal-card:focus { outline: none; }
+  .cal-card:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+  .cal-card.flash { animation: calflash 1.8s ease-out; }
+  @keyframes calflash { 0%, 35% { box-shadow: 0 0 0 3px var(--cc); } 100% { box-shadow: 0 0 0 3px transparent; } }
+  .cal-data { display: grid; place-content: center; gap: .15rem; min-width: 5.4rem; padding: 1rem .8rem; text-align: center; background: color-mix(in srgb, var(--cc) 22%, var(--card2)); border-right: 1px solid var(--line2); }
+  .cal-data b { font: 800 2.3rem/1 var(--f-display); letter-spacing: -.02em; }
+  .cal-data b.ano { font-size: 1.6rem; }
+  .cal-data span { font: 500 .66rem/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+  .cal-corpo { display: flex; flex-direction: column; gap: .65rem; min-width: 0; padding: 1.2rem 1.5rem; }
+  .cal-card.passou .cal-data, .cal-card.passou .cal-corpo { opacity: .62; }
+  .cal-titulo { font: 800 clamp(1.3rem, 3vw, 1.7rem)/1.1 var(--f-display); letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere; }
+  .cal-noticia { background: none; border: 0; padding: 0; cursor: pointer; }
+  @media (max-width: 700px) {
+    .cal-grade { gap: .2rem; }
+    .cal-dia { min-height: 3.6rem; padding: .3rem .3rem; border-radius: 8px; }
+    .cal-evs { display: none; }
+    .cal-pts { display: flex; }
+    .cal-data { min-width: 4rem; padding: .8rem .5rem; }
+    .cal-data b { font-size: 1.7rem; }
+    .cal-data b.ano { font-size: 1.2rem; }
+    .cal-corpo { padding: 1rem 1rem 1.1rem; }
+    .cal-seta { width: 2.4rem; height: 2.4rem; }
+  }

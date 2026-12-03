@@ -163,6 +163,43 @@ document.body.insertAdjacentHTML('afterbegin', `<header class="nav">
     </div>
   </div>
 
+  <!-- ══ CALENDÁRIO ══ -->
+  <div class="panel" id="panel-calendario">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="kicker" data-i18n="cal_k">o que vem por aí</p><h2 class="h2" data-i18n="cal_h">Calendário</h2></div>
+      </div>
+      <aside class="cal-prox" id="cal-prox" hidden></aside>
+
+      <div class="chips cal-tipos" id="cal-tipos" hidden></div>
+      <div class="cal-barra">
+        <button class="cal-seta" type="button" data-action="calmes" data-d="-1" data-i18n-aria="cal_ant" aria-label="Mês anterior">←</button>
+        <h3 class="cal-mes" id="cal-mes" aria-live="polite"></h3>
+        <button class="cal-seta" type="button" data-action="calmes" data-d="1" data-i18n-aria="cal_seg" aria-label="Próximo mês">→</button>
+        <button class="btn ghost cal-hoje" id="cal-hoje" type="button" data-action="calhoje" data-i18n="cal_hoje">Hoje</button>
+      </div>
+      <div class="cal-grade" id="cal-grade" data-i18n-aria="cal_grade_aria" aria-label="Calendário do mês"></div>
+
+      <section class="cal-sec" aria-labelledby="cal-lista-h">
+        <div class="sec-head">
+          <div><h2 class="h2" id="cal-lista-h"></h2></div>
+          <div class="sec-head-r">
+            <button class="btn ghost" id="cal-ver-mes" type="button" data-action="calver" data-i18n="cal_ver_mes" hidden>Ver o mês todo</button>
+            <p class="count mono" id="cal-count"></p>
+          </div>
+        </div>
+        <div class="cal-lista" id="cal-lista"></div>
+      </section>
+
+      <section class="cal-sec" id="cal-ano" aria-labelledby="cal-ano-t" hidden>
+        <div class="sec-head">
+          <div><h2 class="h2" id="cal-ano-t" data-i18n="cal_sem_data">Sem data fechada</h2><p class="lead" style="margin:.5rem 0 0" data-i18n="cal_sem_data_p">Destaques que ainda só têm o ano previsto.</p></div>
+        </div>
+        <div class="cal-lista" id="cal-ano-lista"></div>
+      </section>
+    </div>
+  </div>
+
   <!-- ══ MINHA FILA ══ -->
   <div class="panel" id="panel-fila">
     <div class="wrap">

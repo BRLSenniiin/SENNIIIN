@@ -13,6 +13,7 @@ const ARQUIVOS_DO_SITE = [
   'dados/sobre.js',
   'dados/textos.js',
   'dados/noticias.js',
+  'dados/calendario.js',
   'dados/guias/base-jogos.js',
   'dados/guias/abiotic-factor.js',
   'dados/guias/gta-vi.js',
@@ -35,6 +36,7 @@ const ARQUIVOS_DO_SITE = [
   'js/busca.js',
   'js/eventos.js',
   'js/noticias.js',
+  'js/calendario.js',
   'js/inicio.js'
 ]
 ARQUIVOS_DO_SITE.forEach(f => document.write('<script src="' + f + '"><\/script>'))

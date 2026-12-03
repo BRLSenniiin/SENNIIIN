@@ -43,6 +43,7 @@ const ABAS = [
   { id: 'home',   rot: { pt: 'Início',     en: 'Home' } },
   { id: 'guias',  rot: { pt: 'Guias',      en: 'Guides' } },
   { id: 'noticias', rot: { pt: 'Notícias', en: 'News' } },
+  { id: 'calendario', rot: { pt: 'Calendário', en: 'Calendar' } },
   { id: 'dicas',  rot: { pt: 'Dicas',      en: 'Tips' } },
   { id: 'fila',   rot: { pt: 'Minha fila', en: 'My list' } },
   { id: 'sobre',  rot: { pt: 'Sobre',      en: 'About' } }
