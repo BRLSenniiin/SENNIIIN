@@ -119,6 +119,7 @@ function trofAtualizar() {
 function trofPagina(d) {
   const T = jt('tf'), feitos = trofSet(JOGO_UI.id)
   return `<div class="tf-wrap" id="tf-wrap">
+    ${(LANG === 'pt' && d.notas && d.notas.trofeus_aviso && d.notas.trofeus_aviso.pt) ? jNota(d.notas.trofeus_aviso.pt) : ''}
     <div class="tf-resumo" id="tf-resumo">${trofResumo(d.trofeus, feitos)}</div>
     ${trofBarra(d.trofeus)}
     <div id="tf-corpo">${trofCorpo(d.trofeus, feitos)}</div>

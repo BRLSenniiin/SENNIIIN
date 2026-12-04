@@ -51,7 +51,46 @@ JOGOS['bully'] = {
   personagens: [],
   equipamentos: [],
   armaduras: [],
-  trofeus: [],                   // a lista de troféus; formato nos comentários do guia do Abiotic Factor e no Silent Hill 2
+  trofeus: [               // a lista de troféus; formato nos comentários do guia do Abiotic Factor e no Silent Hill 2. Ícones em Images/TROFÉUS/BULLY/
+    { ex: '134360-valedictorian', tipo: 'platina', nome: 'Valedictorian', desc: { pt: 'Desbloqueie todos os troféus.', en: 'Unlock every trophy.' }, img: 'Images/TROFÉUS/BULLY/db5458.webp' },
+    { ex: '134361-after-hours', tipo: 'bronze', nome: 'After Hours', desc: { pt: 'Passe 5 horas fora após o toque de recolher.', en: 'Spend 5 hours out after curfew.' }, img: 'Images/TROFÉUS/BULLY/jej4j4.webp' },
+    { ex: '134362-green-thumbs-up', tipo: 'bronze', nome: 'Green Thumbs Up', desc: { pt: 'Colha 50 flores.', en: 'Pick 50 flowers.' }, img: 'Images/TROFÉUS/BULLY/1jdgde.webp' },
+    { ex: '134363-casanova', tipo: 'bronze', nome: 'Casanova', desc: { pt: 'Receba 25 beijos.', en: 'Receive 25 kisses.' }, img: 'Images/TROFÉUS/BULLY/36ejee.webp' },
+    { ex: '134364-eggsellent', tipo: 'bronze', nome: 'Eggsellent!', desc: { pt: 'Jogue ovos em 25 carros.', en: 'Egg 25 cars.' }, img: 'Images/TROFÉUS/BULLY/75ege8.webp' },
+    { ex: '134365-kickin-the-balls', tipo: 'bronze', nome: 'Kickin\' the Balls', desc: { pt: 'Chute 100 bolas de futebol.', en: 'Kick 100 soccer balls.' }, img: 'Images/TROFÉUS/BULLY/5g464d.webp' },
+    { ex: '134366-watch-your-step', tipo: 'bronze', nome: 'Watch Your Step', desc: { pt: 'Faça 25 pessoas tropeçarem com bolinhas de gude.', en: 'Trip 25 people with marbles.' }, img: 'Images/TROFÉUS/BULLY/0jgbge.webp' },
+    { ex: '134367-dual-nebula', tipo: 'bronze', nome: 'Dual Nebula', desc: { pt: 'Alcance uma pontuação alta nos fliperamas Consumo, Nut Shots e Monkey Fling.', en: 'Achieve a high score on Consumo, Nut Shots, and Monkey Fling arcade games.' }, img: 'Images/TROFÉUS/BULLY/80gegd.webp' },
+    { ex: '134368-down-for-the-count', tipo: 'bronze', nome: 'Down for the Count', desc: { pt: 'Nocauteie 200 oponentes.', en: 'Knock out 200 opponents.' }, img: 'Images/TROFÉUS/BULLY/eg467d.webp' },
+    { ex: '134369-soda-licious', tipo: 'bronze', nome: 'Soda \'Licious', desc: { pt: 'Compre 100 refrigerantes.', en: 'Buy 100 sodas.' }, img: 'Images/TROFÉUS/BULLY/4b3480.webp' },
+    { ex: '134370-speed-freak', tipo: 'bronze', nome: 'Speed Freak', desc: { pt: 'Complete as corridas de kart do parque de diversões (Carnival).', en: 'Complete Carnival Go Kart Races.' }, img: 'Images/TROFÉUS/BULLY/636b87.webp' },
+    { ex: '134371-helping-hand', tipo: 'bronze', nome: 'Helping Hand', desc: { pt: 'Complete 10 missões de recados (Errand).', en: 'Complete 10 Errand missions.' }, img: 'Images/TROFÉUS/BULLY/b40ej6.webp' },
+    { ex: '134372-little-angel', tipo: 'bronze', nome: 'Little Angel', desc: { pt: 'Complete 20 missões de recados (Errand).', en: 'Complete 20 Errand missions.' }, img: 'Images/TROFÉUS/BULLY/g5eg65.webp' },
+    { ex: '134373-keener', tipo: 'bronze', nome: 'Keener', desc: { pt: 'Complete três aulas.', en: 'Complete three classes.' }, img: 'Images/TROFÉUS/BULLY/db5438.webp' },
+    { ex: '134374-teachers-pet', tipo: 'bronze', nome: 'Teacher\'s Pet', desc: { pt: 'Complete seis aulas.', en: 'Complete six classes.' }, img: 'Images/TROFÉUS/BULLY/jej4d4.webp' },
+    { ex: '134375-popularity-contest', tipo: 'bronze', nome: 'Popularity Contest', desc: { pt: 'Conquiste 100% de respeito de 2 grupos ao mesmo tempo.', en: 'Gain 100% respect from 2 cliques simultaneously.' }, img: 'Images/TROFÉUS/BULLY/1jdg8e.webp' },
+    { ex: '134376-the-expert-bicycle-thief', tipo: 'bronze', nome: 'The (Expert) Bicycle Thief', desc: { pt: 'Roube 20 bicicletas.', en: 'Jack 20 bicycles.' }, img: 'Images/TROFÉUS/BULLY/36ej8e.webp' },
+    { ex: '134377-pole-position', tipo: 'bronze', nome: 'Pole Position', desc: { pt: 'Complete as corridas de kart nas ruas.', en: 'Complete go kart street races.' }, img: 'Images/TROFÉUS/BULLY/75eg88.webp' },
+    { ex: '134378-green-thumb', tipo: 'bronze', nome: 'Green Thumb', desc: { pt: 'Corte a grama 10 vezes.', en: 'Mow the lawn 10 times.' }, img: 'Images/TROFÉUS/BULLY/5g468d.webp' },
+    { ex: '134379-rich-kid-blues', tipo: 'bronze', nome: 'Rich Kid Blues', desc: { pt: 'Tenha $1.000 em dinheiro no bolso.', en: 'Have $1,000 in pocket change.' }, img: 'Images/TROFÉUS/BULLY/0jgb8e.webp' },
+    { ex: '134380-freshman', tipo: 'bronze', nome: 'Freshman', desc: { pt: 'Complete o Capítulo 1.', en: 'Complete Chapter 1.' }, img: 'Images/TROFÉUS/BULLY/80ge8d.webp' },
+    { ex: '134381-sophomore', tipo: 'bronze', nome: 'Sophomore', desc: { pt: 'Complete o Capítulo 2.', en: 'Complete Chapter 2.' }, img: 'Images/TROFÉUS/BULLY/eg46bd.webp' },
+    { ex: '134382-junior', tipo: 'bronze', nome: 'Junior', desc: { pt: 'Complete o Capítulo 3.', en: 'Complete Chapter 3.' }, img: 'Images/TROFÉUS/BULLY/4b34g0.webp' },
+    { ex: '134383-senior', tipo: 'bronze', nome: 'Senior', desc: { pt: 'Complete o Capítulo 4.', en: 'Complete Chapter 4.' }, img: 'Images/TROFÉUS/BULLY/636bj7.webp' },
+    { ex: '134384-skate-pro', tipo: 'prata', nome: 'Skate Pro', desc: { pt: 'Percorra 50.000 metros de skate.', en: 'Travel 50,000 meters on the skateboard.' }, img: 'Images/TROFÉUS/BULLY/b40e56.webp' },
+    { ex: '134385-smart-mouth', tipo: 'prata', nome: 'Smart Mouth', desc: { pt: 'Diga 100 provocações.', en: 'Say 100 taunts.' }, img: 'Images/TROFÉUS/BULLY/g5egd5.webp' },
+    { ex: '134386-smell-ya-later', tipo: 'prata', nome: 'Smell Ya Later', desc: { pt: 'Acerte pessoas com bombas de fedor 50 vezes.', en: 'Hit people with stink bombs 50 times.' }, img: 'Images/TROFÉUS/BULLY/db5468.webp' },
+    { ex: '134387-skidmark', tipo: 'prata', nome: 'Skidmark', desc: { pt: 'Dê 50 cuecadas.', en: 'Give 50 wedgies.' }, img: 'Images/TROFÉUS/BULLY/jej434.webp' },
+    { ex: '134388-glass-dismissed', tipo: 'prata', nome: 'Glass Dismissed', desc: { pt: 'Quebre 300 garrafas no tiro ao alvo.', en: 'Break 300 bottles of the shooting gallery.' }, img: 'Images/TROFÉUS/BULLY/1jdg4e.webp' },
+    { ex: '134389-mommas-boy', tipo: 'prata', nome: 'Momma\'s Boy', desc: { pt: 'Complete 30 missões de recados (Errand).', en: 'Complete 30 Errand missions.' }, img: 'Images/TROFÉUS/BULLY/36ejbe.webp' },
+    { ex: '134390-marathon', tipo: 'prata', nome: 'Marathon', desc: { pt: 'Percorra 100.000 metros a pé.', en: 'Travel 100,000 meters on foot.' }, img: 'Images/TROFÉUS/BULLY/75eg18.webp' },
+    { ex: '134391-the-wheel-deal', tipo: 'prata', nome: 'The Wheel Deal', desc: { pt: 'Faça 200 empinadas com a bicicleta.', en: 'Perform 200 wheelies on the bike.' }, img: 'Images/TROFÉUS/BULLY/5g46dd.webp' },
+    { ex: '134392-sharp-dressed-man', tipo: 'prata', nome: 'Sharp Dressed Man', desc: { pt: 'Compre 250 peças de roupa.', en: 'Purchase 250 clothing items.' }, img: 'Images/TROFÉUS/BULLY/0jgb5e.webp' },
+    { ex: '134393-tour-de-bullworth', tipo: 'prata', nome: 'Tour de Bullworth', desc: { pt: 'Percorra 100 km de bicicleta.', en: 'Travel 100 km on the bike.' }, img: 'Images/TROFÉUS/BULLY/80ge3d.webp' },
+    { ex: '134394-graduate', tipo: 'ouro', nome: 'Graduate', desc: { pt: 'Complete o Capítulo 5.', en: 'Complete Chapter 5.' }, img: 'Images/TROFÉUS/BULLY/eg465d.webp' },
+    { ex: '134395-problem-child', tipo: 'ouro', nome: 'Problem Child', desc: { pt: 'Acumule 160.000 pontos de encrenca.', en: 'Amass 160,000 trouble points.' }, img: 'Images/TROFÉUS/BULLY/4b34d0.webp' },
+    { ex: '134396-kleptomania', tipo: 'ouro', nome: 'Kleptomania', desc: { pt: 'Adquira todos os troféus do quarto.', en: 'Acquire all room trophies.' }, img: 'Images/TROFÉUS/BULLY/636b17.webp' },
+    { ex: '134397-boy-genius', tipo: 'ouro', nome: 'Boy Genius', desc: { pt: 'Complete todas as 5 aulas de cada matéria.', en: 'Complete all 5 classes for every subject.' }, img: 'Images/TROFÉUS/BULLY/b40e16.webp' }
+  ],
   perdiveis: [],
   novidades: [
     { id: 'guia-criado', badge: 'novo', data: '2026-12-02', img: '',
@@ -78,7 +117,8 @@ JOGOS['bully'] = {
   ocultas: ['modos', 'vozes', 'equipamentos', 'armaduras', 'bestiario', 'personagens', 'perdiveis', 'dlcs', 'trilha', 'detalhes', 'curiosidades'],   // abas escondidas do menu
   descoberto: { jogabilidade: 5, roteiro: 5, mapas: 5, trofeus: 0 },
   notas: {
-    trofeus: { pt: 'Lista de troféus em preparo.', en: 'Trophy list in progress.' }
+    trofeus: { pt: 'Lista de troféus em preparo.', en: 'Trophy list in progress.' },
+    trofeus_aviso: { pt: 'Aviso: os troféus deste jogo são descritos originalmente em inglês. Os nomes ficam no original e as descrições foram traduzidas para o português do Brasil.' }
   },
   refs: {}
 }
