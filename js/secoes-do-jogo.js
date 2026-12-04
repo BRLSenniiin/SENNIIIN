@@ -8,9 +8,71 @@ function cvCuriosidades(d, sec = 'curiosidades') {
 const cvNorm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f"]/g, '').replace(/\s+/g, ' ').trim()
 const cvTipo = t => ['jogo', 'filme', 'serie', 'anime', 'livro', 'outro'].includes(t.tipo) ? t.tipo : (t.tipo ? 'outro' : 'jogo')
 const cvTrabs = x => (x.trabalhos || []).filter(t => t && t.t).slice().sort((a, b) => (b.ano || 0) - (a.ano || 0))
+// PROFISSÃO (filtro da aba Desenvolvedores): cada pessoa entra em uma ou mais áreas. Vale o campo area escrito na pessoa (ex.: area: 'arte-direcao' ou area: ['arte', 'design']);
+// sem ele, a área sai do texto do cargo (pt e en), então qualquer jogo, atual ou futuro, já ganha o filtro. Subárea entra sozinha na área-mãe (Música conta em Áudio).
+// A ordem abaixo é a ordem do seletor (Arte primeiro); o seletor só lista áreas que têm gente no jogo. [id, mãe, texto do cargo (sem acento, minúsculo)]
+const CV_AREA_DEF = [
+  ['arte', null, /\barte\b|\bartistas?\b|ilustra|concept|modelag|\bart\b|\bartists?\b|illustrat|modell?ing|character design|\bui\b|\bux\b|visual|pixel|criatura|creature/],
+  ['arte-direcao', 'arte', /direcao de arte|diretor(a)? de arte|art director|art direction/],
+  ['arte-conceitual', 'arte', /concept|conceitual/],
+  ['arte-personagens', 'arte', /personagen|character (art|design)|criatura|creature/],
+  ['arte-ambientes', 'arte', /ambiente|cenario|environment/],
+  ['arte-tecnica', 'arte', /arte tecnica|technical art/],
+  ['vfx', 'arte', /vfx|efeitos visuais|visual effects/],
+  ['ui-ux', 'arte', /\bui\b|\bux\b|interface/],
+  ['ilustracao', 'arte', /ilustra|illustrat|pixel/],
+  ['design', null, /design/],
+  ['design-niveis', 'design', /niveis|level design|\blevel\b/],
+  ['design-sistemas', 'design', /sistemas|systems? design/],
+  ['programacao', null, /program|engenh|tecnologia|technolog|engineer|\bcode\b|codigo|software|tech director|game developer|desenvolvedor(a)? de jogos/],
+  ['prog-gameplay', 'programacao', /gameplay/],
+  ['prog-graficos', 'programacao', /graficos|graphics|render/],
+  ['prog-ia', 'programacao', /\bia\b|\bai\b|inteligencia artificial|artificial intelligence/],
+  ['prog-online', 'programacao', /online|\brede\b|network|multiplayer/],
+  ['prog-ferramentas', 'programacao', /ferramentas|\btools?\b|\bengine\b|motor de jogo/],
+  ['narrativa', null, /narrativ|roteir|\bwriters?\b|writing|escritor|\bstory|historia|dialog/],
+  ['roteiro', 'narrativa', /roteir|\bwriters?\b|writing|escritor|script|dialog/],
+  ['audio', null, /audio|music|musica|compos|sound|\bsom\b|sonor|trilha|\bvoz\b|voice|dublagem/],
+  ['musica', 'audio', /music|musica|compos|trilha|\bscore\b/],
+  ['som', 'audio', /sound|\bsom\b|sonor|foley|design de audio|audio design/],
+  ['dublagem', 'audio', /dublagem|voice (direct|cast|over|actor)|elenco de voz|casting|\bvoz\b/],
+  ['animacao', null, /animac|animat|mocap|captura de movimento|motion capture/],
+  ['captura', 'animacao', /mocap|captura de movimento|motion capture|performance capture/],
+  ['producao', null, /producao|producer|production|produtor/],
+  ['qualidade', null, /qualidade|quality|\bqa\b|teste|testing/],
+  ['localizacao', null, /localiza|localization|traduc|translat/],
+  ['marketing', null, /marketing|\bpr\b|comunidade|community|relacoes publicas|public relations/],
+  ['direcao', null, null],   // regras próprias abaixo (cargos de direção e liderança)
+  ['estudio', null, null],   // idem (empresas: estúdio, publicadora)
+  ['outros', null, null]
+]
+const CV_AREAS = CV_AREA_DEF.map(d => d[0])
+const CV_DESIGN_NAO = /(sound|audio|character|ui|ux|graphic|visual|motion|creature|concept) designers?|design de (som|audio|personagens?|interface|criaturas?)|designers? de (som|audio|personagens?|criaturas?)|designer conceitual/g
+const CV_DIRECAO = /direcao|diretor|director|criativ|creative|supervis/
+const CV_LIDER = /chefe|\bhead\b|presidente|president|fundador|founder|executiv|operac|operations|negocio|business|gestao|management|\bcoo\b|\bceo\b/
+const CV_ESTUDIO = /^(estudio|publicadora|publicacao|desenvolvimento|studio|publisher)\b/
+function cvAreas(x) {
+  const cg = x && x.cargo, ex = x && x.area
+  let ids = ex ? [].concat(ex).map(String).filter(a => CV_AREAS.includes(a)) : []
+  if (!ids.length) {
+    const t = cvNorm(typeof cg === 'string' ? cg : cg ? [cg.pt, cg.en].filter(Boolean).join(' | ') : ''), t2 = t.replace(CV_DESIGN_NAO, ' ')
+    ids = CV_AREA_DEF.filter(([id, , re]) => re && re.test(id === 'design' ? t2 : t)).map(d => d[0])
+    if (!ids.length && CV_ESTUDIO.test(t)) ids = ['estudio']
+    if (CV_DIRECAO.test(t) || (!ids.length && CV_LIDER.test(t))) ids.push('direcao')
+  }
+  const s = new Set(ids); CV_AREA_DEF.forEach(([id, mae]) => { if (s.has(id) && mae) s.add(mae) })
+  return s.size ? CV_AREAS.filter(a => s.has(a)) : ['outros']
+}
+function cvFiltroArea(l) {                         // seletor "Profissão": só aparece com 2+ áreas e só lista áreas que têm gente
+  const T = jt('cv'), n = {}
+  l.forEach(x => cvAreas(x).forEach(a => { n[a] = (n[a] || 0) + 1 }))
+  const itens = CV_AREAS.filter(a => n[a]).map(a => ({ v: a, r: T.areas[a] || a, n: n[a] }))
+  return itens.length > 1 ? `<div class="tr-filtros"><div class="tf-grupo">${fSeletor({ rot: T.prof, acao: 'cvarea', atual: 'todos', itens: [{ v: 'todos', r: T.todos, n: l.length }].concat(itens) })}</div></div>` : ''
+}
+const cvAttrArea = (x, sec) => sec === 'desenvolvedores' ? ` data-area="${cvAreas(x).join(' ')}"` : ''
 function cvPessoas(d, sec) {
   const T = jt('cv'), l = d[sec] || [], papel = sec === 'vozes' ? 'papel' : 'cargo', outro = sec === 'vozes' ? 'desenvolvedores' : 'vozes'
-  return `${jCab(sec)}${l.length ? `${jNota(sec === 'vozes' ? T.intro_v : T.intro_d)}<div class="cv-pessoas" data-s="${sec}">${l.map((x, i) => cvPessoa(x, i, sec, papel, outro)).join('')}</div><p class="cv-fonte">${esc((d.notas && d.notas.pessoas) ? L(d.notas.pessoas) : T.fonte)}</p>` : jVazio()}`
+  return `${jCab(sec)}${l.length ? `${jNota(sec === 'vozes' ? T.intro_v : T.intro_d)}${sec === 'desenvolvedores' ? cvFiltroArea(l) : ''}<div class="cv-pessoas" data-s="${sec}">${l.map((x, i) => cvPessoa(x, i, sec, papel, outro)).join('')}</div><p class="cv-fonte">${esc((d.notas && d.notas.pessoas) ? L(d.notas.pessoas) : T.fonte)}</p>` : jVazio()}`
 }
 // FOTO FIXA DA PESSOA (Vozes e Desenvolvedores). A foto "segue" o nome, em qualquer jogo do site. Ordem de busca:
 //  1) o img escrito na própria pessoa;  2) o img da MESMA pessoa (mesmo nome) em outro jogo do site;
@@ -32,8 +94,8 @@ function cvPessoa(x, i, sec, papel, outro) {
   const T = jt('cv'), tr = cvTrabs(x), rico = !!(x.bio || x.neste || tr.length || (x.galeria || []).length || (x.links || []).length)
   const topo = `<span class="cv-foto">${CV_PESSOA}${cvFoto(x) ? `<img src="${esc(cvFoto(x))}" alt="${esc(x.nome || '')}" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</span>
     <span class="cv-info"><span class="cv-nome">${esc(x.nome || '')}</span>${x[papel] ? `<span class="cv-papel">${sec === 'vozes' ? `${esc(T.voz_de)} ` : ''}<b>${esc(L(x[papel]))}</b></span>` : ''}${tr.length ? `<span class="cv-cont">${tr.length} ${tr.length === 1 ? T.trab1 : T.trabs}</span>` : ''}</span>${rico ? '<span class="cv-seta" aria-hidden="true"></span>' : ''}`
-  if (!rico) return `<article class="cv-pessoa"><div class="cv-topo">${topo}</div></article>`
-  return `<article class="cv-pessoa" data-i="${i}"><button class="cv-topo" type="button" data-action="cvabre" data-s="${sec}" data-i="${i}" aria-expanded="false">${topo}</button><div class="cv-ficha" hidden>${cvFicha(x, sec, papel, outro, tr)}</div></article>`
+  if (!rico) return `<article class="cv-pessoa"${cvAttrArea(x, sec)}><div class="cv-topo">${topo}</div></article>`
+  return `<article class="cv-pessoa" data-i="${i}"${cvAttrArea(x, sec)}><button class="cv-topo" type="button" data-action="cvabre" data-s="${sec}" data-i="${i}" aria-expanded="false">${topo}</button><div class="cv-ficha" hidden>${cvFicha(x, sec, papel, outro, tr)}</div></article>`
 }
 function cvTrab(t) {
   const T = jt('cv'), k = cvTipo(t), sub = [T.tipo1[k], t.ano].filter(Boolean).join(' · ')
@@ -77,6 +139,16 @@ function cvAbre(s, i) {                            // abre a ficha ali mesmo (um
   const a = gr.querySelector('.aberta')
   if (a) { a.querySelectorAll('.cv-pista').forEach(cvCarEstado); a.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) }
 }
+function cvAreaFiltro(el) {                      // filtra os cartões de Desenvolvedores pela profissão escolhida
+  const g = document.querySelector('.cv-pessoas[data-s="desenvolvedores"]'), v = el.dataset.v; if (!g) return
+  el.closest('.fsel-lista').querySelectorAll('.tf-chip').forEach(b => b.setAttribute('aria-pressed', String(b === el)))
+  g.querySelectorAll('.cv-pessoa').forEach(p => {
+    const ok = v === 'todos' || (p.dataset.area || '').split(' ').includes(v)
+    p.hidden = !ok
+    if (!ok && p.classList.contains('aberta')) { p.classList.remove('aberta'); const f = p.querySelector('.cv-ficha'), t = p.querySelector('.cv-topo[aria-expanded]'); if (f) f.hidden = true; if (t) t.setAttribute('aria-expanded', 'false') }
+  })
+  fselSync()
+}
 function cvTipoFiltro(el) {
   const f = el.closest('.cv-ficha'), v = el.dataset.v
   f.querySelector('.cv-trabs').dataset.f = v === 'todos' ? '' : v
@@ -108,11 +180,11 @@ function jPersonaliza(d, sec, semCab) {
       return `<div class="pz-it ${lado}${mais ? ' pz-multi' : ''}" style="top:${p.ty}%">${vs.map((v, k) => `<div class="pz-v"${k ? ' hidden' : ''}>${pv(v)}</div>`).join('')}${mais ? `<div class="pz-nav"><button class="pz-seta" type="button" data-action="pzvar" aria-label="${esc(L({ pt: 'Próximo item', en: 'Next item' }))}">›</button><span class="pz-pts" aria-hidden="true">${vs.map((v, k) => `<i${k ? '' : ' class="on"'}></i>`).join('')}</span></div>` : ''}</div>`
     }).join('')
     const linhas = ps.map(p => `<line x1="${p.lado === 'e' ? 30 : 70}" y1="${p.ty}" x2="${30 + p.x * 0.4}" y2="${p.y}"/>`).join('')
-    return `<section class="pz-sub"><h3>${esc(L(x.nome))}</h3>${x.nota ? `<p>${esc(L(x.nota))}</p>` : ''}
-      <div class="pz-stage"><svg class="pz-lin" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${linhas}</svg>
+    return `<section class="pz-sub"><h3>${esc(L(x.nome))}</h3>${x.nota ? `<p>${esc(L(x.nota))}</p>` : ''}${sec === 'personalizacao' ? `<button class="pz-zoom" type="button" data-action="pzzoom" data-a="${esc(L({ pt: 'Ampliar', en: 'Enlarge' }))}" data-b="${esc(L({ pt: 'Reduzir', en: 'Shrink' }))}" aria-pressed="false">${esc(L({ pt: 'Ampliar', en: 'Enlarge' }))}</button>` : ''}
+      <div class="pz-rol"><div class="pz-stage"><svg class="pz-lin" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${linhas}</svg>
         <div class="pz-col">${col('e')}</div>
         <div class="pz-fig" style="--ar:${esc(ar)}">${fig}${ps.map(p => `<i class="pz-dot" style="left:${p.x}%;top:${p.y}%"></i>`).join('')}</div>
-        <div class="pz-col">${col('d')}</div></div></section>`
+        <div class="pz-col">${col('d')}</div></div></div></section>`
   }
   return `${semCab ? '' : jCab(sec)}<div class="pz-lista">${l.map(item).join('')}</div>${resto.length ? jArtigo({ [sec]: resto }, sec) : ''}`
 }

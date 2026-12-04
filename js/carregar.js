@@ -27,6 +27,8 @@ const ARQUIVOS_DO_SITE = [
   'dados/guias/alfred-hitchcock-vertigo.js',
   'dados/guias/subnautica.js',
   'dados/guias/this-war-of-mine-the-little-ones.js',
+  'dados/guias/red-dead-redemption-2.js',
+  'dados/guias/dark-souls-ii.js',
   'js/base.js',
   'js/paginas.js',
   'js/tela-do-jogo.js',

@@ -192,8 +192,7 @@ Object.assign(ACOES, {
     renderCalendario(); showTab('calendario')
     calMostrar(x.e.id)
   },
-  calnoticia: el => {                                  // do destaque para a notícia: abre a aba Notícias e rola até o card grande dela
-    showTab('noticias')
-    ACOES.ntir({ dataset: { dom: 'nt-' + ntSeguro(el.dataset.id) } })
+  calnoticia: el => {                                  // do destaque para a notícia: abre a página da notícia (texto inteiro)
+    showTab('noticia/' + ntSeguro(el.dataset.id))
   }
 })

@@ -681,6 +681,9 @@ function aplicarIdioma() {
    ════════════════════════════════════════════ */
 function showTab(nome) {
   if (nome.indexOf('jogo/') === 0) return showJogo(nome.slice(5))
+  let hashFinal = nome                                   // endereço que fica na barra (a notícia aberta é a aba Notícias com NT_UI.artigo preenchido)
+  if (nome.indexOf('noticia/') === 0) { NT_UI.artigo = decodeURIComponent(nome.slice(8)); nome = 'noticias'; renderNoticias() }
+  else if (NT_UI.artigo) { NT_UI.artigo = ''; renderNoticias() }
   trParar(); itFechar()
   document.body.classList.remove('tem-wallpaper-jogo')   // saiu do guia: volta o fundo normal do site
   $('panel-jogo').classList.remove('active')
@@ -694,7 +697,7 @@ function showTab(nome) {
   })
   BOTOES[nome].scrollIntoView({ inline: 'center', block: 'nearest' })
   window.scrollTo(0, 0)
-  try { history.replaceState(null, '', '#' + nome) } catch (e) {}
+  try { history.replaceState(null, '', '#' + hashFinal) } catch (e) {}
 }
 
 /* ════════════════════════════════════════════

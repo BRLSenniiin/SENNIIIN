@@ -144,6 +144,7 @@ document.body.insertAdjacentHTML('afterbegin', `<header class="nav">
   <!-- ══ NOTÍCIAS ══ -->
   <div class="panel" id="panel-noticias">
     <div class="wrap">
+      <div id="nt-vista-lista">
       <section class="nt-rec" aria-labelledby="nt-rec-t">
         <div class="sec-head">
           <div><p class="kicker" data-i18n="nt_rec_k">acabou de sair</p><h2 class="h2" id="nt-rec-t" data-i18n="nt_rec_h">Notícias recentes</h2></div>
@@ -160,6 +161,8 @@ document.body.insertAdjacentHTML('afterbegin', `<header class="nav">
         <div class="nt-lista" id="nt-lista"></div>
         <div class="mais" id="nt-mais"></div>
       </section>
+      </div>
+      <article class="nt-art" id="nt-artigo" hidden></article>
     </div>
   </div>
 

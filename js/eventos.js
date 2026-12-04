@@ -7,6 +7,7 @@ const ACOES = {
   jpar:   el => showJogo(JOGO_UI.id + '/' + (el.dataset.sec || 'roteiro') + '/' + el.dataset.pid),
   jdic:   el => showJogo(JOGO_UI.id + '/dicas/' + el.dataset.did),
   pzvar:  el => { const it = el.closest('.pz-it'), vs = [...it.querySelectorAll('.pz-v')]; if (vs.length < 2) return; const k = (Math.max(0, vs.findIndex(v => !v.hidden)) + 1) % vs.length; vs.forEach((v, j) => { v.hidden = j !== k }); it.querySelectorAll('.pz-pts i').forEach((i, j) => i.classList.toggle('on', j === k)) },   // Personalização: troca o item mostrado no bloco
+  pzzoom: el => { const s = el.closest('.pz-sub'), on = s.classList.toggle('pz-grande'); el.setAttribute('aria-pressed', on); el.textContent = on ? el.dataset.b : el.dataset.a },   // Personalização: amplia/reduz a figura e os pontos
   jmenu:  el => { const w = el.closest('.jv-selwrap'), on = w.classList.toggle('aberto'); el.setAttribute('aria-expanded', on) },   // celular: abre/fecha a lista de abas
   bsab:   el => {                                      // abre/fecha a ficha de campo do Bestiário
     const c = el.closest('.bs-card'), aberto = c.classList.toggle('aberto')
@@ -112,6 +113,7 @@ Object.assign(ACOES, {                              // Trilha sonora e Detalhes
   dtabre:   el => dtAbre(+el.dataset.i),
   cvabre:   el => cvAbre(el.dataset.s, +el.dataset.i),
   cvtipo:   el => cvTipoFiltro(el),
+  cvarea:   el => cvAreaFiltro(el),                    // Desenvolvedores: filtro por profissão (Arte, Design, Programação...)
   cvroda:   el => cvRoda(el),
   og:       el => ogAbre(el),
   ogrola:   el => ogRola(el),

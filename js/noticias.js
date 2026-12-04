@@ -9,11 +9,18 @@
 // ORDEM: este arquivo carrega depois de js/eventos.js (usa ACOES) e antes de js/inicio.js (que desenha a página).
 // ══════════════════════════════════════════════════════════════════════════
 
-const NT_UI = { cat: 'todas', lim: NT_LOTE }
+const NT_UI = { cat: 'todas', lim: NT_LOTE, artigo: '' }   // artigo = notícia aberta na página própria ('' = mostrando a lista)
 
 const ntSeguro = s => String(s).replace(/[^a-z0-9-]/gi, '-')
 const ntCat = n => CATEGORIAS_NT[n.cat] ? L(CATEGORIAS_NT[n.cat]) : String(n.cat || '')
 const ntHttp = u => typeof u === 'string' && /^https?:\/\//i.test(u)
+
+/* Resumo automático (quando a notícia não tem "resumo"): o primeiro parágrafo, cortado em uma palavra inteira, com reticências que convidam a abrir. */
+function ntResumo(texto, max = 190) {
+  const p = String(texto).split(/\n\s*\n/)[0].trim()
+  if (p.length <= max) return p + (String(texto).trim().length > p.length ? '…' : '')
+  return p.slice(0, max).replace(/\s+\S*$/, '') + '…'
+}
 
 /* Todas as notícias numa lista só: as novidades de cada guia + as gerais, da mais recente para a mais antiga. */
 function noticiasTodas() {
@@ -24,14 +31,16 @@ function noticiasTodas() {
       const nid = nvId(x, i)
       lista.push({
         dom: 'nt-jogo-' + ntSeguro(g.id) + '-' + ntSeguro(nid), cat: 'jogo', data: x.data || '', img: x.img || '', imgAlt: x.t,
-        titulo: g.jogo + ' — ' + L(x.t), texto: L(x.d), href: '#jogo/' + g.id + '/novidades/' + encodeURIComponent(nid), jogo: g.jogo
+        titulo: g.jogo + ' — ' + L(x.t), texto: L(x.d), resumo: L(x.d), href: '#jogo/' + g.id + '/novidades/' + encodeURIComponent(nid), jogo: g.jogo
       })
     })
   })
   NOTICIAS.forEach((n, i) => {
     lista.push({
-      dom: 'nt-' + ntSeguro(n.id || i), nid: n.id, cat: n.cat, data: n.data || '', img: n.img || '', imgAlt: n.imgAlt || n.titulo,
-      titulo: L(n.titulo), texto: L(n.texto), fonte: n.fonte && ntHttp(n.fonte.href) ? n.fonte : null
+      dom: 'nt-' + ntSeguro(n.id || i), nid: n.id, slug: ntSeguro(n.id || i), cat: n.cat, data: n.data || '', img: n.img || '', imgAlt: n.imgAlt || n.titulo,
+      titulo: L(n.titulo), texto: L(n.texto), resumo: n.resumo ? L(n.resumo) : ntResumo(L(n.texto)),   // resumo = a "chamada" do card; sem ele, usa o começo do texto
+      href: '#noticia/' + ntSeguro(n.id || i), completa: true,                                          // completa = tem página própria com o texto inteiro
+      fonte: n.fonte && ntHttp(n.fonte.href) ? n.fonte : null
     })
   })
   return lista.map((n, k) => [n, k]).sort((a, b) => (b[0].data > a[0].data ? 1 : b[0].data < a[0].data ? -1 : a[1] - b[1])).map(p => p[0])
@@ -43,38 +52,56 @@ function ntCardRecente(n, i) {
     ${imagemNv({ img: n.img, imgAlt: n.imgAlt })}
     <span class="nv-top"><span class="pill">${esc(ntCat(n))}</span><span class="mono">${esc(quando(n.data))}</span></span>
     <b class="nv-titulo">${esc(n.titulo)}</b>
-    <span class="nv-texto">${esc(n.texto)}</span>
+    <span class="nv-texto">${esc(n.resumo)}</span>
     <span class="nv-go" aria-hidden="true">→</span>`
   return n.href
     ? `<a class="nv-card" style="--i:${i}" href="${esc(n.href)}">${miolo}</a>`
     : `<button class="nv-card" type="button" style="--i:${i}" data-action="ntir" data-dom="${esc(n.dom)}">${miolo}</button>`
 }
 
-/* Card grande: foto (se houver), categoria, data exata + idade, título, texto e o link (guia do jogo ou fonte). */
+/* Card grande = VITRINE da notícia: foto, categoria, data, título, a chamada (resumo) e o convite para abrir.
+   O texto inteiro fica na página da notícia (#noticia/<id>), desenhada por ntArtigo(). Novidade de guia leva ao guia do jogo. */
 function ntCardGrande(n, i) {
   const exata = dataExata(n.data), idade = quando(n.data)
   const foto = n.img
-    ? `<span class="nt-img"><img src="${esc(n.img)}" alt="${n.imgAlt ? esc(L(n.imgAlt)) : ''}" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></span>`
+    ? `<a class="nt-img" href="${esc(n.href)}" tabindex="-1" aria-hidden="true"><img src="${esc(n.img)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></a>`
     : ''
-  const link = n.href
-    ? `<a class="nt-go" href="${esc(n.href)}">${tx('nt_ler_guia')}</a>`
-    : n.fonte ? `<a class="nt-go" href="${esc(n.fonte.href)}" target="_blank" rel="noopener noreferrer">${tx('nt_ler_fonte')}</a>` : ''
-  const fonte = n.fonte && n.fonte.nome ? `<span class="mono">${tx('nt_fonte')}: ${esc(n.fonte.nome)}</span>` : ''
-  const cal = n.nid && typeof EVENTOS_CAL !== 'undefined' ? EVENTOS_CAL.find(e => e.noticia === n.nid) : null   // destaque do Calendário ligado a esta notícia (campo "noticia" em dados/calendario.js)
-  const verCal = cal ? `<button class="nt-go" type="button" data-action="calir" data-id="${esc(cal.id)}">${tx('cal_ver_cal')}</button>` : ''
   return `<article class="nt-card${foto ? '' : ' sem-img'}" id="${esc(n.dom)}" tabindex="-1" style="--i:${i}">
     ${foto}
     <div class="nt-corpo">
       <div class="nt-meta"><span class="pill">${esc(ntCat(n))}</span><span class="mono">${esc(exata)}${idade !== exata ? ' · ' + esc(idade) : ''}</span></div>
-      <h3 class="nt-titulo">${esc(n.titulo)}</h3>
-      <p class="nt-texto">${esc(n.texto)}</p>
-      ${link || fonte || verCal ? `<div class="nt-pe">${link}${verCal}${fonte}</div>` : ''}
+      <h3 class="nt-titulo"><a href="${esc(n.href)}">${esc(n.titulo)}</a></h3>
+      <p class="nt-chamada">${esc(n.resumo)}</p>
+      <div class="nt-pe"><a class="nt-go nt-cta" href="${esc(n.href)}">${tx(n.completa ? 'nt_ler_completa' : 'nt_ler_guia')}</a></div>
     </div>
   </article>`
 }
 
+/* PÁGINA DA NOTÍCIA (#noticia/<id>): o texto inteiro, a fonte (se houver), o link para o Calendário (se houver) e "continue lendo". */
+function ntArtigo(n, todas) {
+  const paragrafos = String(n.texto).split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('')
+  const exata = dataExata(n.data), idade = quando(n.data)
+  const cal = n.nid && typeof EVENTOS_CAL !== 'undefined' ? EVENTOS_CAL.find(e => e.noticia === n.nid) : null   // destaque do Calendário ligado a esta notícia (campo "noticia" em dados/calendario.js)
+  const rodape = (cal || n.fonte)
+    ? `<div class="nt-art-pe">${cal ? `<button class="btn ghost" type="button" data-action="calir" data-id="${esc(cal.id)}">${tx('cal_ver_cal')}</button>` : ''}${n.fonte ? `<a class="nt-go" href="${esc(n.fonte.href)}" target="_blank" rel="noopener noreferrer">${tx('nt_ler_fonte')}</a>` : ''}</div>`
+    : ''
+  const outras = todas.filter(x => x.dom !== n.dom).slice(0, 3)
+  return `<a class="nt-voltar" href="#noticias">${tx('nt_voltar')}</a>
+    <div class="nt-meta"><span class="pill">${esc(ntCat(n))}</span><span class="mono">${esc(exata)}${idade !== exata ? ' · ' + esc(idade) : ''}</span></div>
+    <h1 class="nt-art-titulo">${esc(n.titulo)}</h1>
+    ${n.img ? `<span class="nt-art-img"><img src="${esc(n.img)}" alt="${esc(n.imgAlt ? L(n.imgAlt) : '')}" decoding="async" onerror="this.parentNode.remove()"></span>` : ''}
+    <div class="nt-art-texto">${paragrafos}</div>
+    ${rodape}
+    ${outras.length ? `<section class="nt-art-mais"><p class="kicker">${tx('nt_continue')}</p><div class="nv-lista">${outras.map(ntCardRecente).join('')}</div></section>` : ''}`
+}
+
 function renderNoticias() {
   const todas = noticiasTodas()
+  const aberta = NT_UI.artigo ? todas.find(n => n.completa && n.slug === NT_UI.artigo) : null   // NT_UI.artigo = id da notícia aberta ('' = lista)
+  if (NT_UI.artigo && !aberta) NT_UI.artigo = ''                                                 // id que não existe: volta para a lista
+  $('nt-vista-lista').hidden = !!aberta
+  $('nt-artigo').hidden = !aberta
+  if (aberta) { $('nt-artigo').innerHTML = ntArtigo(aberta, todas); return }
   const presentes = Object.keys(CATEGORIAS_NT).filter(c => todas.some(n => n.cat === c))
   if (NT_UI.cat !== 'todas' && !presentes.includes(NT_UI.cat)) NT_UI.cat = 'todas'   // categoria sem notícia: volta para Todas
   const filtradas = NT_UI.cat === 'todas' ? todas : todas.filter(n => n.cat === NT_UI.cat)
