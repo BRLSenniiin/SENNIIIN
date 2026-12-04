@@ -5,6 +5,7 @@
 // ══════════════════════════════════════════════════════════════════════════
 // O QUE FAZ: deixa você escrever notícias num formulário e gera o arquivo dados/noticias-publicadas.js pronto para subir no GitHub.
 // NÃO publica sozinho: um site no GitHub Pages não deixa uma página gravar arquivos. O que ele faz é montar o arquivo certinho.
+// CAMPOS: categoria, data, título, chamada do card (resumo, opcional), texto completo, imagem e id. A chamada atrai o clique; o texto inteiro abre na página da notícia.
 // RASCUNHO: a lista fica salva neste navegador (localStorage) enquanto você trabalha, para não perder nada ao fechar a aba.
 // ORGANIZAÇÃO DESTE ARQUIVO (de cima para baixo): 1 Configurações · 2 Estado · 3 Utilidades · 4 Gerador do arquivo ·
 //                                                  5 Formulário · 6 Desenho da tela · 7 Ações dos botões · 8 Início
@@ -49,6 +50,13 @@ function mostrarOk(msg) {
   clearTimeout(mostrarOk.t); mostrarOk.t = setTimeout(() => { el.hidden = true }, 3500)
 }
 
+/* Chamada automática (igual à do site): o primeiro parágrafo, cortado numa palavra inteira, com reticências. Só para a prévia. */
+function resumoAuto(texto, max = 190) {
+  const p = texto.split(/\n\s*\n/)[0].trim()
+  if (p.length <= max) return p + (texto.trim().length > p.length ? '…' : '')
+  return p.slice(0, max).replace(/\s+\S*$/, '') + '…'
+}
+
 /* ══ 4. GERADOR DO ARQUIVO ══ */
 /* Texto -> trecho JavaScript entre aspas simples, já com as barras e quebras de linha certas. É isto que dispensa você de cuidar de aspas. */
 function aspas(s) {
@@ -69,7 +77,7 @@ function blocoNoticia(n) {
     '    cat: ' + aspas(n.cat) + ',',
     '    data: ' + aspas(n.data) + ',',
     '    titulo: ' + blocoPtEn(n.titulo, '    ') + ',',
-    '    texto: ' + blocoPtEn(n.texto, '    ') + ',',
+    (n.resumo && n.resumo.pt ? '    resumo: ' + blocoPtEn(n.resumo, '    ') + ',\n' : '') + '    texto: ' + blocoPtEn(n.texto, '    ') + ',',
     '    img: ' + aspas(n.img || ''),
     '  }'
   ].join('\n')
@@ -102,13 +110,14 @@ function gerarArquivo() {
 
 /* ══ 5. FORMULÁRIO ══ */
 function lerFormulario() {
-  const pt = { pt: $('f-titulo-pt').value.trim() }, tx = { pt: $('f-texto-pt').value.trim() }
-  const tEn = $('f-titulo-en').value.trim(), xEn = $('f-texto-en').value.trim()
+  const pt = { pt: $('f-titulo-pt').value.trim() }, tx = { pt: $('f-texto-pt').value.trim() }, rs = { pt: $('f-resumo-pt').value.trim() }
+  const tEn = $('f-titulo-en').value.trim(), xEn = $('f-texto-en').value.trim(), rEn = $('f-resumo-en').value.trim()
   if (tEn) pt.en = tEn
   if (xEn) tx.en = xEn
+  if (rEn) rs.en = rEn
   return {
     id: $('f-id').value.trim() || fazerId(pt.pt) || 'noticia-' + Date.now(),
-    cat: $('f-cat').value, data: $('f-data').value || hoje(), titulo: pt, texto: tx, img: $('f-img').value.trim()
+    cat: $('f-cat').value, data: $('f-data').value || hoje(), titulo: pt, resumo: rs, texto: tx, img: $('f-img').value.trim()
   }
 }
 
@@ -118,6 +127,8 @@ function preencherFormulario(n) {
   $('f-titulo-pt').value = n ? n.titulo.pt : ''
   $('f-titulo-en').value = n ? n.titulo.en || '' : ''
   $('f-texto-pt').value = n ? n.texto.pt : ''
+  $('f-resumo-pt').value = n && n.resumo ? n.resumo.pt || '' : ''
+  $('f-resumo-en').value = n && n.resumo ? n.resumo.en || '' : ''
   $('f-texto-en').value = n ? n.texto.en || '' : ''
   $('f-img').value = n ? n.img || '' : ''
   $('f-id').value = n ? n.id : ''
@@ -130,7 +141,7 @@ function desenharPrevia() {
   const n = lerFormulario()
   $('ed-previa').innerHTML = n.titulo.pt || n.texto.pt
     ? `<div class="meta"><span class="pill">${esc(CATEGORIAS[n.cat])}</span><span>${esc(dataBR(n.data))}</span></div>
-       <h3>${esc(n.titulo.pt || '(sem título)')}</h3><p>${esc(n.texto.pt)}</p>`
+       <h3>${esc(n.titulo.pt || '(sem título)')}</h3><p>${esc(n.resumo.pt || resumoAuto(n.texto.pt))}</p><span class="cta">Ler a notícia completa →</span>`
     : '<p class="vazio">A prévia aparece aqui enquanto você escreve.</p>'
 }
 

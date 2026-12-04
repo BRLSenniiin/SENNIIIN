@@ -63,3 +63,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-
 .ed-codigo { margin-top: .5rem; font: .78rem/1.45 var(--f-mono); color: var(--dim); white-space: pre; overflow: auto; }
 
 @media (max-width: 700px) { .ed-sec { padding: 1rem; } }
+
+/* ── Convite a clicar na prévia ── */
+.ed-card .cta { display: inline-block; margin-top: .8rem; padding: .5rem .9rem; border: 1px solid var(--ember); border-radius: 999px; color: var(--text); font: 600 .8rem/1 var(--f-body); }
