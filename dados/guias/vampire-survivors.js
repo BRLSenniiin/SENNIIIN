@@ -469,9 +469,24 @@ JOGOS['vampire-survivors'] = {
   curiosidades: [                // EXEMPLO (formato do GTA VI)
     { t: { pt: 'Exemplo: título da curiosidade', en: 'Example: curiosity title' }, d: { pt: 'Texto curto da curiosidade.', en: 'Short curiosity text.' } }
   ],
-  desenvolvedores: [             // EXEMPLO (formato do GTA VI)
-    { nome: 'Exemplo: nome do estúdio ou pessoa', cargo: { pt: 'Função no jogo', en: 'Role in the game' }, neste: { pt: 'O que fez neste jogo.', en: 'What they did on this game.' } }
-  ],
+  desenvolvedores: [
+        { nome: 'poncle', cargo: { pt: 'Desenvolvimento e publicação', en: 'Developer and publisher' } },
+        { nome: 'Luca Galante', cargo: { pt: 'Criador, diretor, designer, programador e roteirista', en: 'Creator, director, designer, programmer and writer' } },
+        { nome: 'Sam McGarry', cargo: { pt: 'Diretor técnico', en: 'Tech director' } },
+        { nome: 'Adam Goodchild', cargo: { pt: 'Desenvolvedor de jogos líder', en: 'Lead game developer' } },
+        { nome: 'David Brown', cargo: { pt: 'Programador', en: 'Programmer' } },
+        { nome: 'Duncan Stead', cargo: { pt: 'Programador', en: 'Programmer' } },
+        { nome: 'Mathew Smith', cargo: { pt: 'Programador', en: 'Programmer' } },
+        { nome: 'Lee Donovan', cargo: { pt: 'Programador', en: 'Programmer' } },
+        { nome: 'Alessio Greco', cargo: { pt: 'Artista', en: 'Artist' } },
+        { nome: 'Glauber Kotaki', cargo: { pt: 'Artista', en: 'Artist' } },
+        { nome: 'Lo Studio CiAbbatte', cargo: { pt: 'Estúdio de arte', en: 'Art studio' } },
+        { nome: 'James Stephanie Sterling', cargo: { pt: 'Roteirista', en: 'Writer' } },
+        { nome: 'Daniele Zandara', cargo: { pt: 'Compositor', en: 'Composer' } },
+        { nome: 'Filippo Vicarelli', cargo: { pt: 'Compositor', en: 'Composer' } },
+        { nome: 'William Davies', cargo: { pt: 'Compositor', en: 'Composer' } },
+        { nome: 'Lorenzo Floro', cargo: { pt: 'Compositor', en: 'Composer' } },
+      ],
   // Ajustes de abas deste jogo (Vampire Survivors não tem vozes nem perdíveis; "Mapas" são Fases; "Equipamentos" são Armas e "Armaduras" são Passivas):
   ocultas: ['vozes', 'perdiveis'],   // abas que ficam escondidas do menu
   rotulos: { mapas: { pt: 'Fases', en: 'Stages' }, equipamentos: { pt: 'Armas', en: 'Weapons' }, armaduras: { pt: 'Passivas', en: 'Passives' } },   // troca só o NOME da aba; os dados continuam em mapas: [], equipamentos: [] e armaduras: []

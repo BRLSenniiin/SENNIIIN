@@ -59,8 +59,14 @@ JOGOS['disco-elysium'] = {
   trilha: [],
   detalhes: [],
   curiosidades: [],
-  desenvolvedores: [],
-  ocultas: ['modos', 'vozes', 'equipamentos', 'armaduras', 'bestiario', 'personagens', 'mapas', 'dlcs', 'trilha', 'detalhes', 'curiosidades', 'desenvolvedores'],   // abas escondidas do menu
+  desenvolvedores: [
+        { nome: 'ZA/UM', cargo: { pt: 'Desenvolvimento e publicação', en: 'Developer and publisher' } },
+        { nome: 'Robert Kurvitz', cargo: { pt: 'Roteirista e designer principal', en: 'Lead writer and designer' } },
+        { nome: 'Aleksander Rostov', cargo: { pt: 'Artista', en: 'Artist' } },
+        { nome: 'British Sea Power', cargo: { pt: 'Compositor (banda)', en: 'Composer (band)' } },
+        { nome: 'Kaur Kender', cargo: { pt: 'Produtor executivo', en: 'Executive producer' } },
+      ],
+  ocultas: ['modos', 'vozes', 'equipamentos', 'armaduras', 'bestiario', 'personagens', 'mapas', 'dlcs', 'trilha', 'detalhes', 'curiosidades'],   // abas escondidas do menu
   descoberto: { jogabilidade: 5, roteiro: 5, trofeus: 0 },
   notas: {
     trofeus: { pt: 'Lista de troféus em preparo.', en: 'Trophy list in progress.' }

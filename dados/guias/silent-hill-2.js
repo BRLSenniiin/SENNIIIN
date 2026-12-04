@@ -625,7 +625,17 @@ JOGOS['silent-hill-2'] = {
     { t: { pt: 'Pyramid Head tem um criador', en: 'Pyramid Head has a designer' }, d: { pt: 'O Pyramid Head foi desenhado pelo artista Masahiro Ito, do original.', en: 'Pyramid Head was designed by artist Masahiro Ito, of the original.' } },
     { t: { pt: 'Um quarto, vários segredos', en: 'One room, many secrets' }, d: { pt: 'O Jacks Inn guarda o quarto 106, do troféu All Seems in Order, o chapéu do Douglas Cartland e o vestido da Maria no quarto 108. Veja Segredos.', en: 'Jacks Inn holds Room 106, for the All Seems in Order trophy, Douglas Cartland\'s hat and Maria\'s dress in Room 108. See Secrets.' } }
   ],
-  desenvolvedores: [],
+  desenvolvedores: [
+        { nome: 'Bloober Team', cargo: { pt: 'Desenvolvimento', en: 'Developer' } },
+        { nome: 'Konami Digital Entertainment', cargo: { pt: 'Publicação', en: 'Publisher' } },
+        { nome: 'Mateusz Lenart', cargo: { pt: 'Diretor criativo e designer principal', en: 'Creative director and lead designer' } },
+        { nome: 'Motoi Okamoto', cargo: { pt: 'Produtor (Konami)', en: 'Producer (Konami)' } },
+        { nome: 'Mariusz Szaflik', cargo: { pt: 'Programador', en: 'Programmer' } },
+        { nome: 'Andrzej Mądrzak', cargo: { pt: 'Roteirista', en: 'Writer' } },
+        { nome: 'Akira Yamaoka', cargo: { pt: 'Compositor', en: 'Composer' } },
+        { nome: 'Masahiro Ito', cargo: { pt: 'Designer de criaturas e artista conceitual', en: 'Creature designer and concept artist' } },
+        { nome: 'Piotr Babieno', cargo: { pt: 'CEO da Bloober Team', en: 'CEO of Bloober Team' } },
+      ],
   trofeus: [
     { ex: 'you-made-me-happy', tipo: 'platina', nome: 'You Made Me Happy', desc: { pt: 'Conquiste todos os outros 43 troféus.', en: 'Earn all the other 43 trophies.' } },
     { ex: 'no-turning-back-now', tipo: 'bronze', nome: 'No Turning Back Now', desc: { pt: 'Siga pela estrada depois de sair do banheiro, no início, até o James desistir e voltar.', en: 'Head up the road after leaving the bathroom at the start until James turns back.' }, perdivel: true, como: { pt: 'Logo no começo, ao sair do banheiro, vá pela estrada em frente e continue andando até o James dar meia-volta sozinho.', en: 'Right at the start, after leaving the bathroom, take the road ahead and keep walking until James turns back on his own.' }, dica: { pt: 'É perdível: a lista de troféus marca como perdível. Faça logo no início.', en: 'It is missable. Do it right at the start.' } },
@@ -672,7 +682,7 @@ JOGOS['silent-hill-2'] = {
     { ex: 'party-like-its-2001', tipo: 'ouro', nome: 'Party Like It\'s 2001', desc: { pt: 'Veja os finais Leave, Maria, In Water, Rebirth e Dog.', en: 'Get the Leave, Maria, In Water, Rebirth and Dog endings.' }, perdivel: 'atencao', como: { pt: 'Veja os cinco finais. O troféu é considerado o mais difícil da lista.', en: 'See all five endings. It is considered the hardest trophy on the list.' }, dica: { pt: 'Confira o contador depois de cada final: o troféu pode travar em 4 de 5.', en: 'Check the tracker after each ending: it can stall at 4 out of 5.' } },
     { ex: 'echoes', tipo: 'ouro', nome: 'Echoes', desc: { pt: 'Presencie todos os 26 Vislumbres do Passado (Glimpses of the Past) na mesma jogatina.', en: 'Witness all 26 Glimpses of the Past in one playthrough.' }, perdivel: 'atencao', como: { pt: 'Veja os 26 Glimpses of the Past na mesma partida. Veja o card Coletáveis na aba Perdíveis.', en: 'See all 26 Glimpses of the Past in the same run. See the Collectibles card in the Missables tab.' }, dica: { pt: 'Eles não são marcados nem no modo de alto contraste, e são os mais difíceis de achar.', en: 'They are not highlighted even in High Contrast mode, and they are the hardest to find.' } }
   ],
-  ocultas: ['vozes', 'armaduras', 'dlcs', 'trilha', 'detalhes', 'desenvolvedores'],   // abas que ficam escondidas do menu
+  ocultas: ['vozes', 'armaduras', 'dlcs', 'trilha', 'detalhes'],   // abas que ficam escondidas do menu
   secoesExtra: ['comparacoes', 'enigmas', 'finais', 'ngmais', 'segredos', 'documentos', 'simbolismo', 'teorias', 'radio', 'rabiscos', 'comportamentos'],   // páginas extras ligadas neste jogo
   rotulos: { equipamentos: { pt: 'Armas', en: 'Weapons' } },   // a aba Equipamentos aparece como Armas
   descoberto: { jogabilidade: 40, roteiro: 60, personagens: 40, bestiario: 40, equipamentos: 50, mapas: 20, curiosidades: 30, comparacoes: 40, enigmas: 60, finais: 70, ngmais: 50, segredos: 30, documentos: 30, simbolismo: 20, teorias: 20, radio: 50, rabiscos: 20, comportamentos: 50, trofeus: 90, perdiveis: 70 },

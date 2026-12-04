@@ -54,8 +54,19 @@ JOGOS['this-war-of-mine-the-little-ones'] = {
   trilha: [],
   detalhes: [],
   curiosidades: [],
-  desenvolvedores: [],
-  ocultas: ['modos', 'vozes', 'equipamentos', 'armaduras', 'bestiario', 'personagens', 'mapas', 'dlcs', 'trilha', 'detalhes', 'curiosidades', 'desenvolvedores'],   // abas escondidas do menu
+  desenvolvedores: [
+        { nome: '11 bit studios', cargo: { pt: 'Desenvolvimento e publicação', en: 'Developer and publisher' } },
+        { nome: 'Michał Drozdowski', cargo: { pt: 'Diretor de design e líder do projeto', en: 'Design director and project lead' } },
+        { nome: 'Przemysław Marszał', cargo: { pt: 'Diretor de arte e líder do projeto', en: 'Art director and project lead' } },
+        { nome: 'Rafał Włosek', cargo: { pt: 'Designer', en: 'Designer' } },
+        { nome: 'Grzegorz Mazur', cargo: { pt: 'Programador principal', en: 'Lead programmer' } },
+        { nome: 'Bartosz Brzostek', cargo: { pt: 'Diretor técnico', en: 'Tech director' } },
+        { nome: 'Dominik Zieliński', cargo: { pt: 'Artista principal e de personagens', en: 'Lead and character artist' } },
+        { nome: 'Olaf Pożoga', cargo: { pt: 'Artista de personagens', en: 'Character artist' } },
+        { nome: 'Piotr Musiał', cargo: { pt: 'Compositor', en: 'Composer' } },
+        { nome: 'Grzegorz Miechowski', cargo: { pt: 'Ideia original e CEO do estúdio', en: 'Original idea and studio CEO' } },
+      ],
+  ocultas: ['modos', 'vozes', 'equipamentos', 'armaduras', 'bestiario', 'personagens', 'mapas', 'dlcs', 'trilha', 'detalhes', 'curiosidades'],   // abas escondidas do menu
   descoberto: { jogabilidade: 0, roteiro: 0, trofeus: 0 },
   notas: {
     trofeus: { pt: 'Lista de troféus em preparo.', en: 'Trophy list in progress.' }

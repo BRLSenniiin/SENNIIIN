@@ -61,8 +61,21 @@ JOGOS['bully'] = {
   trilha: [],
   detalhes: [],
   curiosidades: [],
-  desenvolvedores: [],
-  ocultas: ['modos', 'vozes', 'equipamentos', 'armaduras', 'bestiario', 'personagens', 'perdiveis', 'dlcs', 'trilha', 'detalhes', 'curiosidades', 'desenvolvedores'],   // abas escondidas do menu
+  desenvolvedores: [
+        { nome: 'Rockstar Vancouver', cargo: { pt: 'Desenvolvimento', en: 'Developer' } },
+        { nome: 'Rockstar Games', cargo: { pt: 'Publicação', en: 'Publisher' } },
+        { nome: 'Jeronimo Barrera', cargo: { pt: 'Produtor', en: 'Producer' } },
+        { nome: 'Steve Martin', cargo: { pt: 'Produtor', en: 'Producer' } },
+        { nome: 'Mike Skupa', cargo: { pt: 'Designer', en: 'Designer' } },
+        { nome: 'Sergei Kuprejanov', cargo: { pt: 'Designer', en: 'Designer' } },
+        { nome: 'Mike Slett', cargo: { pt: 'Programador', en: 'Programmer' } },
+        { nome: 'Peter Grant', cargo: { pt: 'Programador', en: 'Programmer' } },
+        { nome: 'Steven Olds', cargo: { pt: 'Artista', en: 'Artist' } },
+        { nome: 'Dan Houser', cargo: { pt: 'Roteirista', en: 'Writer' } },
+        { nome: 'Jacob Krarup', cargo: { pt: 'Diálogos adicionais', en: 'Additional dialogue' } },
+        { nome: 'Shawn Lee', cargo: { pt: 'Compositor', en: 'Composer' } },
+      ],
+  ocultas: ['modos', 'vozes', 'equipamentos', 'armaduras', 'bestiario', 'personagens', 'perdiveis', 'dlcs', 'trilha', 'detalhes', 'curiosidades'],   // abas escondidas do menu
   descoberto: { jogabilidade: 5, roteiro: 5, mapas: 5, trofeus: 0 },
   notas: {
     trofeus: { pt: 'Lista de troféus em preparo.', en: 'Trophy list in progress.' }

@@ -210,7 +210,13 @@ JOGOS['subnautica'] = {
     { nome: 'Charlie Cleveland', cargo: { pt: 'Direção e design', en: 'Director and designer' }, neste: { pt: 'Dirigiu o jogo e assina o design.', en: 'Directed the game and is credited with the design.' } },
     { nome: 'Tom Jubert', cargo: { pt: 'Roteiro', en: 'Writer' }, neste: { pt: 'Escreveu a história.', en: 'Wrote the story.' } },
     { nome: 'Simon Chylinski', cargo: { pt: 'Composição', en: 'Composer' }, neste: { pt: 'Compôs a trilha sonora.', en: 'Composed the soundtrack.' } },
-    { nome: 'Hugh Jeremy', cargo: { pt: 'Produção', en: 'Producer' }, neste: { pt: 'Produtor do jogo.', en: 'Producer of the game.' } }
+    { nome: 'Hugh Jeremy', cargo: { pt: 'Produção', en: 'Producer' }, neste: { pt: 'Produtor do jogo.', en: 'Producer of the game.' } },
+    { nome: 'Cory Strader', cargo: { pt: 'Diretor de arte', en: 'Art director' } },
+    { nome: 'Brian Cummings', cargo: { pt: 'Artista', en: 'Artist' } },
+    { nome: 'Scott MacDonald', cargo: { pt: 'Programador e artista 3D', en: 'Programmer and 3D artist' } },
+    { nome: 'Steven An', cargo: { pt: 'Programador', en: 'Programmer' } },
+    { nome: 'Max McGuire', cargo: { pt: 'Programador', en: 'Programmer' } },
+    { nome: 'Jonas Bötel', cargo: { pt: 'Programador', en: 'Programmer' } },
   ],
   ocultas: ['modos', 'vozes', 'equipamentos', 'armaduras', 'bestiario', 'personagens', 'mapas', 'dlcs', 'trilha', 'detalhes'],   // abas escondidas do menu
   descoberto: { jogabilidade: 45, roteiro: 40, trofeus: 70, perdiveis: 55 },
