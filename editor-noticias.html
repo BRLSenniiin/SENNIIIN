@@ -41,12 +41,15 @@
       </div>
 
       <label>Título (português) <input type="text" id="f-titulo-pt" maxlength="160" required></label>
+      <label>Chamada do card (português) <textarea id="f-resumo-pt" rows="3" maxlength="260"></textarea></label>
+      <p class="ed-dica">É o texto curto que aparece no card da lista, para atrair o clique. Deixe vazio e o site usa o começo da notícia.</p>
       <label>Texto (português) <textarea id="f-texto-pt" rows="9" required></textarea></label>
       <p class="ed-dica">Deixe uma linha em branco entre um parágrafo e outro. Não precisa se preocupar com aspas nem acentos.</p>
 
       <details class="ed-det">
         <summary>Versão em inglês (opcional)</summary>
         <label>Título (inglês) <input type="text" id="f-titulo-en" maxlength="160"></label>
+        <label>Chamada do card (inglês) <textarea id="f-resumo-en" rows="3" maxlength="260"></textarea></label>
         <label>Texto (inglês) <textarea id="f-texto-en" rows="9"></textarea></label>
         <p class="ed-dica">Se deixar vazio, o site mostra o texto em português também no modo inglês.</p>
       </details>
@@ -67,7 +70,7 @@
 
   <!-- ══ 2. PRÉVIA ══ -->
   <section class="ed-sec" aria-labelledby="ed-h-previa">
-    <h2 id="ed-h-previa">2. Prévia do card</h2>
+    <h2 id="ed-h-previa">2. Prévia do card da lista</h2>
     <div id="ed-previa" class="ed-card"></div>
   </section>
 
