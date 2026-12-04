@@ -12,10 +12,12 @@
 //   id ......... nome curto, único, minúsculo, sem espaço ou acento (ex.: 'estudio-x-novo-motor'). Serve de âncora; não repita.
 //   cat ........ categoria: 'futuro' | 'empresas' | 'criadores' | 'mecanicas' (veja CATEGORIAS_NT abaixo). O botão da categoria só aparece quando há notícia nela.
 //   data ....... 'AAAA-MM-DD' do dia em que VOCÊ postou (o site não gera a data sozinho). Até 30 dias mostra a idade; depois, a data exata.
-//   titulo ..... { pt, en }. texto ...... { pt, en } (resumo da notícia, sem HTML).
+//   titulo ..... { pt, en }. texto ...... { pt, en } (a notícia COMPLETA, sem HTML; linha em branco = parágrafo novo). Abre na página da notícia.
+//   resumo ..... (opcional) { pt, en }: a "chamada" curta que aparece no card, para atrair o clique. Sem ele, o card usa o começo do texto.
 //   fonte ...... (opcional) { nome: 'Nome do site', href: 'https://...' }: vira o link "Ler na fonte". Só endereços http(s) funcionam.
 //   img ........ (opcional) 'imagens/arquivo.jpg'. Sem img, o card grande fica sem foto. imgAlt (opcional): { pt, en }.
 //
+// O card na lista é só a vitrine (foto, título, chamada e "Ler a notícia completa"); o texto inteiro fica na página da notícia.
 // EXEMPLO (copie, tire o "//" do começo de cada linha e preencha com a notícia real):
 //   { id: 'exemplo-id', cat: 'futuro', data: '2026-12-03',
 //     titulo: { pt: 'Título da notícia', en: 'News title' },
@@ -43,6 +45,7 @@ Object.assign(TXT.pt, {
   nt_k: 'em detalhe', nt_h: 'Todas as notícias',
   nt_todas: 'Todas', nt_ler_guia: 'Ler no guia →', nt_ler_fonte: 'Ler na fonte ↗', nt_fonte: 'Fonte',
   nt_mais: 'Mostrar mais', nt_vazio: 'Ainda não há notícias por aqui.',
+  nt_ler_completa: 'Ler a notícia completa →', nt_voltar: '← Todas as notícias', nt_continue: 'continue lendo',
   nt_count: n => `${n} notícia${n === 1 ? '' : 's'}`
 })
 Object.assign(TXT.en, {
@@ -50,5 +53,6 @@ Object.assign(TXT.en, {
   nt_k: 'in detail', nt_h: 'All news',
   nt_todas: 'All', nt_ler_guia: 'Read in the guide →', nt_ler_fonte: 'Read at the source ↗', nt_fonte: 'Source',
   nt_mais: 'Show more', nt_vazio: 'No news here yet.',
+  nt_ler_completa: 'Read the full story →', nt_voltar: '← All news', nt_continue: 'keep reading',
   nt_count: n => `${n} news item${n === 1 ? '' : 's'}`
 })

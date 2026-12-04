@@ -8,7 +8,7 @@
 //   2) clique em "Baixar arquivo" (ou "Copiar");
 //   3) substitua ESTE arquivo (dados/noticias-publicadas.js) no GitHub pelo que o editor gerou.
 // Mesmo assim, se quiser mexer na mão: cada notícia é um bloco { ... } separado por vírgula; o último sem vírgula.
-// Os campos são os mesmos explicados em dados/noticias.js (id, cat, data, titulo, texto, img). \n dentro do texto = quebra de linha.
+// Os campos são os mesmos explicados em dados/noticias.js (id, cat, data, titulo, resumo, texto, img). \n dentro do texto = quebra de linha.
 // A última linha do arquivo entrega a lista para a aba Notícias; não apague.
 // ══════════════════════════════════════════════════════════════════════════
 const NOTICIAS_PUBLICADAS = [
@@ -19,6 +19,10 @@ const NOTICIAS_PUBLICADAS = [
     titulo: {
       pt: 'FromSoftware pode revelar nova franquia, GHOSTLIGHTS, no The Game Awards 2026',
       en: 'FromSoftware may reveal new franchise GHOSTLIGHTS at The Game Awards 2026'
+    },
+    resumo: {
+      pt: 'Rumor: a FromSoftware pode revelar GHOSTLIGHTS no The Game Awards, dia 10 — uma nova franquia com mechas gigantes e combate focado em movimentação. Veja o que se sabe e o que ainda é só especulação.',
+      en: 'Rumor: FromSoftware may reveal GHOSTLIGHTS at The Game Awards on the 10th — a new franchise with giant mechs and movement-focused combat. See what is known and what is still speculation.'
     },
     texto: {
       pt: 'Um rumor aponta que a FromSoftware pode apresentar uma propriedade intelectual inédita, chamada GHOSTLIGHTS, na cerimônia do The Game Awards 2026, marcada para a próxima quinta-feira, dia 10 de dezembro. Nada foi confirmado pela empresa.\n\nSegundo o vazamento, a nova franquia seria liderada por Masaru Yamamura, diretor de Armored Core VI. Seria uma experiência para um jogador, prevista para todas as plataformas.\n\nO jogo combinaria a exploração característica dos Souls-like com um combate dinâmico, focado em movimentação. Não haveria mapa para consultar: o jogador liberaria atalhos para circular entre as áreas. Os "Ghostlights" do título seriam mechas capazes de cruzar o mapa com rapidez e enfrentar chefes gigantescos, mas ainda não está claro se o combate existiria também sem os mechas ou só com eles.\n\nA atmosfera é descrita como luminosa e misteriosa, com direção de arte colorida. Múltiplos finais fazem parte do que se espera, mas é apenas especulação, assim como a dúvida sobre a narrativa seguir o estilo mais fechado de Armored Core VI ou o mais interpretativo de Dark Souls.\n\nCautela: a informação veio de um vazador conhecido por acertar detalhes de Elden Ring, o que dá peso ao relato, mas a publicação original não foi localizada. Até o anúncio oficial, é rumor.',

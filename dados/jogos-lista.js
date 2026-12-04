@@ -276,6 +276,52 @@ const GUIAS = [
     progresso: 5,
     tags: { pt: ['Sobrevivência', 'Todos offline', 'Troféus ocultos', 'Guia em base'], en: ['Survival', 'All offline', 'Hidden trophies', 'Guide in progress'] },
     resumo: { pt: 'Platina de sobrevivência e paciência: 29 troféus, todos offline e quase todos ocultos. Guia em base, com o sistema pronto e o conteúdo chegando.', en: 'A platinum of survival and patience: 29 trophies, all offline and almost all hidden. Guide in progress, with the system ready and content on the way.' }
+  },
+  // RED DEAD REDEMPTION 2 (Rockstar, 2018; PS4, jogável no PS5): guia em BASE, só o sistema.
+  // Confirmado: 52 troféus, com platina. Os 52 só entram na aba Troféus quando você preencher.
+  // PROVISÓRIO: dif (5), horasMin/horasMax (60/90), playthroughs (1), perdiveis (0 = ainda não levantado) e progresso são estimativas minhas, a conferir no PS5.
+  {
+    id: 'red-dead-redemption-2',
+    jogo: 'Red Dead Redemption 2',
+    subtitulo: { pt: 'Mundo aberto · Velho Oeste, 1899', en: 'Open world · Wild West, 1899' },
+    plataformas: ['PS4', 'PS5', 'Xbox One', 'PC'],
+    href: '#jogo/red-dead-redemption-2',
+    hue: 8,
+    platina: true,
+    trofeus: 52,
+    dif: 5,
+    horasMin: 60,
+    horasMax: 90,
+    playthroughs: 1,
+    perdiveis: 0,
+    colecionaveis: null,
+    raridade: null,
+    progresso: 5,
+    tags: { pt: ['Mundo aberto', 'Velho Oeste', 'Uma jogatina', 'Guia em base'], en: ['Open world', 'Wild West', 'One playthrough', 'Guide in progress'] },
+    resumo: { pt: 'Platina de mundo aberto da Rockstar: 52 troféus entre história, atividades livres e colecionáveis. Guia em base, com o sistema pronto e o conteúdo chegando.', en: 'A Rockstar open-world platinum: 52 trophies across story, free activities and collectibles. Guide in progress, with the system ready and the content coming.' }
+  },
+  // DARK SOULS II (FromSoftware, 2014; versão Scholar of the First Sin, PS4/2015, jogável no PS5): guia em BASE, só o sistema.
+  // Total de 38 troféus (1 platina, 2 ouros, 23 pratas, 12 bronzes) tirado de UMA lista só: conferir no PS5. 3 jogatinas (New Game, NG+ e NG++, "cerca de 2,5").
+  // PROVISÓRIO: dif (6), horasMin/horasMax (60/80), perdiveis (0 = ainda não levantado; sabe-se que matar certos NPCs bloqueia troféus) e progresso são estimativas minhas.
+  {
+    id: 'dark-souls-ii',
+    jogo: 'Dark Souls II',
+    subtitulo: { pt: 'RPG de ação · Drangleic', en: 'Action RPG · Drangleic' },
+    plataformas: ['PS4', 'PS5', 'Xbox One', 'PC'],
+    href: '#jogo/dark-souls-ii',
+    hue: 42,
+    platina: true,
+    trofeus: 38,
+    dif: 6,
+    horasMin: 60,
+    horasMax: 80,
+    playthroughs: 3,
+    perdiveis: 0,
+    colecionaveis: null,
+    raridade: null,
+    progresso: 5,
+    tags: { pt: ['Souls', 'Três jogatinas', 'NPCs a vigiar', 'Guia em base'], en: ['Souls', 'Three playthroughs', 'NPCs to watch', 'Guide in progress'] },
+    resumo: { pt: 'Platina da FromSoftware que pede três jogatinas e atenção aos NPCs, para não bloquear magias e itens. Guia em base, com o sistema pronto e o conteúdo chegando.', en: 'A FromSoftware platinum that asks for three playthroughs and care with NPCs, so you do not lock spells and items. Guide in progress, with the system ready and the content coming.' }
   }
   // TODO: adicionar novos guias aqui conforme forem concluídos (sempre com pt e en)
 ]
