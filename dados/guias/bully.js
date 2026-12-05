@@ -101,23 +101,142 @@ JOGOS['bully'] = {
   detalhes: [],
   curiosidades: [],
   desenvolvedores: [
-        { nome: 'Rockstar Vancouver', cargo: { pt: 'Desenvolvimento', en: 'Developer' } },
-        { nome: 'Rockstar Games', cargo: { pt: 'Publicação', en: 'Publisher' } },
-        { nome: 'Jeronimo Barrera', cargo: { pt: 'Produtor', en: 'Producer' } },
-        { nome: 'Steve Martin', cargo: { pt: 'Produtor', en: 'Producer' } },
-        { nome: 'Mike Skupa', cargo: { pt: 'Designer', en: 'Designer' } },
-        { nome: 'Sergei Kuprejanov', cargo: { pt: 'Designer', en: 'Designer' } },
-        { nome: 'Mike Slett', cargo: { pt: 'Programador', en: 'Programmer' } },
-        { nome: 'Peter Grant', cargo: { pt: 'Programador', en: 'Programmer' } },
-        { nome: 'Steven Olds', cargo: { pt: 'Artista', en: 'Artist' } },
-        { nome: 'Dan Houser', cargo: { pt: 'Roteirista', en: 'Writer' } },
-        { nome: 'Jacob Krarup', cargo: { pt: 'Diálogos adicionais', en: 'Additional dialogue' } },
-        { nome: 'Shawn Lee', cargo: { pt: 'Compositor', en: 'Composer' } },
+        { nome: 'Sam Houser', cargo: { pt: 'Produtor executivo', en: 'Executive Producer' },
+          neste: { pt: 'Produtor executivo de Bully. A função era de supervisão executiva em nome da Rockstar, não a produção diária da equipe de Vancouver.', en: 'Executive producer of Bully. The role was executive oversight on behalf of Rockstar, not the day-to-day production of the Vancouver team.' },
+          bio: { pt: 'Nos outros jogos da Rockstar listados abaixo, seus créditos são, em geral, executivos. Fonte dos créditos: MobyGames.', en: 'On the other Rockstar games listed below, his credits are generally executive ones. Credits source: MobyGames.' },
+          trabalhos: [
+            { t: 'Grand Theft Auto III', tipo: 'jogo' }, { t: 'Grand Theft Auto: Vice City', tipo: 'jogo' }, { t: 'Grand Theft Auto: San Andreas', tipo: 'jogo' },
+            { t: 'The Warriors', tipo: 'jogo' }, { t: 'Grand Theft Auto IV', tipo: 'jogo' }, { t: 'Red Dead Redemption', tipo: 'jogo' },
+            { t: 'L.A. Noire', tipo: 'jogo' }, { t: 'Max Payne 3', tipo: 'jogo' }, { t: 'Grand Theft Auto V', tipo: 'jogo' }, { t: 'Red Dead Redemption 2', tipo: 'jogo' }
+          ] },
+        { nome: 'Dan Houser', cargo: { pt: 'Criador do conceito e roteirista', en: 'Concept creator and Writer' }, area: ['roteiro', 'direcao'],
+          neste: { pt: 'Concebeu o conceito do jogo e escreveu a história com Jacob Krarup. Nos créditos, também aparece como VP of Creative na Rockstar Games.', en: 'Came up with the game\'s concept and wrote the story with Jacob Krarup. In the credits he also appears as VP of Creative at Rockstar Games.' },
+          bio: { pt: 'Participou como roteirista em diversos títulos da Rockstar e também teve funções criativas e de produção, segundo os créditos do MobyGames.', en: 'Worked as a writer on several Rockstar titles and also held creative and production roles, according to the MobyGames credits.' },
+          trabalhos: [
+            { t: 'Grand Theft Auto III', tipo: 'jogo' }, { t: 'Grand Theft Auto: Vice City', tipo: 'jogo' }, { t: 'Grand Theft Auto: San Andreas', tipo: 'jogo' },
+            { t: 'Grand Theft Auto IV', tipo: 'jogo' }, { t: 'Grand Theft Auto: Episodes from Liberty City', tipo: 'jogo' }, { t: 'Grand Theft Auto: Chinatown Wars', tipo: 'jogo' },
+            { t: 'Grand Theft Auto V', tipo: 'jogo' }, { t: 'Red Dead Redemption 2', tipo: 'jogo' }
+          ] },
+        { nome: 'Jeronimo Barrera', cargo: { pt: 'Produtor', en: 'Producer' },
+          neste: { pt: 'Produtor na Rockstar Vancouver, ao lado de Steve Martin.', en: 'Producer at Rockstar Vancouver, alongside Steve Martin.' },
+          bio: { pt: 'Em vários dos jogos abaixo, as funções de produção e de desenvolvimento de produto variam conforme a versão e o crédito. Fonte dos créditos: MobyGames.', en: 'On several of the games below, production and product development roles vary by version and credit. Credits source: MobyGames.' },
+          trabalhos: [
+            { t: 'The Warriors', tipo: 'jogo', papel: { pt: 'Produtor', en: 'Producer' } },
+            { t: 'Smuggler\'s Run', tipo: 'jogo' }, { t: 'Midnight Club: Street Racing', tipo: 'jogo' },
+            { t: 'Grand Theft Auto III', tipo: 'jogo', papel: { pt: 'Equipe de produção', en: 'Production team' } },
+            { t: 'Grand Theft Auto: Vice City', tipo: 'jogo', papel: { pt: 'Equipe de produção', en: 'Production team' } },
+            { t: 'Grand Theft Auto IV', tipo: 'jogo' }, { t: 'Red Dead Redemption', tipo: 'jogo' }, { t: 'Max Payne 3', tipo: 'jogo' },
+            { t: 'L.A. Noire', tipo: 'jogo' }, { t: 'Grand Theft Auto V', tipo: 'jogo' }, { t: 'Red Dead Redemption 2', tipo: 'jogo' }
+          ] },
+        { nome: 'Steve Martin', cargo: { pt: 'Produtor', en: 'Producer' },
+          neste: { pt: 'Produtor, ao lado de Jeronimo Barrera. O mesmo crédito de produção aparece em Bully: Scholarship Edition.', en: 'Producer, alongside Jeronimo Barrera. The same production credit appears in Bully: Scholarship Edition.' },
+          bio: { pt: 'Os registros consultados confirmam o crédito de produção em Bully e na Scholarship Edition, mas não trazem informação suficiente para listar outros títulos com segurança.', en: 'The records consulted confirm the production credit on Bully and Scholarship Edition, but do not give enough information to list other titles with confidence.' } },
+        { nome: 'Jacob Krarup', cargo: { pt: 'Roteirista', en: 'Writer' },
+          neste: { pt: 'Coautor da história com Dan Houser e participante dos diálogos adicionais.', en: 'Co-author of the story with Dan Houser and contributor to the additional dialogue.' },
+          bio: { pt: 'Depois de Bully, seguiu entre roteiro, produção e design. Fontes: MobyGames e os créditos oficiais de Halo Infinite (Halo Waypoint).', en: 'After Bully, he moved between writing, production and design. Sources: MobyGames and the official Halo Infinite credits (Halo Waypoint).' },
+          trabalhos: [
+            { t: 'Sleeping Dogs', tipo: 'jogo', papel: { pt: 'Roteiro', en: 'Writing' } },
+            { t: 'The Chant', tipo: 'jogo', papel: { pt: 'Roteiro', en: 'Writing' } },
+            { t: 'Halo 5: Forge', tipo: 'jogo', papel: { pt: 'Production Lead', en: 'Production Lead' } },
+            { t: 'Halo Infinite', tipo: 'jogo', papel: { pt: 'Production Director', en: 'Production Director' } },
+            { t: 'Monsters, Inc.: Scream Arena', tipo: 'jogo', papel: { pt: 'Game Designer', en: 'Game Designer' } },
+            { t: 'Jackie Chan Stuntmaster', tipo: 'jogo', papel: { pt: 'Level Artist', en: 'Level Artist' } },
+            { t: 'MTV Sports: Pure Ride', tipo: 'jogo', papel: { pt: '3D Artist', en: '3D Artist' } }
+          ] },
+        { nome: 'Mike Skupa', cargo: { pt: 'Co-diretor de design', en: 'Co-Design Director' },
+          neste: { pt: 'Co-diretor de design com Sergei Kuprejanov; também creditado como Michael Skupa. A direção de design orienta a experiência, os sistemas e as mecânicas, e não significa que uma pessoa tenha criado sozinha cada mecânica.', en: 'Co-design director with Sergei Kuprejanov; also credited as Michael Skupa. Design direction guides the experience, systems and mechanics, and does not mean one person created every mechanic alone.' },
+          bio: { pt: 'Fonte dos créditos: MobyGames.', en: 'Credits source: MobyGames.' },
+          trabalhos: [
+            { t: 'The Chant', tipo: 'jogo', papel: { pt: 'Diretor criativo', en: 'Creative Director' } },
+            { t: 'Sleeping Dogs', tipo: 'jogo', papel: { pt: 'Diretor de design', en: 'Design Director' } },
+            { t: 'Sleeping Dogs: Definitive Edition', tipo: 'jogo', papel: { pt: 'Diretor de design / direção criativa do estúdio, conforme os créditos', en: 'Design Director / studio creative direction, as credited' } },
+            { t: 'Hulk', tipo: 'jogo', papel: { pt: 'Design original', en: 'Original design' } },
+            { t: 'Jackie Chan Stuntmaster', tipo: 'jogo', papel: { pt: 'Lead fighting and AI designer', en: 'Lead fighting and AI designer' } },
+            { t: 'Blood Lines', tipo: 'jogo', papel: { pt: 'Lead game designer', en: 'Lead game designer' } }
+          ] },
+        { nome: 'Sergei Kuprejanov', cargo: { pt: 'Co-diretor de design', en: 'Co-Design Director' },
+          neste: { pt: 'Co-diretor de design com Mike Skupa.', en: 'Co-design director with Mike Skupa.' },
+          bio: { pt: 'Fonte dos créditos: MobyGames.', en: 'Credits source: MobyGames.' },
+          trabalhos: [
+            { t: 'The Warriors', tipo: 'jogo', papel: { pt: 'Lead design', en: 'Lead design' } },
+            { t: 'Max Payne', tipo: 'jogo', papel: { pt: 'Edição de níveis', en: 'Level editing' } },
+            { t: 'Grand Theft Auto V', tipo: 'jogo', papel: { pt: 'Diretor de design', en: 'Design Director' } },
+            { t: 'Max Payne 3', tipo: 'jogo', papel: { pt: 'Diretor criativo', en: 'Creative Director' } },
+            { t: 'Red Dead Redemption 2', tipo: 'jogo', papel: { pt: 'Lead designer', en: 'Lead designer' } }
+          ] },
+        { nome: 'Steven Olds', cargo: { pt: 'Diretor de arte', en: 'Art Director' }, area: ['arte-direcao', 'direcao'],
+          neste: { pt: 'Diretor de arte na equipe de Vancouver. Nos créditos da estrutura da Rockstar Games em Nova York, também aparece como Visualization Director; são funções distintas no registro de créditos.', en: 'Art director on the Vancouver team. In the credits for the Rockstar Games structure in New York he also appears as Visualization Director; these are separate roles in the credits record.' },
+          bio: { pt: 'Fonte dos créditos: MobyGames.', en: 'Credits source: MobyGames.' },
+          trabalhos: [
+            { t: 'The Warriors', tipo: 'jogo' }, { t: 'Grand Theft Auto IV', tipo: 'jogo' },
+            { t: 'Grand Theft Auto: Vice City Stories', tipo: 'jogo' }, { t: 'Grand Theft Auto: Liberty City Stories', tipo: 'jogo' },
+            { t: 'Manhunt 2', tipo: 'jogo' }, { t: 'Midnight Club: Los Angeles', tipo: 'jogo' }, { t: 'Red Dead Revolver', tipo: 'jogo' },
+            { t: 'Spy Hunter 2', tipo: 'jogo' }, { t: 'Smuggler\'s Run 2', tipo: 'jogo' },
+            { t: 'Destiny 2', tipo: 'jogo', papel: { pt: 'Arte (expansões, como Shadowkeep e The Witch Queen)', en: 'Art (expansions, such as Shadowkeep and The Witch Queen)' } }
+          ] },
+        { nome: 'Mike Slett', cargo: { pt: 'Diretor técnico', en: 'Technical Director' }, area: ['programacao', 'direcao'],
+          neste: { pt: 'Diretor técnico, ao lado de Peter A. Grant.', en: 'Technical director, alongside Peter A. Grant.' },
+          bio: { pt: 'Fonte dos créditos: MobyGames.', en: 'Credits source: MobyGames.' },
+          trabalhos: [
+            { t: 'Max Payne 3', tipo: 'jogo', papel: { pt: 'Lead programmer', en: 'Lead programmer' } },
+            { t: 'NHL Championship 2000', tipo: 'jogo' }, { t: 'MTV Sports: Snowboarding', tipo: 'jogo' },
+            { t: 'X-Games: Pro Boarder', tipo: 'jogo' }, { t: 'Independence Day', tipo: 'jogo' }
+          ] },
+        { nome: 'Peter A. Grant', cargo: { pt: 'Diretor técnico', en: 'Technical Director' }, area: ['programacao', 'direcao'],
+          neste: { pt: 'Diretor técnico, ao lado de Mike Slett.', en: 'Technical director, alongside Mike Slett.' },
+          bio: { pt: 'O crédito de direção técnica em Bully está confirmado. Os registros consultados não permitiram confirmar com segurança outros jogos e funções, por isso nenhum é listado aqui.', en: 'The technical direction credit on Bully is confirmed. The records consulted did not allow other games and roles to be confirmed with confidence, so none are listed here.' } },
+        { nome: 'Andrew Wood', cargo: { pt: 'Artista de ambientes', en: 'Environment Artist' },
+          neste: { pt: 'Artista de ambientes. Segundo a reportagem retrospectiva da GamesRadar/Retro Gamer, foi uma das duas pessoas da equipe de arte de ambientes que ficaram até o fim do projeto.', en: 'Environment artist. According to the GamesRadar/Retro Gamer retrospective, he was one of the two people on the environment art team who stayed until the end of the project.' },
+          bio: { pt: 'Em seu relato à GamesRadar/Retro Gamer, descreve a mudança de direção visual durante o desenvolvimento e o retrabalho de texturas e modelos que veio com ela. Os outros trabalhos vêm do MobyGames.', en: 'In his account to GamesRadar/Retro Gamer, he describes the change of visual direction during development and the rework of textures and models that came with it. The other credits come from MobyGames.' },
+          trabalhos: [
+            { t: 'World Series Baseball 2K2', tipo: 'jogo' }, { t: 'World Series Baseball 2K3', tipo: 'jogo' },
+            { t: 'MTV Sports: T.J. Lavin\'s Ultimate BMX', tipo: 'jogo' }, { t: 'Tomb Raider: Legend', tipo: 'jogo' },
+            { t: 'Tomb Raider: Anniversary', tipo: 'jogo' }, { t: 'Jackass: The Game', tipo: 'jogo' }, { t: 'Ashes Cricket 2009', tipo: 'jogo' },
+            { t: 'Star Wars: The Old Republic', tipo: 'jogo' }, { t: 'Star Trek', tipo: 'jogo' }, { t: 'Warframe', tipo: 'jogo' }
+          ] },
+        { nome: 'Jae Young Lee', cargo: { pt: 'Artista de ambientes', en: 'Environment Artist' },
+          neste: { pt: 'Artista de ambientes.', en: 'Environment artist.' },
+          bio: { pt: 'Fonte dos créditos: MobyGames.', en: 'Credits source: MobyGames.' },
+          trabalhos: [
+            { t: 'Disney\'s Treasure Planet: Battle at Procyon', tipo: 'jogo' }, { t: 'Max Payne 3', tipo: 'jogo' },
+            { t: 'Red Dead Redemption 2', tipo: 'jogo' },
+            { t: 'Grand Theft Auto V', tipo: 'jogo', papel: { pt: 'Senior Artist: Interiors, em uma versão posterior', en: 'Senior Artist: Interiors, in a later version' } }
+          ] },
+        { nome: 'Shawn Lee', cargo: { pt: 'Compositor', en: 'Composer' },
+          neste: { pt: 'Escreveu e executou a trilha musical original do jogo.', en: 'Wrote and performed the game\'s original score.' },
+          bio: { pt: 'Na reportagem retrospectiva da GamesRadar/Retro Gamer, conta que recebeu referências musicais variadas e compôs sem ter acesso amplo ao jogo em desenvolvimento. A trilha foi concebida para responder dinamicamente à ação.', en: 'In the GamesRadar/Retro Gamer retrospective, he explains that he was given varied musical references and composed without broad access to the game in development. The score was conceived to respond dynamically to the action.' },
+          trabalhos: [
+            { t: 'Sleeping Dogs', tipo: 'jogo', papel: { pt: 'Músicas', en: 'Music' } },
+            { t: 'Tales from the Borderlands', tipo: 'jogo', papel: { pt: 'Músicas', en: 'Music' } }
+          ] },
+        { nome: 'John McCulloch', cargo: { pt: 'Design de som', en: 'Sound Design' }, area: ['som'],
+          neste: { pt: 'Design de som.', en: 'Sound design.' },
+          bio: { pt: 'Fonte dos créditos: MobyGames.', en: 'Credits source: MobyGames.' },
+          trabalhos: [
+            { t: 'Disney\'s Treasure Planet: Battle at Procyon', tipo: 'jogo', papel: { pt: 'Compositor e sound designer', en: 'Composer and sound designer' } },
+            { t: 'Triple Play 2000', tipo: 'jogo', papel: { pt: 'Sound / speech design', en: 'Sound / speech design' } },
+            { t: 'JumpStart 1st Grade Math', tipo: 'jogo', papel: { pt: 'Sound design e música original', en: 'Sound design and original music' } }
+          ] },
+        { nome: 'William DeVizia', cargo: { pt: 'Diretor de voz', en: 'Voice Over Director' },
+          neste: { pt: 'Diretor de voz. Segundo fontes biográficas secundárias (GTA Wiki), também interpretou Vance Medici e um interno do manicômio.', en: 'Voice over director. According to secondary biographical sources (GTA Wiki), he also played Vance Medici and an asylum inmate.' },
+          bio: { pt: 'Antes dos jogos, dirigiu filmes e produziu um telefilme. As informações biográficas vêm de fonte secundária e devem ser confirmadas nos créditos e em entrevistas.', en: 'Before games, he directed films and produced a TV movie. The biographical details come from a secondary source and should be confirmed against credits and interviews.' },
+          trabalhos: [
+            { t: 'Manhunt 2', tipo: 'jogo', papel: { pt: 'Direção de voz', en: 'Voice direction' } },
+            { t: 'Grand Theft Auto: Vice City Stories', tipo: 'jogo', papel: { pt: 'Participações vocais', en: 'Voice appearances' } },
+            { t: 'Grand Theft Auto IV', tipo: 'jogo', papel: { pt: 'Participações vocais', en: 'Voice appearances' } },
+            { t: 'Almost Famous', tipo: 'filme', ano: 1996, papel: { pt: 'Diretor', en: 'Director' } },
+            { t: 'Lesser Prophets', tipo: 'filme', ano: 1997, papel: { pt: 'Diretor', en: 'Director' } },
+            { t: 'FashionKingdom', tipo: 'filme', ano: 1998, papel: { pt: 'Produtor (telefilme)', en: 'Producer (TV movie)' } }
+          ] },
+        { nome: 'Alex Horton', cargo: { pt: 'Diretor de arte', en: 'Art Director' }, area: ['arte-direcao', 'direcao'],
+          neste: { pt: 'Diretor de arte na estrutura da Rockstar Games em Nova York. Não deve ser confundido com Steven Olds, diretor de arte em Vancouver.', en: 'Art director in the Rockstar Games structure in New York. Not to be confused with Steven Olds, art director in Vancouver.' },
+          bio: { pt: 'O crédito em Bully está confirmado, mas não foi localizada uma lista confiável de outros títulos para apresentar aqui.', en: 'The Bully credit is confirmed, but no reliable list of other titles was found to present here.' } },
       ],
   ocultas: ['modos', 'vozes', 'equipamentos', 'armaduras', 'bestiario', 'personagens', 'perdiveis', 'dlcs', 'trilha', 'detalhes', 'curiosidades'],   // abas escondidas do menu
   descoberto: { jogabilidade: 5, roteiro: 5, mapas: 5, trofeus: 0 },
   notas: {
     trofeus: { pt: 'Lista de troféus em preparo.', en: 'Trophy list in progress.' },
+    pessoas: { pt: 'Funções conferidas nos créditos da versão original de PS2 (2006) e no MobyGames. Bastidores e depoimentos: reportagem retrospectiva da GamesRadar/Retro Gamer. Os outros trabalhos são exemplos de créditos documentados, não a carreira completa. Não confundir com os créditos de Bully: Scholarship Edition (2008).', en: 'Roles checked against the credits of the original PS2 version (2006) and MobyGames. Behind-the-scenes accounts: the GamesRadar/Retro Gamer retrospective. Other credits are examples of documented work, not a full career. Not to be confused with the credits of Bully: Scholarship Edition (2008).' },
     trofeus_aviso: { pt: 'Aviso: os troféus deste jogo são descritos originalmente em inglês. Os nomes ficam no original e as descrições foram traduzidas para o português do Brasil.' }
   },
   refs: {}
