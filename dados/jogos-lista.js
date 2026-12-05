@@ -170,6 +170,8 @@ const GUIAS = [
     plataformas: ['PS4', 'PS5', 'Xbox Series X|S', 'PC'],
     href: '#jogo/bully',
     hue: 95,
+    img: 'Images/CAPA/ICAPABULLY.webp',               // capa 300x300 (home, lista de guias, faixa "Últimos guias")
+    wallpaper: 'Images/CAPA/WALLPAPERBULLY.webp',     // banner/fundo da página do guia
     platina: true,
     trofeus: 0,
     dif: 4,
