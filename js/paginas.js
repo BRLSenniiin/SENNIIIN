@@ -652,10 +652,24 @@ function renderSobre() {
 /* ════════════════════════════════════════════
    IDIOMA — aplica textos estáticos e re-renderiza tudo
    ════════════════════════════════════════════ */
+/* Descrição que o Google lê (<meta name="description">). Cada tela tem a sua: o Início/abas usam a geral do site (dados/textos.js, desc_pag);
+   o guia de um jogo usa a escrita à mão no .html da página dele (ex.: bully.html) e, se a pessoa abrir OUTRO jogo por dentro, o resumo dele. */
+const DESC_DA_PAGINA = (document.querySelector('meta[name="description"]') || {}).content || ''   // lida agora, antes de qualquer troca
+function descricaoPag() {
+  const g = $('panel-jogo').classList.contains('active') ? GUIAS.find(x => x.id === JOGO_UI.id) : null
+  if (!g) return tx('desc_pag')
+  if (DESC_DA_PAGINA && window.PAGINA_INICIAL === 'jogo/' + g.id) return DESC_DA_PAGINA
+  return L(g.resumo)
+}
+function atualizarDescricao() {
+  const m = document.querySelector('meta[name="description"]')
+  if (m) m.setAttribute('content', descricaoPag())
+}
+
 function aplicarIdioma() {
   document.documentElement.lang = LANG === 'en' ? 'en' : 'pt-BR'
   document.title = tx('titulo_pag')
-  document.querySelector('meta[name="description"]').setAttribute('content', tx('desc_pag'))
+  atualizarDescricao()
 
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = tx(el.dataset.i18n) })
   document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = tx(el.dataset.i18nHtml) })
@@ -679,8 +693,9 @@ function aplicarIdioma() {
 /* ════════════════════════════════════════════
    NAVEGAÇÃO POR ABAS
    ════════════════════════════════════════════ */
-function showTab(nome) {
-  if (nome.indexOf('jogo/') === 0) return showJogo(nome.slice(5))
+function showTab(nome, garantido) {
+  if (!garantido && gxAbrir(nome, () => showTab(nome, true))) return   // falta dado de algum guia: js/carregar.js baixa e chama de novo
+  if (nome.indexOf('jogo/') === 0) return showJogo(nome.slice(5), true)
   let hashFinal = nome                                   // endereço que fica na barra (a notícia aberta é a aba Notícias com NT_UI.artigo preenchido)
   if (nome.indexOf('noticia/') === 0) { NT_UI.artigo = decodeURIComponent(nome.slice(8)); nome = 'noticias'; renderNoticias() }
   else if (NT_UI.artigo) { NT_UI.artigo = ''; renderNoticias() }
@@ -688,6 +703,7 @@ function showTab(nome) {
   document.body.classList.remove('tem-wallpaper-jogo')   // saiu do guia: volta o fundo normal do site
   $('panel-jogo').classList.remove('active')
   if (document.title.indexOf(tx('titulo_pag')) !== 0) document.title = tx('titulo_pag')
+  atualizarDescricao()
   if (!PAINEIS[nome]) nome = 'home'
   ABAS.forEach(a => {
     const on = a.id === nome

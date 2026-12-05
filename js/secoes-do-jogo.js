@@ -390,6 +390,7 @@ function renderJogo() {
     </div>`
   dtMural()
   document.title = `${g.jogo} — ${tx('titulo_pag')}`
+  atualizarDescricao()
 }
 
 /* Wallpaper do guia (campo wallpaper em dados/jogos-lista.js): só entra se o arquivo existir e só enquanto você está dentro deste guia. */
@@ -404,7 +405,8 @@ function aplicarWallpaperJogo(id) {
   })
 }
 
-function showJogo(resto) {
+function showJogo(resto, garantido) {
+  if (!garantido && gxAbrir('jogo/' + resto, () => showJogo(resto, true))) return   // falta dado de algum guia (ex.: Vozes olha outros jogos): baixa e chama de novo
   const [id, sec, sub] = resto.split('/')
   if (!GUIAS.some(x => x.id === id)) return showTab('guias')
   JOGO_UI.id = id; JOGO_UI.sec = sec || 'visao'

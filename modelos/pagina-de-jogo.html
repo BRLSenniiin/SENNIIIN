@@ -4,8 +4,9 @@
 <!--
   MODELO DE PÁGINA DE JOGO. Para criar a página de um jogo novo:
   1) Copie este arquivo para a PASTA PRINCIPAL (junto do index.html) com o nome <id>.html  (ex.: god-of-war.html).
-  2) Troque as 3 marcas em maiúsculas: NOME DO JOGO (2 vezes), DESCRIÇÃO CURTA DO JOGO (2 vezes) e ID-DO-JOGO (1 vez, na linha PAGINA_INICIAL).
-     O ID-DO-JOGO é o mesmo id de dados/jogos-lista.js.
+  2) Troque as 3 marcas em maiúsculas (Localizar e Substituir em todo o arquivo): NOME DO JOGO (3 vezes), DESCRIÇÃO CURTA DO JOGO (3 vezes) e ID-DO-JOGO (3 vezes: canonical, og:url e PAGINA_INICIAL).
+     O ID-DO-JOGO é o mesmo id de dados/jogos-lista.js. Se o domínio do site mudar, troque também https://brlsenniiin.github.io/SENNIIIN (o mesmo texto está em todos os .html, no sitemap.xml e no robots.txt).
+     A og:image (a figura que aparece quando o link é compartilhado) usa Images/LOGO.webp; se o jogo tiver capa em dados/jogos-lista.js (campo img), troque pelo mesmo caminho.
   3) Pronto: o endereço do jogo passa a ser seusite.com/<id>.html, com título e descrição próprios para o Google.
   Este comentário pode ser apagado depois.
 -->
@@ -16,11 +17,22 @@
 <meta name="theme-color" content="#121110">
 <title>NOME DO JOGO — guia de troféus e platina | SENNIIIN</title>
 <meta name="description" content="DESCRIÇÃO CURTA DO JOGO (1–2 frases, até uns 160 caracteres: é o texto que aparece no Google).">
+<link rel="canonical" href="https://brlsenniiin.github.io/SENNIIIN/ID-DO-JOGO.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SENNIIIN">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="NOME DO JOGO — guia de troféus e platina | SENNIIIN">
+<meta property="og:description" content="DESCRIÇÃO CURTA DO JOGO (1–2 frases, até uns 160 caracteres: é o texto que aparece no Google).">
+<meta property="og:url" content="https://brlsenniiin.github.io/SENNIIIN/ID-DO-JOGO.html">
+<meta property="og:image" content="https://brlsenniiin.github.io/SENNIIIN/Images/LOGO.webp">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a42a44'/%3E%3Cpath d='M9 8h14v4a7 7 0 0 1-5 6.7V22h3v2H11v-2h3v-3.3A7 7 0 0 1 9 12z' fill='%23121110'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="preload" href="fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/saira-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/saira-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/saira-condensed-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
