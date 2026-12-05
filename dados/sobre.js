@@ -106,7 +106,10 @@ const FAQ = [
   { q: { pt: 'Achei um erro em um guia.', en: 'I found a mistake in a guide.' },
     a: { pt: 'Me avise pelos contatos ao lado — correção de troféu perdível tem prioridade.', en: 'Let me know through the contacts next to this — fixes to missable trophies take priority.' } },
   { q: { pt: 'Como a dificuldade é calculada?', en: 'How is difficulty calculated?' },
-    a: { pt: 'Veja a escala em "Meu método": a nota considera tempo, habilidade exigida e perdíveis.', en: 'See the scale in "My method": the score considers time, skill required and missables.' } }
+    a: { pt: 'Veja a escala em "Meu método": a nota considera tempo, habilidade exigida e perdíveis.', en: 'See the scale in "My method": the score considers time, skill required and missables.' } },
+  { q: { pt: 'Este site é oficial?', en: 'Is this site official?' },
+    a: { pt: 'Não. É um site de fãs, não oficial e sem vínculo com as desenvolvedoras e publicadoras dos jogos, com a Sony nem com qualquer outra empresa citada. Nomes de jogos, personagens, imagens, logotipos e marcas pertencem às respectivas desenvolvedoras, publicadoras e donos dos direitos. As marcas de plataformas e de outras empresas mencionadas (como PlayStation, PS4 e PS5, da Sony Interactive Entertainment) também pertencem aos seus donos e aparecem aqui só para identificar jogos e plataformas.',
+         en: 'No. This is a fan site, unofficial and not affiliated with the game developers and publishers, with Sony or with any other company mentioned. Game names, characters, images, logos and trademarks belong to their respective developers, publishers and rights holders. Platform trademarks and those of other companies mentioned (such as PlayStation, PS4 and PS5, from Sony Interactive Entertainment) also belong to their owners and appear here only to identify games and platforms.' } }
 ]
 
 // COR_CAPAS ....... card da aba Sobre que explica as cores das capas dos guias (do cinza até a cor inteira).

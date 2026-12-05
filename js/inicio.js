@@ -33,7 +33,7 @@ function aplicarImagensSite() {
    INÍCIO
    ════════════════════════════════════════════ */
 carregar()
-LANG = ESTADO.lang || ((navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en')
+LANG = ESTADO.lang || 'pt'   // português é o padrão para todo mundo (e para o Google, que se apresenta como inglês); outro idioma só se a pessoa escolher no botão (fica salvo)
 UI.vistoAnterior = ESTADO.visto
 UI.dica = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5) % DICAS.length
 renderNav()
