@@ -1830,6 +1830,11 @@
   .cv-trabs[data-f="jogo"] .cv-trab[data-tipo="jogo"], .cv-trabs[data-f="filme"] .cv-trab[data-tipo="filme"], .cv-trabs[data-f="serie"] .cv-trab[data-tipo="serie"],
   .cv-trabs[data-f="anime"] .cv-trab[data-tipo="anime"], .cv-trabs[data-f="livro"] .cv-trab[data-tipo="livro"], .cv-trabs[data-f="outro"] .cv-trab[data-tipo="outro"] { display: flex; }
   .cv-trab { display: flex; gap: .8rem; min-width: 0; padding: .6rem; background: var(--bg, #0e0c0d); border: 1px solid var(--line); border-radius: 10px; }
+  .cv-trab.cv-vai { position: relative; transition: border-color .15s; }   /* trabalho que tem página no site: o card inteiro é um link (.cv-ir) */
+  .cv-trab.cv-vai:hover { border-color: var(--ember); }
+  .cv-ir { position: absolute; inset: 0; z-index: 1; border-radius: 10px; }
+  .cv-ir:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
+  .cv-trab .cv-link { position: relative; z-index: 2; }
   .cv-capa { position: relative; flex: 0 0 auto; display: grid; place-items: center; width: 3.2rem; aspect-ratio: 3 / 4; overflow: hidden; color: var(--mute); background: var(--card2); border: 1px solid var(--line2); border-radius: 6px; }
   .cv-capa .ico { width: 1.3rem; height: 1.3rem; opacity: .5; }
   .cv-capa img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
