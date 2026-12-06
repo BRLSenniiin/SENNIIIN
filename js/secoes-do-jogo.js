@@ -105,15 +105,16 @@ function cvPessoa(x, i, sec, papel, outro) {
 // o de um guia publicado (campo jogo de GUIAS em dados/jogos-lista.js) mostra sempre a capa desse guia (img de GUIAS), ignorando o img escrito no trabalho.
 // Título que não é de um guia do site usa o img do próprio trabalho, se tiver. A comparação ignora maiúsculas, acentos e pontuação.
 const cvTitChave = s => cvNorm(s).replace(/[^a-z0-9]+/g, ' ').trim()
-let CV_CAPAS = null
-function cvCapa(t) {
-  if (!CV_CAPAS) CV_CAPAS = new Map((typeof GUIAS !== 'undefined' ? GUIAS : []).filter(g => g && g.img && g.jogo).map(g => [cvTitChave(g.jogo), g.img]))
-  return (cvTipo(t) === 'jogo' && CV_CAPAS.get(cvTitChave(L(t.t)))) || t.img || ''
+let CV_GUIAS = null
+function cvGuia(t) {   // guia do site com o mesmo título do trabalho (só tipo jogo); null se não houver
+  if (!CV_GUIAS) CV_GUIAS = new Map((typeof GUIAS !== 'undefined' ? GUIAS : []).filter(g => g && g.jogo && g.href).map(g => [cvTitChave(g.jogo), g]))
+  return (cvTipo(t) === 'jogo' && CV_GUIAS.get(cvTitChave(L(t.t)))) || null
 }
+function cvCapa(t) { const g = cvGuia(t); return (g && g.img) || t.img || '' }   // CLIQUE: trabalho com guia no site vira link para a página do jogo (.cv-ir, ver CSS .cv-vai)
 function cvTrab(t) {
-  const T = jt('cv'), k = cvTipo(t), sub = [T.tipo1[k], t.ano].filter(Boolean).join(' · '), capa = cvCapa(t)
-  return `<li class="cv-trab" data-tipo="${k}"><span class="cv-capa">${ICONE_IMG}${capa ? `<img src="${esc(capa)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</span>
-    <span class="cv-tt"><b>${esc(L(t.t))}</b><span class="cv-sub">${esc(sub)}</span>${t.papel ? `<span class="cv-pp">${esc(L(t.papel))}</span>` : ''}${t.d ? `<span class="cv-dd">${esc(L(t.d))}</span>` : ''}${t.link ? `<a class="cv-link" href="${esc(t.link)}" target="_blank" rel="noopener noreferrer">${esc(T.link)} →</a>` : ''}</span></li>`
+  const T = jt('cv'), k = cvTipo(t), sub = [T.tipo1[k], t.ano].filter(Boolean).join(' · '), capa = cvCapa(t), guia = cvGuia(t)
+  return `<li class="cv-trab${guia ? ' cv-vai' : ''}" data-tipo="${k}"><span class="cv-capa">${ICONE_IMG}${capa ? `<img src="${esc(capa)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</span>
+    <span class="cv-tt"><b>${esc(L(t.t))}</b><span class="cv-sub">${esc(sub)}</span>${t.papel ? `<span class="cv-pp">${esc(L(t.papel))}</span>` : ''}${t.d ? `<span class="cv-dd">${esc(L(t.d))}</span>` : ''}${t.link ? `<a class="cv-link" href="${esc(t.link)}" target="_blank" rel="noopener noreferrer">${esc(T.link)} →</a>` : ''}</span>${guia ? `<a class="cv-ir" href="${esc(guia.href)}" aria-label="${esc(L(t.t))}"></a>` : ''}</li>`
 }
 function cvFicha(x, sec, papel, outro, tr) {
   const T = jt('cv'), gal = (x.galeria || []).filter(g => g && g.img)
