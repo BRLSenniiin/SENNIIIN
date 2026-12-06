@@ -173,6 +173,14 @@ JOGOS['bully'] = {
     { cat: 'melee', nome: 'Taco de beisebol e outros objetos', nota: { pt: 'Taco de beisebol, paletas de madeira, tampas de lixeira e outros objetos podem ser pegos do chão e usados em combate. ', en: 'Baseball bats, wooden paddles, trash can lids and other objects can be picked up from the ground and used in combat. ' } }
   ],
   armaduras: [],
+  vestimentas: [         // aba "Vestimentas" (grade de peças como Armaduras; sem img aparece o ícone padrão). cat: cabeca | tronco | pernas | pes | acessorios | mascaras | fantasias
+    { nome: 'Roupa de Esqueleto', cat: 'fantasias', nota: { pt: 'Dada por Gary na noite de Halloween (missão Halloween).', en: 'Given by Gary on Halloween night (the mission Halloween).' } },
+    { nome: 'Capacete de Abóbora', cat: 'mascaras', nota: { pt: 'Destruir todas as abóboras de Halloween.', en: 'Smash all the Halloween jack-o\'-lanterns.' } },
+    { nome: 'Máscara da Edna', cat: 'mascaras', nota: { pt: 'Destruir todas as lápides de Halloween.', en: 'Smash all the Halloween headstones.' } },
+    { nome: 'Roupa de Ninja Vermelho', cat: 'fantasias', nota: { pt: 'Completar The Big Prank. Se perder, pode ser encontrada no armário no dia seguinte.', en: 'Complete The Big Prank. If you miss it, it can be found in the locker the next day.' } },
+    { nome: 'Roupa de Gnomo', cat: 'fantasias', nota: { pt: 'Destruir os 25 gnomos de jardim espalhados pelo mapa.', en: 'Smash all 25 garden gnomes scattered around the map.' } },
+    { nome: 'Roupa de Grottos & Gremlins', cat: 'fantasias', nota: { pt: 'Coletar as 40 cartas de G&G.', en: 'Collect all 40 G&G cards.' } }
+  ],
   atividades: [
     { id: 'rotina-das-aulas', setor: 'Rotina', status: '', img: '',
       t: { pt: 'Horários e rotina das aulas', en: 'Class schedule and routine' },
@@ -448,7 +456,8 @@ JOGOS['bully'] = {
           trabalhos: [
             { t: 'Grand Theft Auto III', tipo: 'jogo' }, { t: 'Grand Theft Auto: Vice City', tipo: 'jogo' }, { t: 'Grand Theft Auto: San Andreas', tipo: 'jogo' },
             { t: 'The Warriors', tipo: 'jogo' }, { t: 'Grand Theft Auto IV', tipo: 'jogo' }, { t: 'Red Dead Redemption', tipo: 'jogo' },
-            { t: 'L.A. Noire', tipo: 'jogo' }, { t: 'Max Payne 3', tipo: 'jogo' }, { t: 'Grand Theft Auto V', tipo: 'jogo' }, { t: 'Red Dead Redemption 2', tipo: 'jogo' }
+            { t: 'L.A. Noire', tipo: 'jogo' }, { t: 'Max Payne 3', tipo: 'jogo' }, { t: 'Grand Theft Auto V', tipo: 'jogo' }, { t: 'Red Dead Redemption 2', tipo: 'jogo' },
+            { t: 'Grand Theft Auto VI', tipo: 'jogo', img: 'Images/CAPA/ICAPAGTAVI.webp' }
           ] },
         { nome: 'Dan Houser', cargo: { pt: 'Criador do conceito e roteirista', en: 'Concept creator and Writer' }, area: ['roteiro', 'direcao'],
           neste: { pt: 'Concebeu o conceito do jogo e escreveu a história com Jacob Krarup. Nos créditos, também aparece como VP of Creative na Rockstar Games.', en: 'Came up with the game\'s concept and wrote the story with Jacob Krarup. In the credits he also appears as VP of Creative at Rockstar Games.' },
@@ -601,10 +610,10 @@ JOGOS['bully'] = {
             { t: 'SOCOM: Tactical Strike', tipo: 'jogo', papel: { pt: 'Designer de jogo (Slant Six / Sony)', en: 'Game Designer (Slant Six / Sony)' } }
           ] },
       ],
-  secoesExtra: ['atividades', 'missoes', 'organizacoes', 'servicos', 'catveiculos', 'veiculos', 'personalizacao'],   // abas opcionais ligadas neste jogo
+  secoesExtra: ['atividades', 'missoes', 'organizacoes', 'servicos', 'catveiculos', 'veiculos', 'personalizacao', 'vestimentas'],   // abas opcionais ligadas neste jogo
   mapaInterativo: 'mapa-bully.html',   // a aba Mapas mostra o mapa interativo desta página (a lista 'mapas' só aparece se você apagar esta linha)
   rotulos: { atividades: { pt: 'Aulas', en: 'Classes' }, organizacoes: { pt: 'Grupos', en: 'Groups' }, servicos: { pt: 'Estabelecimentos', en: 'Establishments' }, veiculos: { pt: 'Transporte', en: 'Transport' }, catveiculos: { pt: 'Veículos', en: 'Vehicles' } },
-  ocultas: ['modos', 'vozes', 'armaduras', 'bestiario', 'perdiveis', 'dlcs', 'trilha', 'detalhes', 'curiosidades'],   // abas escondidas do menu
+  ocultas: ['bestiario', 'perdiveis', 'dlcs', 'armaduras'],   // abas escondidas do menu
   descoberto: { jogabilidade: 5, roteiro: 5, mapas: 5, trofeus: 0 },
   notas: {
     trofeus: { pt: 'Lista de troféus em preparo.', en: 'Trophy list in progress.' },

@@ -1419,7 +1419,8 @@ JOGOS['gta-vi'] = {
         ]
       },
       { nome: 'Sam Houser', cargo: { pt: 'Fundador e produtor executivo', en: 'Founder and Executive Producer' },
-        neste: { pt: 'Abre os créditos de Grand Theft Auto VI como fundador e produtor executivo da Rockstar Games.', en: 'Opens the Grand Theft Auto VI credits as founder and executive producer of Rockstar Games.' } },
+        neste: { pt: 'Abre os créditos de Grand Theft Auto VI como fundador e produtor executivo da Rockstar Games.', en: 'Opens the Grand Theft Auto VI credits as founder and executive producer of Rockstar Games.' },
+        trabalhos: [ { t: 'Bully', tipo: 'jogo', img: 'Images/CAPA/ICAPABULLY.webp' } ] },
       { nome: 'Jennifer Kolbe', cargo: { pt: 'Chefe de publicação', en: 'Head of Publishing' },
         neste: { pt: 'Aparece nos créditos como chefe de publicação (Head of Publishing).', en: 'Listed in the credits as Head of Publishing.' } },
       { nome: 'Rob Nelson', cargo: { pt: 'Chefe de desenvolvimento e co-chefe do estúdio', en: 'Head of Development and Co-Studio Head' },
