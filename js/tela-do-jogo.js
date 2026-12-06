@@ -3,7 +3,7 @@
 const jt = (k, ...a) => { const v = JT[LANG][k] !== undefined ? JT[LANG][k] : JT.pt[k]; return typeof v === 'function' ? v(...a) : v }
 // Blocos do menu lateral da tela do jogo, agrupados por função. A ordem aqui é a ordem no menu.
 const JGRUPOS = [
-  { id: 'comeco', secs: ['visao', 'novidades', 'dicas', 'trilha', 'detalhes', 'curiosidades', 'comparacoes', 'vozes', 'desenvolvedores', 'dlcs'] },
+  { id: 'comeco', secs: ['visao', 'novidades', 'dicas', 'trilha', 'detalhes', 'curiosidades', 'inspiracoes', 'comparacoes', 'vozes', 'desenvolvedores', 'dlcs'] },
   { id: 'jogo',   secs: ['jogabilidade', 'modos', 'roteiro', 'enigmas', 'finais', 'ngmais', 'mapas', 'bestiario', 'personagens'] },
   { id: 'equip',  secs: ['equipamentos', 'armaduras', 'vestimentas'] },
   { id: 'mundo',  secs: ['atividades', 'colecionaveis', 'segredos', 'missoes', 'organizacoes', 'servicos', 'animais', 'catveiculos'], extra: true },
@@ -17,7 +17,7 @@ const JSECOES = JGRUPOS.flatMap(x => x.secs)
 const WIKI_SECS = JGRUPOS.filter(x => x.extra).flatMap(x => x.secs)
 const WIKI_PAG = { objetos: 'Objects', veiculos: 'Vehicles', profissoes: 'Jobs', tracos: 'Traits', habilidades: 'Skills', gatepal: 'GATEPal', lore: 'Lore', compendio: 'Compendium_Entries', hologramas: 'Holograms', emails: 'Emails', registro: 'Immurement_Registry', anteversos: 'Anteverse', gate101: 'GATE-101', bugs: 'Bugs_and_Glitches' }   // página da Wiki de cada tópico
 // Seções opcionais de grupos que não são "extra" (ficam no lugar lógico do menu, mas só aparecem nos jogos que as listam em secoesExtra)
-const SECS_OPCIONAIS = ['comparacoes', 'enigmas', 'finais', 'ngmais', 'vestimentas']
+const SECS_OPCIONAIS = ['comparacoes', 'enigmas', 'finais', 'ngmais', 'vestimentas', 'inspiracoes']
 const jSecsDe = (id, gr) => (gr.extra ? gr.secs.filter(k => ((JOGOS[id] || {}).secoesExtra || []).includes(k)) : gr.secs.filter(k => !SECS_OPCIONAIS.includes(k) || ((JOGOS[id] || {}).secoesExtra || []).includes(k))).filter(k => !((JOGOS[id] || {}).ocultas || []).includes(k))
 const jRot = sec => { const o = ((JOGOS[JOGO_UI.id] || {}).rotulos || {})[sec]; return o ? L(o) : jt('s')[sec] }   // rótulo da aba: o jogo pode trocar o nome (rotulos: { equipamentos: { pt, en } })
 /* % descoberto de cada aba do jogo (número pequeno no menu do guia). Só as abas do jogo: Visão geral, Novidades e Dicas não têm.
@@ -133,6 +133,7 @@ Object.assign(ICONES_SEC, {   // ícones das páginas de narrativa e mecânicas 
   comparacoes: '<rect x="28" y="52" width="104" height="152" rx="10" opacity="0.2"/><path d="M124,52h92a10,10,0,0,1,10,10V194a10,10,0,0,1-10,10H124Z"/>',
   enigmas: '<path d="M64,64h40a24,24,0,0,1,48,0h40a8,8,0,0,1,8,8v40a24,24,0,0,0,0,48v40a8,8,0,0,1-8,8H64a8,8,0,0,1-8-8V72a8,8,0,0,1,8-8Z" opacity="0.2"/><circle cx="128" cy="136" r="16"/>',
   finais: '<path d="M72,40H184a8,8,0,0,1,8,8V208H64V48A8,8,0,0,1,72,40Z" opacity="0.2"/><circle cx="160" cy="128" r="10"/><rect x="32" y="204" width="192" height="12" rx="6"/>',
+  inspiracoes: '<path d="M128,32L152,104L224,128L152,152L128,224L104,152L32,128L104,104Z" opacity="0.2"/><path d="M128,32L152,104L224,128L152,152L128,224L104,152L32,128L104,104Z" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>',
   ngmais: '<circle cx="128" cy="128" r="96" opacity="0.2"/><rect x="116" y="72" width="24" height="112" rx="8"/><rect x="72" y="116" width="112" height="24" rx="8"/>',
   documentos: '<path d="M64,32H152l40,40V216a8,8,0,0,1-8,8H64a8,8,0,0,1-8-8V40A8,8,0,0,1,64,32Z" opacity="0.2"/><rect x="84" y="112" width="88" height="12" rx="6"/><rect x="84" y="144" width="88" height="12" rx="6"/><rect x="84" y="176" width="56" height="12" rx="6"/>',
   simbolismo: '<path d="M128,56C72,56,32,128,32,128s40,72,96,72,96-72,96-72S184,56,128,56Z" opacity="0.2"/><circle cx="128" cy="128" r="32"/>',

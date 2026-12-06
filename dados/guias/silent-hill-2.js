@@ -683,7 +683,7 @@ JOGOS['silent-hill-2'] = {
     { ex: 'echoes', tipo: 'ouro', nome: 'Echoes', desc: { pt: 'Presencie todos os 26 Vislumbres do Passado (Glimpses of the Past) na mesma jogatina.', en: 'Witness all 26 Glimpses of the Past in one playthrough.' }, perdivel: 'atencao', como: { pt: 'Veja os 26 Glimpses of the Past na mesma partida. Veja o card Coletáveis na aba Perdíveis.', en: 'See all 26 Glimpses of the Past in the same run. See the Collectibles card in the Missables tab.' }, dica: { pt: 'Eles não são marcados nem no modo de alto contraste, e são os mais difíceis de achar.', en: 'They are not highlighted even in High Contrast mode, and they are the hardest to find.' } }
   ],
   ocultas: ['vozes', 'armaduras', 'dlcs', 'trilha', 'detalhes'],   // abas que ficam escondidas do menu
-  secoesExtra: ['comparacoes', 'enigmas', 'finais', 'ngmais', 'segredos', 'documentos', 'simbolismo', 'teorias', 'radio', 'rabiscos', 'comportamentos'],   // páginas extras ligadas neste jogo
+  secoesExtra: ['comparacoes', 'enigmas', 'finais', 'ngmais', 'segredos', 'documentos', 'simbolismo', 'teorias', 'radio', 'rabiscos', 'comportamentos', 'inspiracoes'],   // páginas extras ligadas neste jogo
   rotulos: { equipamentos: { pt: 'Armas', en: 'Weapons' } },   // a aba Equipamentos aparece como Armas
   descoberto: { jogabilidade: 40, roteiro: 60, personagens: 40, bestiario: 40, equipamentos: 50, mapas: 20, curiosidades: 30, comparacoes: 40, enigmas: 60, finais: 70, ngmais: 50, segredos: 30, documentos: 30, simbolismo: 20, teorias: 20, radio: 50, rabiscos: 20, comportamentos: 50, trofeus: 90, perdiveis: 70 },
   notas: {

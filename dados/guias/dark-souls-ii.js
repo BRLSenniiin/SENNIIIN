@@ -82,6 +82,7 @@ JOGOS['dark-souls-ii'] = {
         { nome: 'Yuka Kitamura', cargo: { pt: 'Compositora', en: 'Composer' } },
       ],
   ocultas: ['modos', 'vozes', 'equipamentos', 'armaduras', 'bestiario', 'personagens', 'perdiveis', 'dlcs', 'trilha', 'detalhes', 'curiosidades'],   // abas escondidas do menu
+  secoesExtra: ['inspiracoes'],   // abas opcionais ligadas neste jogo
   descoberto: { jogabilidade: 5, roteiro: 5, mapas: 5, trofeus: 0 },
   notas: {
     trofeus: { pt: 'Lista de troféus em preparo.', en: 'Trophy list in progress.' }
