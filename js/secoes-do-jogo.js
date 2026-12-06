@@ -101,9 +101,18 @@ function cvPessoa(x, i, sec, papel, outro) {
   if (!rico) return `<article class="cv-pessoa"${cvAttrArea(x, sec)}><div class="cv-topo">${topo}</div></article>`
   return `<article class="cv-pessoa" data-i="${i}"${cvAttrArea(x, sec)}><button class="cv-topo" type="button" data-action="cvabre" data-s="${sec}" data-i="${i}" aria-expanded="false">${topo}</button><div class="cv-ficha" hidden>${cvFicha(x, sec, papel, outro, tr)}</div></article>`
 }
+// CAPA FIXA DOS JOGOS DO SITE: em "trabalhos" de qualquer pessoa (desenvolvedores e vozes, de qualquer guia, atual ou futuro), um trabalho do tipo jogo cujo título é
+// o de um guia publicado (campo jogo de GUIAS em dados/jogos-lista.js) mostra sempre a capa desse guia (img de GUIAS), ignorando o img escrito no trabalho.
+// Título que não é de um guia do site usa o img do próprio trabalho, se tiver. A comparação ignora maiúsculas, acentos e pontuação.
+const cvTitChave = s => cvNorm(s).replace(/[^a-z0-9]+/g, ' ').trim()
+let CV_CAPAS = null
+function cvCapa(t) {
+  if (!CV_CAPAS) CV_CAPAS = new Map((typeof GUIAS !== 'undefined' ? GUIAS : []).filter(g => g && g.img && g.jogo).map(g => [cvTitChave(g.jogo), g.img]))
+  return (cvTipo(t) === 'jogo' && CV_CAPAS.get(cvTitChave(L(t.t)))) || t.img || ''
+}
 function cvTrab(t) {
-  const T = jt('cv'), k = cvTipo(t), sub = [T.tipo1[k], t.ano].filter(Boolean).join(' · ')
-  return `<li class="cv-trab" data-tipo="${k}"><span class="cv-capa">${ICONE_IMG}${t.img ? `<img src="${esc(t.img)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</span>
+  const T = jt('cv'), k = cvTipo(t), sub = [T.tipo1[k], t.ano].filter(Boolean).join(' · '), capa = cvCapa(t)
+  return `<li class="cv-trab" data-tipo="${k}"><span class="cv-capa">${ICONE_IMG}${capa ? `<img src="${esc(capa)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</span>
     <span class="cv-tt"><b>${esc(L(t.t))}</b><span class="cv-sub">${esc(sub)}</span>${t.papel ? `<span class="cv-pp">${esc(L(t.papel))}</span>` : ''}${t.d ? `<span class="cv-dd">${esc(L(t.d))}</span>` : ''}${t.link ? `<a class="cv-link" href="${esc(t.link)}" target="_blank" rel="noopener noreferrer">${esc(T.link)} →</a>` : ''}</span></li>`
 }
 function cvFicha(x, sec, papel, outro, tr) {
