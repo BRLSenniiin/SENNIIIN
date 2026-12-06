@@ -442,7 +442,7 @@ JOGOS['bully'] = {
   detalhes: [],
   curiosidades: [],
   desenvolvedores: [
-        { nome: 'Sam Houser', cargo: { pt: 'Produtor executivo', en: 'Executive Producer' },
+        { nome: 'Sam Houser', img: 'Images/DESENVOLVEDORES/SAMHOUSER.webp', cargo: { pt: 'Produtor executivo', en: 'Executive Producer' },
           neste: { pt: 'Produtor executivo de Bully. A função era de supervisão executiva em nome da Rockstar, não a produção diária da equipe de Vancouver.', en: 'Executive producer of Bully. The role was executive oversight on behalf of Rockstar, not the day-to-day production of the Vancouver team.' },
           bio: { pt: 'Nos outros jogos da Rockstar listados abaixo, seus créditos são, em geral, executivos. Fonte dos créditos: MobyGames.', en: 'On the other Rockstar games listed below, his credits are generally executive ones. Credits source: MobyGames.' },
           trabalhos: [

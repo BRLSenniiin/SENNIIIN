@@ -79,8 +79,11 @@ function cvPessoas(d, sec) {
 //  3) o arquivo  Images/PESSOAS/nome-da-pessoa.webp  (nome sem acento, minúsculo, com hífens; ex.: Dan Cooper -> dan-cooper.webp).
 // Sem foto em nenhum lugar, aparece o ícone padrão de pessoa (o onerror abaixo já cuida disso).
 const CV_PASTA_FOTOS = 'Images/PESSOAS/'
+// DESENVOLVEDORES (seção 'desenvolvedores'): se não houver img, a foto é Images/DESENVOLVEDORES/NOMESOBRENOME.webp (maiúsculo, sem acento, sem espaço).
+// Vale para qualquer jogo, inclusive os futuros: basta o arquivo existir na pasta com esse nome, sem escrever img em guia nenhum.
+const CV_PASTA_DEVS = 'Images/DESENVOLVEDORES/'
 const cvSlug = n => cvNorm(n).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-function cvFoto(x) {
+function cvFoto(x, sec) {
   if (x.img) return x.img
   const k = cvNorm(x.nome)
   if (!k) return ''
@@ -88,11 +91,12 @@ function cvFoto(x) {
     const y = (JOGOS[id][sec] || []).find(z => z && z.img && cvNorm(z.nome) === k)
     if (y) return y.img
   }
+  if (sec === 'desenvolvedores') return CV_PASTA_DEVS + cvSlug(x.nome).replace(/-/g, '').toUpperCase() + '.webp'   // Sam Houser -> Images/DESENVOLVEDORES/SAMHOUSER.webp
   return CV_PASTA_FOTOS + cvSlug(x.nome) + '.webp'
 }
 function cvPessoa(x, i, sec, papel, outro) {
   const T = jt('cv'), tr = cvTrabs(x), rico = !!(x.bio || x.neste || tr.length || (x.galeria || []).length || (x.links || []).length)
-  const topo = `<span class="cv-foto">${CV_PESSOA}${cvFoto(x) ? `<img src="${esc(cvFoto(x))}" alt="${esc(x.nome || '')}" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</span>
+  const topo = `<span class="cv-foto">${CV_PESSOA}${cvFoto(x, sec) ? `<img src="${esc(cvFoto(x, sec))}" alt="${esc(x.nome || '')}" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</span>
     <span class="cv-info"><span class="cv-nome">${esc(x.nome || '')}</span>${x[papel] ? `<span class="cv-papel">${sec === 'vozes' ? `${esc(T.voz_de)} ` : ''}<b>${esc(L(x[papel]))}</b></span>` : ''}${tr.length ? `<span class="cv-cont">${tr.length} ${tr.length === 1 ? T.trab1 : T.trabs}</span>` : ''}</span>${rico ? '<span class="cv-seta" aria-hidden="true"></span>' : ''}`
   if (!rico) return `<article class="cv-pessoa"${cvAttrArea(x, sec)}><div class="cv-topo">${topo}</div></article>`
   return `<article class="cv-pessoa" data-i="${i}"${cvAttrArea(x, sec)}><button class="cv-topo" type="button" data-action="cvabre" data-s="${sec}" data-i="${i}" aria-expanded="false">${topo}</button><div class="cv-ficha" hidden>${cvFicha(x, sec, papel, outro, tr)}</div></article>`
