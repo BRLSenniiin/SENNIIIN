@@ -109,6 +109,7 @@ JOGOS['bully'] = {
     { id: 'jimmy-hopkins', nome: 'Jimmy Hopkins', funcao: { pt: 'Protagonista', en: 'Protagonist' }, img: '',
       resumo: { pt: 'Adolescente de 15 anos, expulso de várias escolas, deixado no Bullworth Academy quando a mãe e o padrasto saem em lua de mel de um ano.', en: 'A 15-year-old expelled from several schools, left at Bullworth Academy when his mother and stepfather leave on a year-long honeymoon.' },
       tags: [ { pt: 'Jogável', en: 'Playable' }, { pt: 'Estudante', en: 'Student' } ],
+      frase: { pt: 'Violência aleatória, destruição generalizada, sadismo gratuito.', en: 'Random violence, widespread destruction, gratuitous sadism.' },
       descricao: { pt: 'Jimmy tem aversão tanto a valentões quanto a figuras de autoridade. Ao longo da história ele se envolve com todas as panelinhas da escola e passa a maior parte do jogo desmontando a hierarquia de Bullworth.', en: 'Jimmy dislikes bullies and authority figures alike. Over the story he gets involved with every clique in the school and spends most of the game dismantling Bullworth\'s pecking order.' },
       jogo: [ { rot: { pt: 'Papel', en: 'Role' }, v: { pt: 'Protagonista jogável', en: 'Playable protagonist' } }, { rot: { pt: 'Escola', en: 'School' }, v: { pt: 'Bullworth Academy', en: 'Bullworth Academy' } } ] },
     { id: 'gary-smith', nome: 'Gary Smith', funcao: { pt: 'Antagonista', en: 'Antagonist' }, img: '', spoiler: true,
