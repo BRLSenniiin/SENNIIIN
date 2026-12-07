@@ -1406,6 +1406,13 @@
   .pe-sec-t { display: block; margin-bottom: .45rem; color: var(--ember); font: 500 .7rem var(--f-mono); letter-spacing: .1em; text-transform: uppercase; }
   .pe-sec p { color: var(--dim); font-size: .88rem; line-height: 1.55; }
   .pe-sec .bs-stats { margin: 0; }
+  .pe-voz { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem; font-size: .84rem; color: var(--dim); }
+  .pe-voz .mono { color: var(--ember); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; }
+  .pe-voz .link { white-space: normal; text-align: left; padding: 0; font-size: .84rem; }
+  .pe-frase.pe-frase-face { margin: 0 1.1rem .9rem 1.4rem; padding: .25rem 0 .25rem .8rem; }
+  .pe-frase-face .pe-sec-t { margin-bottom: .2rem; }
+  .pe-frase-vazia { margin: 0 1.1rem .9rem 1.4rem; color: var(--dim); font-size: .78rem; font-style: italic; opacity: .75; }
+  .jv-card:not(.pe-card) > .pe-voz, .jv-card:not(.pe-card) > .pe-frase.pe-frase-face, .jv-card:not(.pe-card) > .pe-frase-vazia { margin-left: 0; margin-right: 0; }
   /* Personagens no celular: duas fichas por fileira em formato de bloco compacto (retrato, função e nome); "Mais detalhes" abre a ficha inteira na largura toda.
      Fica depois das regras-base de .pe-* para valer sobre elas. */
   @media (max-width: 640px) {
@@ -1432,6 +1439,11 @@
     .pe-card:has(.pe-mais[open]) .pe-mais { margin: 0 1.1rem 0 1.4rem; padding: .8rem 0 1rem; }
     .pe-card:has(.pe-mais[open]) .pe-mais summary { font-size: .76rem; }
     .pe-card:has(.pe-mais[open]) .pe-mais summary .pill { display: inline-flex; }
+    .pe-card .pe-voz, .pe-card .pe-frase-face, .pe-card .pe-frase-vazia { display: none; }
+    .pe-card:not(:has(.pe-mais)) .pe-voz, .pe-card:has(.pe-mais[open]) .pe-voz { display: flex; }
+    .pe-card:not(:has(.pe-mais)) .pe-frase-face, .pe-card:has(.pe-mais[open]) .pe-frase-face { display: block; }
+    .pe-card:not(:has(.pe-mais)) .pe-frase-vazia, .pe-card:has(.pe-mais[open]) .pe-frase-vazia { display: block; }
+    .pe-frase.pe-frase-face, .pe-frase-vazia { margin-left: .6rem; margin-right: .6rem; }
   }
   .pe-frase { margin: 0 0 .5rem; padding: .1rem 0 .1rem .8rem; border-left: 2px solid var(--ember); color: var(--text); font-size: .88rem; font-style: italic; line-height: 1.5; }
   .pe-frase cite { display: block; margin-top: .15rem; color: var(--dim); font: 400 .72rem var(--f-mono); font-style: normal; }
@@ -1789,6 +1801,15 @@
   .cv-n { position: absolute; left: 1rem; top: .95rem; font: 700 .8rem var(--f-mono, monospace); color: var(--ember); letter-spacing: .04em; }
   .cv-txt h3 { margin: 0 0 .3rem; font: 700 1rem/1.25 var(--f-display); overflow-wrap: anywhere; }
   .cv-txt p { margin: 0; color: var(--dim); font-size: .88rem; line-height: 1.55; }
+  .cv-card { scroll-margin-top: 5.5rem; }
+  .cv-indice { scroll-margin-top: 5.5rem; margin-top: 1rem; margin-bottom: 0; padding: 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+  .cv-indice p { margin: 0 0 .6rem; color: var(--ember); font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; }
+  .cv-indice ol { margin: 0; padding-left: 1.6rem; display: grid; gap: .35rem; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 900px) { .cv-indice ol { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; } }
+  .cv-topo-ind { display: inline-block; margin-top: .7rem; padding: .3rem .6rem; background: none; border: 1px solid var(--line); border-radius: 999px; color: var(--ember); font: 600 .78rem var(--f-body); cursor: pointer; }
+  @media (hover: hover) { .cv-topo-ind:hover { border-color: var(--ember); } }
+  .cv-indice li { min-width: 0; overflow-wrap: anywhere; line-height: 1.35; }
+  .cv-indice .link { text-align: left; font-size: .9rem; white-space: normal; }
   .cv-pessoas { display: grid; gap: .7rem; margin-top: 1rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
   @media (min-width: 700px) { .cv-pessoas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 1100px) { .cv-pessoas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
