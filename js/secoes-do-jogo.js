@@ -94,8 +94,16 @@ function cvFoto(x, sec) {
   if (sec === 'desenvolvedores') return CV_PASTA_DEVS + cvSlug(x.nome).replace(/-/g, '').toUpperCase() + '.webp'   // Sam Houser -> Images/DESENVOLVEDORES/SAMHOUSER.webp
   return CV_PASTA_FOTOS + cvSlug(x.nome) + '.webp'
 }
+// "SOBRE" UNIVERSAL (só Desenvolvedores): se a pessoa está em DEV_SOBRE (dados/desenvolvedores-base.js), o "Sobre" é o de lá, igual em todos os jogos;
+// se não está, vale o bio escrito na própria pessoa, como antes.
+let CV_SOBRE = null
+function cvSobre(x, sec) {
+  if (sec !== 'desenvolvedores') return x.bio
+  if (!CV_SOBRE) { CV_SOBRE = {}; if (typeof DEV_SOBRE !== 'undefined') for (const n in DEV_SOBRE) CV_SOBRE[cvNorm(n)] = DEV_SOBRE[n] }
+  return CV_SOBRE[cvNorm(x.nome)] || x.bio
+}
 function cvPessoa(x, i, sec, papel, outro) {
-  const T = jt('cv'), tr = cvTrabs(x), rico = !!(x.bio || x.neste || tr.length || (x.galeria || []).length || (x.links || []).length)
+  const T = jt('cv'), tr = cvTrabs(x), rico = !!(cvSobre(x, sec) || x.neste || tr.length || (x.galeria || []).length || (x.links || []).length)
   const topo = `<span class="cv-foto">${CV_PESSOA}${cvFoto(x, sec) ? `<img src="${esc(cvFoto(x, sec))}" alt="${esc(x.nome || '')}" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</span>
     <span class="cv-info"><span class="cv-nome">${esc(x.nome || '')}</span>${x[papel] ? `<span class="cv-papel">${sec === 'vozes' ? `${esc(T.voz_de)} ` : ''}<b>${esc(L(x[papel]))}</b></span>` : ''}${tr.length ? `<span class="cv-cont">${tr.length} ${tr.length === 1 ? T.trab1 : T.trabs}</span>` : ''}</span>${rico ? '<span class="cv-seta" aria-hidden="true"></span>' : ''}`
   if (!rico) return `<article class="cv-pessoa"${cvAttrArea(x, sec)}><div class="cv-topo">${topo}</div></article>`
@@ -120,7 +128,7 @@ function cvFicha(x, sec, papel, outro, tr) {
   const T = jt('cv'), gal = (x.galeria || []).filter(g => g && g.img)
   const tipos = [...new Set(tr.map(cvTipo))]
   const neste = x.neste || x[papel] ? `<section class="cv-sec"><h4>${esc(T.neste)}</h4><p>${sec === 'vozes' && x[papel] ? `${esc(T.voz_de)} <b>${esc(L(x[papel]))}</b>${x.neste ? '. ' : ''}` : ''}${x.neste ? esc(L(x.neste)) : (sec === 'vozes' ? '' : `<b>${esc(L(x[papel]))}</b>`)}</p></section>` : ''
-  const bio = x.bio ? `<section class="cv-sec"><h4>${esc(T.bio)}</h4><p>${esc(L(x.bio))}</p></section>` : ''
+  const sobre = cvSobre(x, sec), bio = sobre ? `<section class="cv-sec"><h4>${esc(T.bio)}</h4><p>${esc(L(sobre))}</p></section>` : ''
   const links = ''
   const d = JOGOS[JOGO_UI.id] || {}, tambem = (d[outro] || []).some(y => cvNorm(y.nome) === cvNorm(x.nome))
     ? `<a class="cv-bt cv-tambem" href="#jogo/${esc(JOGO_UI.id)}/${outro}">${esc(outro === 'vozes' ? T.tambem_v : T.tambem_d)} →</a>` : ''

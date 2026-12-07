@@ -11,6 +11,7 @@ const ARQUIVOS_DO_SITE = [
   'dados/novidades.js',
   'dados/dicas.js',
   'dados/sobre.js',
+  'dados/desenvolvedores-base.js',
   'dados/textos.js',
   'dados/noticias.js',
   'dados/noticias-publicadas.js',
