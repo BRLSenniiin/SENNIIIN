@@ -3,8 +3,8 @@
 const jt = (k, ...a) => { const v = JT[LANG][k] !== undefined ? JT[LANG][k] : JT.pt[k]; return typeof v === 'function' ? v(...a) : v }
 // Blocos do menu lateral da tela do jogo, agrupados por função. A ordem aqui é a ordem no menu.
 const JGRUPOS = [
-  { id: 'comeco', secs: ['visao', 'novidades', 'dicas', 'trilha', 'detalhes', 'curiosidades', 'inspiracoes', 'comparacoes', 'vozes', 'desenvolvedores', 'dlcs'] },
-  { id: 'jogo',   secs: ['jogabilidade', 'modos', 'roteiro', 'enigmas', 'finais', 'ngmais', 'mapas', 'bestiario', 'personagens'] },
+  { id: 'comeco', secs: ['visao', 'jogabilidade', 'novidades', 'dicas', 'trilha', 'detalhes', 'curiosidades', 'inspiracoes', 'comparacoes', 'vozes', 'desenvolvedores', 'dlcs'] },
+  { id: 'jogo',   secs: ['modos', 'roteiro', 'enigmas', 'finais', 'ngmais', 'mapas', 'bestiario', 'personagens'] },
   { id: 'equip',  secs: ['equipamentos', 'armaduras', 'vestimentas'] },
   { id: 'mundo',  secs: ['atividades', 'colecionaveis', 'segredos', 'missoes', 'organizacoes', 'servicos', 'animais', 'catveiculos'], extra: true },
   { id: 'sist',   secs: ['evolucoes', 'recompensas', 'arcanas', 'objetos', 'veiculos', 'profissoes', 'tracos', 'habilidades', 'gatepal', 'policia', 'negocios', 'personalizacao', 'propriedades', 'relacionamento', 'atributos', 'radio', 'rabiscos', 'comportamentos'], extra: true },
@@ -220,6 +220,27 @@ function jCardBest(x) {
     ${x.nota ? `<p>${esc(L(x.nota))}</p>` : ''}</article>`
 }
 /* Personagens: cartão simples ou FICHA DE PESSOA (texto à esquerda, retrato em pé à direita, "Mais detalhes" que abre embaixo). */
+/* Voz e Frase do personagem (cartão simples e ficha). Voz: JOGOS[id].vozes[].papel igual ao nome do personagem (ou o campo voz do próprio personagem). Frase: campo frase { pt, en } (ou a 1ª de frases). */
+const pNorm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim()
+function jPersVoz(x) {
+  const id = JOGO_UI.id
+  let nome = x.voz ? (typeof x.voz === 'object' ? L(x.voz) : x.voz) : ''
+  if (!nome) {
+    const alvo = pNorm(x.nome)
+    const v = ((JOGOS[id] || {}).vozes || []).find(k => k.papel && [k.papel.pt, k.papel.en, typeof k.papel === 'string' ? k.papel : ''].some(p => p && pNorm(p) === alvo))
+    nome = v ? v.nome : ''
+  }
+  if (!nome) return ''
+  const P = jt('pe')
+  const val = jSecOk(id, 'vozes') ? `<button class="link" type="button" data-action="jsec" data-sec="vozes">${esc(nome)}</button>` : esc(nome)
+  return `<p class="pe-voz"><span class="mono">${P.voz}</span> ${val}</p>`
+}
+function jPersFrase(x) {
+  const P = jt('pe'), f = x.frase || (x.frases && x.frases[0])
+  const txt = f ? (f.pt !== undefined || f.en !== undefined ? L(f) : L(f.t || '')) : ''
+  if (!txt) return `<p class="pe-frase-vazia">${P.frase}: ${P.sem_frase}</p>`
+  return `<blockquote class="pe-frase pe-frase-face"><span class="pe-sec-t">${P.frase}</span>${esc(txt)}${f.de ? `<cite>${esc(L(f.de))}</cite>` : ''}</blockquote>`
+}
 function jFichaPers(x) {
   const P = jt('pe')
   const dados = (x.dados || []).map(t => `<div><dt>${esc(L(t.rot))}</dt><dd>${esc(L(t.v))}</dd></div>`).join('')
@@ -239,18 +260,20 @@ function jFichaPers(x) {
         ${x.funcao ? `<span class="mono pe-fn">${esc(L(x.funcao))}</span>` : ''}
         <h3 class="pe-nome">${esc(x.nome)}</h3>
         ${x.resumo ? `<p class="pe-resumo">${esc(L(x.resumo))}</p>` : ''}
+        ${jPersVoz(x)}
         ${x.tags && x.tags.length ? `<span class="bs-locais">${x.tags.map(t => `<span>${esc(L(t))}</span>`).join('')}</span>` : ''}
         ${dados ? `<dl class="bs-stats pe-dados">${dados}</dl>` : ''}
         ${x.alerta ? `<p class="pe-alerta">${esc(L(x.alerta.t))}${x.alerta.ir ? ` <button class="link" type="button" data-action="jsec" data-sec="${esc(x.alerta.ir)}">${jt('s')[x.alerta.ir]} →</button>` : ''}</p>` : ''}
       </div>
       <span class="bs-retrato pe-retrato${x.img ? '' : ' vazio'}">${ICONE_IMG}${x.img ? `<img src="${esc(x.img)}" alt="${esc(x.nome)}" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('vazio');this.remove()">` : ''}</span>
     </div>
+    ${jPersFrase(x)}
     ${mais}
   </article>`
 }
 function jCardPers(x) {
   if (x.resumo || x.dados || x.mais || x.descricao || x.fisico || x.jogo || x.frases) return jFichaPers(x)
-  return `<article class="jv-card"><h3>${esc(x.nome)}</h3><p>${esc(L(x.papel))}</p>${x.nota ? `<p>${esc(L(x.nota))}</p>` : ''}</article>`
+  return `<article class="jv-card"><h3>${esc(x.nome)}</h3><p>${esc(L(x.papel))}</p>${x.nota ? `<p>${esc(L(x.nota))}</p>` : ''}${jPersVoz(x)}${jPersFrase(x)}</article>`
 }
 function jCardEquip(x) {
   return `<article class="jv-card"><header><span class="mono">${esc(jt('cats')[x.cat] || '')}</span>${x.dano != null ? `<span class="pill">${x.dano.toLocaleString(loc())} ${jt('dano')}</span>` : ''}</header>
