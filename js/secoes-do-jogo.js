@@ -394,7 +394,7 @@ function renderJogo() {
   const sec = JSECOES.includes(JOGO_UI.sec) && jSecOk(g.id, JOGO_UI.sec) ? JOGO_UI.sec : 'visao'
   const menu = JGRUPOS.map(gr => Object.assign({}, gr, { secs: jSecsDe(g.id, gr) })).filter(gr => gr.secs.length).map(gr => `<p class="jv-grupo mono">${jt('g')[gr.id]}</p>` + gr.secs.map(k => {
     const n = jogoSecCont(g.id, k)
-    const pc = jPct(g.id, k)
+    const pc = JPCT_SO_MENU.includes(k) ? null : jPct(g.id, k)
     const marca = n === null ? '' : n > 0 ? `<span class="n">${n}</span>` : `<span class="em">${jt('breve')}</span>`
     return `<button class="jv-item" type="button" data-action="jsec" data-sec="${k}" aria-current="${k === sec}"><span class="jv-lb">${icoSec(k)}<span>${jRot(k)}</span>${pc === null ? '' : `<small class="jv-pc" title="${jt('pc_dica', pc)}">${pc}%</small>`}</span>${marca}</button>`
   }).join('')).join('')
