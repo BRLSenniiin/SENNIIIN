@@ -867,6 +867,7 @@
   #panel-jogo .wrap { padding-top: clamp(20px, 4vw, 40px); }
   .jv { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); gap: clamp(20px, 4vw, 44px); align-items: start; }
   .jv-lado { position: sticky; top: calc(var(--nav-h) + 1rem); display: grid; gap: .9rem; }
+  @media (min-width: 1200px) { .jv { margin-left: -2.5rem; column-gap: calc(clamp(20px, 4vw, 44px) + 2.5rem); } }   /* menu + capa do guia mais para a esquerda; as páginas ficam onde estavam, então a barra de rolagem do menu fica mais longe delas */
   .jv-mini { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border: 1px solid var(--line2); border-radius: var(--r); background: radial-gradient(120% 100% at 100% 0%, hsl(var(--h, 20) 85% 55% / .5), transparent 60%), linear-gradient(155deg, hsl(var(--h, 20) 35% 17%), hsl(var(--h, 20) 25% 8%)); }
   .jv-mini span { position: absolute; right: .3rem; bottom: -.9rem; font: 800 6.5rem/1 var(--f-display); letter-spacing: -.06em; color: transparent; -webkit-text-stroke: 1.5px hsl(var(--h, 20) 80% 70% / .4); }
   .jv-mini img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -1810,6 +1811,23 @@
   @media (hover: hover) { .cv-topo-ind:hover { border-color: var(--ember); } }
   .cv-indice li { min-width: 0; overflow-wrap: anywhere; line-height: 1.35; }
   .cv-indice .link { text-align: left; font-size: .9rem; white-space: normal; }
+  .cv-lista.cv-lista-exp { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+  .cv-exp { transition: border-color .2s, background .2s; }
+  .cv-exp[open] { border-color: var(--ember); background: var(--card2); }
+  .cv-sum { display: flex; align-items: center; gap: clamp(.9rem, 3vw, 1.8rem); min-height: clamp(8rem, 22vh, 13rem); padding: 1.2rem clamp(1rem, 3vw, 1.8rem); list-style: none; cursor: pointer; background: linear-gradient(110deg, color-mix(in srgb, var(--ember) 14%, transparent), transparent 60%); }
+  .cv-sum::-webkit-details-marker { display: none; }
+  .cv-sum::after, .cv-exp[open] .cv-sum::after { content: none; display: none; }   /* o + do círculo (.cv-mais) já indica abrir/fechar */
+  .cv-sum:focus-visible { outline: 2px solid var(--ember); outline-offset: -2px; }
+  .cv-exp .cv-sum .cv-n { position: static; flex: none; font: 800 clamp(2.4rem, 7vw, 4rem)/1 var(--f-display); letter-spacing: -.03em; color: transparent; -webkit-text-stroke: 1.5px var(--ember); }
+  .cv-exp .cv-sum h3 { flex: 1; min-width: 0; margin: 0; font: 800 clamp(1.25rem, 3.2vw, 2rem)/1.12 var(--f-display); letter-spacing: -.01em; overflow-wrap: anywhere; }
+  .cv-mais { flex: none; position: relative; width: 2.2rem; height: 2.2rem; border: 1px solid var(--line2); border-radius: 50%; }
+  .cv-mais::before, .cv-mais::after { content: ''; position: absolute; left: 50%; top: 50%; width: .9rem; height: 2px; margin: -1px 0 0 -.45rem; background: var(--ember); transition: transform .2s; }
+  .cv-mais::after { transform: rotate(90deg); }
+  .cv-exp[open] .cv-mais::after { transform: rotate(0deg); }
+  @media (hover: hover) { .cv-sum:hover .cv-mais { border-color: var(--ember); } }
+  .cv-corpo { display: grid; gap: .9rem; padding: 0 clamp(1rem, 3vw, 1.8rem) 1.3rem; border-top: 1px solid var(--line); padding-top: 1.1rem; }
+  .cv-corpo p { margin: 0; color: var(--dim); font-size: .95rem; line-height: 1.65; }
+  .cv-corpo .cv-topo-ind { justify-self: start; margin-top: 0; }
   .cv-pessoas { display: grid; gap: .7rem; margin-top: 1rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
   @media (min-width: 700px) { .cv-pessoas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 1100px) { .cv-pessoas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -2008,6 +2026,52 @@
   .cal-mais { color: var(--mute); font: 500 .62rem/1 var(--f-mono); }
   .cal-pts { display: none; flex-wrap: wrap; gap: .25rem; }
   .cal-pts i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--cc); }
+  /* dia com acontecimento: a imagem ocupa o bloco todo (várias = fatias cortadas), o número do dia fica na frente */
+  .cal-dia.tem { padding: 0; overflow: hidden; isolation: isolate; cursor: pointer; }
+  .cal-fatia { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: linear-gradient(150deg, color-mix(in srgb, var(--cc) 62%, #000), #151011); transition: transform .35s ease, filter .25s; }
+  .cal-fatia img, .cal-rc-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cal-fg { position: absolute; inset: 0; display: grid; place-items: center; font: 800 3.4rem/1 var(--f-display); color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--cc) 70%, #fff); opacity: .55; }
+  .cal-dia.tem::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,0) 48%, rgba(0,0,0,.35)); }
+  .cal-dia.tem .cal-n { position: relative; z-index: 2; align-self: flex-start; margin: .4rem 0 0 .45rem; color: #fff; font-size: 1rem; text-shadow: 0 1px 6px rgba(0,0,0,.9); }
+  .cal-dia.tem.hoje .cal-n { padding: .18rem .38rem; border-radius: 6px; background: var(--ember); text-shadow: none; }
+  .cal-dia.tem.antes .cal-fatia { filter: grayscale(.55) brightness(.8); }
+  .cal-mais-img { position: absolute; z-index: 2; right: .35rem; bottom: .3rem; padding: .12rem .35rem; border-radius: 6px; background: rgba(0,0,0,.68); color: #fff; font: 600 .62rem/1 var(--f-mono); }
+  .cal-dia.tem .cal-pts { display: none; }
+  @media (hover: hover) { .cal-dia.tem:hover .cal-fatia { transform: scale(1.07); } .cal-dia.tem:hover { border-color: var(--text); } }
+  /* "Neste mês": o bloco do dia vira a imagem do acontecimento, com o número na frente */
+  .cal-data.com-img { position: relative; overflow: hidden; min-width: clamp(7.5rem, 22vw, 11.5rem); }
+  .cal-data.com-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.6), rgba(0,0,0,.12)); }
+  .cal-data.com-img .cal-capa { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cal-data.com-img b, .cal-data.com-img span { position: relative; z-index: 1; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.85); }
+  /* revelação do dia: as fatias se abrem em cards que viram (como a revelação de um card) */
+  body.cal-rev-aberto { overflow: hidden; }
+  .cal-rev { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 1rem; }
+  .cal-rev[hidden] { display: none; }
+  .cal-rev-fundo { position: absolute; inset: 0; background: rgba(6,5,5,.84); backdrop-filter: blur(6px); animation: calfundo .3s both; }
+  .cal-rev-caixa { position: relative; width: min(72rem, 100%); max-height: calc(100dvh - 2rem); overflow-y: auto; padding: 2.6rem 1rem 1.2rem; }
+  .cal-rev-x { position: absolute; top: .4rem; right: .4rem; z-index: 3; width: 2.4rem; height: 2.4rem; display: grid; place-items: center; padding: 0 0 .15rem; color: var(--text); font-size: 1.5rem; line-height: 1; background: var(--card); border: 1px solid var(--line2); border-radius: 50%; cursor: pointer; }
+  .cal-rev-x:hover { border-color: var(--ember); color: var(--ember); }
+  .cal-rev-dia { margin: 0 0 1rem; text-align: center; color: var(--ember); letter-spacing: .12em; text-transform: uppercase; }
+  .cal-rev-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; perspective: 1500px; }
+  .cal-rc { flex: 1 1 15rem; max-width: 22rem; min-width: 0; }
+  .cal-rev-cards.n1 .cal-rc { flex-basis: 34rem; max-width: 36rem; }
+  .cal-rev-cards.n2 .cal-rc { flex-basis: 18rem; max-width: 27rem; }
+  .cal-rc-in { position: relative; transform-style: preserve-3d; animation: calflip 1s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * .16s + .1s); }
+  .cal-rc-frente { display: flex; flex-direction: column; overflow: hidden; backface-visibility: hidden; background: var(--card); border: 1px solid var(--line2); border-top: 3px solid var(--cc); border-radius: 14px; }
+  .cal-rc-verso { position: absolute; inset: 0; display: grid; place-items: center; backface-visibility: hidden; transform: rotateY(180deg); border: 1px solid var(--cc); border-radius: 14px; background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--cc) 38%, #0e0c0d) 0 10px, #0e0c0d 10px 20px); }
+  .cal-rc-verso span { font: 800 4.5rem/1 var(--f-display); color: var(--cc); }
+  .cal-rc-img { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: linear-gradient(150deg, color-mix(in srgb, var(--cc) 62%, #000), #151011); }
+  .cal-rev-cards.n1 .cal-rc-img { aspect-ratio: 16 / 10; }
+  .cal-rc-info { display: flex; flex-direction: column; gap: .65rem; padding: 1rem 1.1rem 1.2rem; }
+  .cal-rc-info .cal-titulo { font-size: clamp(1.2rem, 2.6vw, 1.5rem); }
+  .cal-rc.passou .cal-rc-frente { opacity: .88; }
+  @keyframes calfundo { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes calflip {
+    0%   { transform: translateX(calc(var(--k, 0) * 106%)) scale(.5) rotateY(180deg); }
+    35%  { transform: translateX(calc(var(--k, 0) * 106%)) scale(.78) rotateY(180deg); }
+    100% { transform: none; }
+  }
+  @media (max-width: 700px) { .cal-rc { --k: 0 !important; flex-basis: 100%; max-width: 26rem; } .cal-data.com-img { min-width: 6.5rem; } .cal-fg { font-size: 2.2rem; } }
   .cal-sec { margin-top: clamp(32px, 6vw, 56px); }
   .cal-lista { display: grid; gap: 1.1rem; }
   .cal-sub { margin: .4rem 0 -.3rem; }

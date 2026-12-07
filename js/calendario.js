@@ -60,6 +60,24 @@ function calTextoData(x) {
   return dataExata(x.ini) + (x.fim !== x.ini ? ' – ' + dataExata(x.fim) : '')
 }
 
+/* Imagem do destaque (campo img). Sem imagem (ou se falhar), aparece a cor do tipo com a inicial do título. */
+const calImg = e => (e.img ? `<img src="${esc(e.img)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : '')
+const calLetra = e => esc(String(L(e.titulo) || '?').trim().charAt(0).toUpperCase())
+
+/* Quadradinho do dia: a imagem do destaque ocupa o bloco todo; com vários, a imagem vira fatias cortadas na diagonal (até 4). */
+function calFatias(evs) {
+  const n = Math.min(evs.length, 4), s = 7, g = .5
+  return evs.slice(0, n).map((x, i) => {
+    let clip = ''
+    if (n > 1) {
+      const lt = i === 0 ? 0 : i * 100 / n + s / 2 + g, lb = i === 0 ? 0 : i * 100 / n - s / 2 + g
+      const rt = i === n - 1 ? 100 : (i + 1) * 100 / n + s / 2 - g, rb = i === n - 1 ? 100 : (i + 1) * 100 / n - s / 2 - g
+      clip = ` style="clip-path:polygon(${lt}% 0,${rt}% 0,${rb}% 100%,${lb}% 100%)"`
+    }
+    return `<span class="cal-fatia c-${calCor(x.e)}"${clip}><b class="cal-fg" aria-hidden="true">${calLetra(x.e)}</b>${calImg(x.e)}</span>`
+  }).join('')
+}
+
 /* Um destaque em card grande (usado na lista do mês e na seção "sem data fechada"). */
 function calCard(x, i) {
   const e = x.e, passou = calPassou(x)
@@ -73,7 +91,7 @@ function calCard(x, i) {
   const noticia = calTemNoticia(e)
     ? `<button class="nt-go cal-noticia" type="button" data-action="calnoticia" data-id="${esc(e.noticia)}">${tx('cal_ler')}</button>` : ''
   return `<article class="cal-card c-${calCor(e)}${passou ? ' passou' : ''}" id="cal-ev-${esc(calSeguro(e.id || i))}" tabindex="-1" style="--i:${i}">
-    <div class="cal-data" aria-hidden="true">${bloco}</div>
+    <div class="cal-data${e.img ? ' com-img' : ''}" aria-hidden="true">${e.img ? `<img class="cal-capa" src="${esc(e.img)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}${bloco}</div>
     <div class="cal-corpo">
       <div class="nt-meta">
         <span class="pill cal-tipo">${esc(calTipo(e))}</span>
@@ -130,11 +148,10 @@ function renderCalendario() {
     const cls = 'cal-dia' + (iso === hoje ? ' hoje' : '') + (iso < hoje ? ' antes' : '')
     if (!evs.length) { celulas += `<div class="${cls}"><span class="cal-n">${d}</span></div>`; continue }
     const sel = CAL_UI.dia === iso
-    const chips = evs.slice(0, CAL_CHIPS_POR_DIA).map(x => `<span class="cal-ev c-${calCor(x.e)}${calPassou(x) ? ' passou' : ''}">${esc(L(x.e.titulo))}</span>`).join('')
-    const mais = evs.length > CAL_CHIPS_POR_DIA ? `<span class="cal-mais">+${evs.length - CAL_CHIPS_POR_DIA}</span>` : ''
-    const pontos = evs.map(x => `<i class="c-${calCor(x.e)}"></i>`).join('')
-    celulas += `<button class="${cls} tem${sel ? ' sel' : ''}" type="button" data-action="caldia" data-d="${iso}" aria-pressed="${sel}" aria-label="${esc(dataExata(iso) + ': ' + evs.map(x => L(x.e.titulo)).join(', '))}">
-      <span class="cal-n">${d}</span><span class="cal-evs">${chips}${mais}</span><span class="cal-pts" aria-hidden="true">${pontos}</span></button>`
+    const mais = evs.length > 4 ? `<span class="cal-mais-img" aria-hidden="true">+${evs.length - 4}</span>` : ''
+    const nomes = evs.map(x => L(x.e.titulo)).join(', ')
+    celulas += `<button class="${cls} tem${sel ? ' sel' : ''}" type="button" data-action="caldia" data-d="${iso}" aria-haspopup="dialog" aria-label="${esc(dataExata(iso) + ': ' + nomes)}" title="${esc(nomes)}">
+      ${calFatias(evs)}<span class="cal-n">${d}</span>${mais}</button>`
   }
   $('cal-grade').innerHTML = celulas
 
@@ -174,25 +191,85 @@ function calMostrar(id) {
   setTimeout(() => alvo.classList.remove('flash'), 1800)
 }
 
+/* REVELAÇÃO DO DIA: clicou no dia, as fatias se abrem em cards que viram (como a revelação de um card). Um destaque só = um card grande. */
+let CAL_FOCO = null
+function calPills(x) {
+  const e = x.e, passou = calPassou(x)
+  return `<div class="nt-meta"><span class="pill cal-tipo">${esc(calTipo(e))}</span><span class="pill ${e.conf ? 'ok' : 'warn'}">${tx(e.conf ? 'cal_conf' : 'cal_prev')}</span>${passou ? `<span class="pill">${tx('cal_passou')}</span>` : ''}</div>`
+}
+function calRCard(x, i, n) {
+  const e = x.e, quem = [e.jogo, e.plataformas].filter(Boolean).join(' · ')
+  const noticia = calTemNoticia(e) ? `<button class="nt-go cal-noticia" type="button" data-action="calnoticia" data-id="${esc(e.noticia)}">${tx('cal_ler')}</button>` : ''
+  return `<article class="cal-rc c-${calCor(e)}${calPassou(x) ? ' passou' : ''}" style="--i:${i};--k:${(n - 1) / 2 - i}">
+    <div class="cal-rc-in">
+      <div class="cal-rc-verso" aria-hidden="true"><span>${calLetra(e)}</span></div>
+      <div class="cal-rc-frente">
+        <div class="cal-rc-img"><b class="cal-fg" aria-hidden="true">${calLetra(e)}</b>${calImg(e)}</div>
+        <div class="cal-rc-info">
+          ${calPills(x)}
+          <h3 class="cal-titulo">${esc(L(e.titulo))}</h3>
+          ${e.texto ? `<p class="nt-texto">${esc(L(e.texto))}</p>` : ''}
+          ${quem || noticia ? `<div class="nt-pe">${noticia}${quem ? `<span class="mono">${esc(quem)}</span>` : ''}</div>` : ''}
+        </div>
+      </div>
+    </div>
+  </article>`
+}
+function calAbrir(iso, el) {
+  const evs = calTodos().filter(x => (CAL_UI.tipo === 'todos' || x.e.tipo === CAL_UI.tipo) && x.prec === 'dia' && x.ini <= iso && x.fim >= iso)
+  if (!evs.length) return
+  CAL_FOCO = el || null
+  let box = $('cal-rev')
+  if (!box) { box = document.createElement('div'); box.id = 'cal-rev'; box.className = 'cal-rev'; document.body.appendChild(box) }
+  const n = evs.length
+  box.innerHTML = `<div class="cal-rev-fundo" data-action="calfechar"></div>
+    <div class="cal-rev-caixa" role="dialog" aria-modal="true" aria-label="${esc(dataExata(iso))}">
+      <button class="cal-rev-x" type="button" data-action="calfechar" aria-label="${esc(tx('cal_fechar'))}">×</button>
+      <p class="cal-rev-dia mono">${esc(dataExata(iso))}</p>
+      <div class="cal-rev-cards n${Math.min(n, 4)}">${evs.map((x, i) => calRCard(x, i, n)).join('')}</div>
+    </div>`
+  box.hidden = false
+  document.body.classList.add('cal-rev-aberto')
+  box.querySelector('.cal-rev-x').focus({ preventScroll: true })
+}
+function calFechar() {
+  const box = $('cal-rev')
+  if (!box || box.hidden) return
+  box.hidden = true; box.innerHTML = ''
+  document.body.classList.remove('cal-rev-aberto')
+  if (CAL_FOCO && document.contains(CAL_FOCO)) CAL_FOCO.focus({ preventScroll: true })
+  CAL_FOCO = null
+}
+document.addEventListener('keydown', e => {
+  const box = $('cal-rev')
+  if (!box || box.hidden) return
+  if (e.key === 'Escape') { calFechar(); return }
+  if (e.key === 'Tab') {                                   // o foco fica dentro da janela enquanto ela está aberta
+    const f = [...box.querySelectorAll('button, a[href]')].filter(x => !x.disabled)
+    if (!f.length) return
+    const p = f[0], u = f[f.length - 1]
+    if (e.shiftKey && document.activeElement === p) { e.preventDefault(); u.focus() }
+    else if (!e.shiftKey && document.activeElement === u) { e.preventDefault(); p.focus() }
+  }
+})
+
 Object.assign(ACOES, {
   calmes:  el => { const t = CAL_UI.ano * 12 + (CAL_UI.mes - 1) + (+el.dataset.d); CAL_UI.ano = Math.floor(t / 12); CAL_UI.mes = (t % 12) + 1; CAL_UI.dia = ''; renderCalendario() },
   calhoje: () => { const h = hojeISO(); CAL_UI.ano = +h.slice(0, 4); CAL_UI.mes = +h.slice(5, 7); CAL_UI.dia = ''; renderCalendario() },
   caltipo: el => { CAL_UI.tipo = el.dataset.v; CAL_UI.dia = ''; renderCalendario() },
-  caldia:  el => {                                     // clica no dia: a lista mostra só aquele dia; clicar de novo volta ao mês todo
-    CAL_UI.dia = CAL_UI.dia === el.dataset.d ? '' : el.dataset.d
-    renderCalendario()
-    if (CAL_UI.dia) $('cal-lista-h').scrollIntoView({ behavior: 'smooth', block: 'start' })
-  },
+  caldia:  el => calAbrir(el.dataset.d, el),            // clica no dia: abre a revelação dos cards daquele dia
+  calfechar: () => calFechar(),
   calver:  () => { CAL_UI.dia = ''; renderCalendario() },
   calir:   el => {                                     // vem do "próximo destaque" e do botão "Ver no calendário" das notícias
     const x = calTodos().find(v => v.e.id === el.dataset.id)
     if (!x) return
-    CAL_UI.tipo = 'todos'; CAL_UI.dia = ''
+    calFechar(); CAL_UI.tipo = 'todos'; CAL_UI.dia = ''
     if (x.prec !== 'ano') { CAL_UI.ano = x.y; CAL_UI.mes = x.prec === 'dia' ? +x.ini.slice(5, 7) : x.mes }
     renderCalendario(); showTab('calendario')
     calMostrar(x.e.id)
   },
   calnoticia: el => {                                  // do destaque para a notícia: abre a página da notícia (texto inteiro)
+    calFechar()
     showTab('noticia/' + ntSeguro(el.dataset.id))
   }
 })

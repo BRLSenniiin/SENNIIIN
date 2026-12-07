@@ -3,7 +3,9 @@
 const CV_PESSOA = '<svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="128" cy="96" r="48"/><path d="M32 224a96 96 0 0 1 192 0Z"/></svg>'
 function cvCuriosidades(d, sec = 'curiosidades') {
   const T = jt('cv'), l = d[sec] || []
-  return `${jCab(sec)}${l.length ? `${sec === 'curiosidades' ? jNota(T.intro_c) : ''}${sec === 'curiosidades' ? `<nav class="cv-indice" id="cv-indice" aria-label="${esc(T.indice)}"><p class="mono">${esc(T.indice)}</p><ol>${l.map((x, i) => `<li><button class="link" type="button" data-action="cvir" data-i="${i}">${esc(L(x.t || ''))}</button></li>`).join('')}</ol></nav>` : ''}<div class="cv-lista">${l.map((x, i) => `<article class="cv-card"${sec === 'curiosidades' ? ` id="cv-c-${i}"` : ''}>${x.img ? `<img class="cv-img" src="${esc(x.img)}" alt="${esc(L(x.alt || x.t || ''))}" loading="lazy" decoding="async" onerror="this.remove()">` : ''}<div class="cv-txt"><span class="cv-n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(L(x.t || ''))}</h3><p>${esc(L(x.d || ''))}</p>${sec === 'curiosidades' ? `<button class="cv-topo-ind" type="button" data-action="cvtopo" aria-label="${esc(T.ao_indice)}">↑ ${esc(T.ao_indice)}</button>` : ''}</div></article>`).join('')}</div>` : jVazio()}`
+  const indice = `<nav class="cv-indice" id="cv-indice" aria-label="${esc(T.indice)}"><p class="mono">${esc(T.indice)}</p><ol>${l.map((x, i) => `<li><button class="link" type="button" data-action="cvir" data-i="${i}">${esc(L(x.t || ''))}</button></li>`).join('')}</ol></nav>`
+  const cards = l.map((x, i) => `<details class="cv-card cv-exp" id="cv-c-${i}"><summary class="cv-sum"><span class="cv-n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(L(x.t || ''))}</h3><span class="cv-mais" aria-hidden="true"></span></summary><div class="cv-corpo">${x.img ? `<img class="cv-img" src="${esc(x.img)}" alt="${esc(L(x.alt || x.t || ''))}" loading="lazy" decoding="async" onerror="this.remove()">` : ''}<p>${esc(L(x.d || ''))}</p><button class="cv-topo-ind" type="button" data-action="cvtopo" aria-label="${esc(T.ao_indice)}">↑ ${esc(T.ao_indice)}</button></div></details>`).join('')
+  return `${jCab(sec)}${l.length ? `${jNota(T.intro_c)}${indice}<div class="cv-lista cv-lista-exp">${cards}</div>` : jVazio()}`
 }
 const cvNorm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f"]/g, '').replace(/\s+/g, ' ').trim()
 const cvTipo = t => ['jogo', 'filme', 'serie', 'anime', 'livro', 'outro'].includes(t.tipo) ? t.tipo : (t.tipo ? 'outro' : 'jogo')
@@ -332,7 +334,7 @@ function jogoConteudo(g, d, sec) {
     const ds = DICAS.filter(x => x.jogo === g.jogo)
     const di = JOGO_UI.sub ? ds.findIndex((x, k) => nvId(x, k) === JOGO_UI.sub) : -1
     if (di >= 0) return jDicaPagina(ds, di)
-    return `<div class="sec-head"><div class="jv-cab"><span class="jv-ico" aria-hidden="true">${icoSec('dicas')}</span><div><p class="kicker">${jt('s').dicas}</p><h2 class="h2">${jt('s').dicas}</h2></div></div>${ds.length ? `<button class="link" type="button" data-action="dicasjogo" data-jogo="${esc(g.jogo)}">${jt('ver_dicas')}</button>` : ''}</div>
+    return `<div class="sec-head"><div class="jv-cab"><span class="jv-ico" aria-hidden="true">${icoSec('dicas')}</span><div><p class="kicker">${jt('s').dicas}</p><h2 class="h2">${jt('s').dicas}</h2></div></div></div>
       ${ds.length ? `${jNota(jt('dicas_intro'))}<div class="jv-lista jv-nov-lista">${ds.map((x, k) => jCardDica(x, k)).join('')}</div>` : jVazio()}`
   }
   if (sec === 'mapas') {

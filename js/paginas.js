@@ -75,6 +75,8 @@ function cardDicaImg(d, i) {
   const foto = imgOficial ? `<img src="${esc(imgOficial)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''
   const g = d.jogo ? GUIAS.find(x => x.jogo === d.jogo) : null
   const letra = (d.jogo || L(cat.rot)).charAt(0)
+  const dsJogo = g ? DICAS.filter(x => x.jogo === g.jogo) : [], kDica = dsJogo.findIndex(x => x.id && x.id === dicaOficial(d).id)
+  const hrefDica = g && kDica >= 0 && String(g.href).startsWith('#jogo/') ? g.href + '/dicas/' + encodeURIComponent(dsJogo[kDica].id) : ''   // a dica dentro do guia do jogo
   return `
     <article class="dc" style="--c:${cat.cor};--h:${hueRapida(d)};--i:${i || 0}">
       <div class="dc-img">
@@ -86,7 +88,7 @@ function cardDicaImg(d, i) {
         ${d.jogo ? `<span class="dc-jogo mono">${esc(d.jogo)}</span>` : ''}
         <h3>${esc(L(d.titulo))}</h3>
         <p>${esc(L(d.texto))}</p>
-        ${g ? `<a class="dc-link" href="${esc(g.href)}">${esc(tx('dc_guia', g.jogo))}</a>` : ''}
+        ${hrefDica ? `<a class="dc-link" href="${esc(hrefDica)}">${esc(tx('dc_dica', g.jogo))}</a>` : g ? `<a class="dc-link" href="${esc(g.href)}">${esc(tx('dc_guia', g.jogo))}</a>` : ''}
       </div>
     </article>`
 }

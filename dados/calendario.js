@@ -16,6 +16,8 @@
 //                 'AAAA' ......... só o ano (ex.: '2027'). Aparece na seção "Sem data fechada", separada por ano.
 //   fim ........ (opcional) 'AAAA-MM-DD' do último dia, para evento que dura vários dias (só vale quando data é um dia certo).
 //   titulo ..... { pt, en }. texto ...... { pt, en } (uma ou duas frases, sem HTML).
+//   img ........ (opcional) imagem do acontecimento, ex.: 'imagens/calendario/gta-vi.webp'. Ela ocupa o bloco do dia (várias no mesmo dia viram fatias),
+//                abre no card ao clicar no dia e aparece no "Neste mês". Sem img, o bloco usa a cor do tipo com a inicial do título.
 //   jogo ....... (opcional) nome do jogo, em texto simples. plataformas ... (opcional) texto simples, ex.: 'PS5 · Xbox Series X|S'.
 //   conf ....... (opcional) true = data CONFIRMADA; sem esse campo (ou false) o destaque aparece como "Previsão".
 //   noticia .... (opcional) o id de uma notícia geral de dados/noticias.js. Liga os dois: o destaque ganha o botão "Ler a notícia →"
@@ -50,7 +52,7 @@ Object.assign(TXT.pt, {
   cal_conf: 'Confirmado', cal_prev: 'Previsão', cal_passou: 'Já passou',
   cal_ler: 'Ler a notícia →', cal_em_dias: n => n === 0 ? 'é hoje' : n === 1 ? 'amanhã' : `em ${n} dias`,
   cal_count: n => `${n} destaque${n === 1 ? '' : 's'}`,
-  cal_ate: d => `até ${d}`, cal_ver_cal: 'Ver no calendário →'
+  cal_ate: d => `até ${d}`, cal_ver_cal: 'Ver no calendário →', cal_fechar: 'Fechar'
 })
 Object.assign(TXT.en, {
   cal_k: 'what\'s coming', cal_h: 'Calendar',
@@ -64,5 +66,5 @@ Object.assign(TXT.en, {
   cal_conf: 'Confirmed', cal_prev: 'Expected', cal_passou: 'Already happened',
   cal_ler: 'Read the news →', cal_em_dias: n => n === 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`,
   cal_count: n => `${n} highlight${n === 1 ? '' : 's'}`,
-  cal_ate: d => `until ${d}`, cal_ver_cal: 'See on the calendar →'
+  cal_ate: d => `until ${d}`, cal_ver_cal: 'See on the calendar →', cal_fechar: 'Close'
 })

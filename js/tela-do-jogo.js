@@ -24,6 +24,7 @@ const jRot = sec => { const o = ((JOGOS[JOGO_UI.id] || {}).rotulos || {})[sec]; 
    Quem manda é o JOGOS[id].descoberto, valor de 0 a 100 que você escreve à mão conforme vai preenchendo a aba.
    Aba sem número ali usa o automático: 0% se estiver vazia, 5% se já tiver conteúdo. Jogo sem 'descoberto' não mostra nada. */
 const JPCT_FORA = ['visao', 'novidades', 'dicas', 'modos']
+JGRUPOS[0].secs.forEach(k => { if (!JPCT_FORA.includes(k)) JPCT_FORA.push(k) })   // tudo que fica no grupo "O jogo" (o primeiro) nunca mostra porcentagem
 function jPct(id, sec) {
   const d = JOGOS[id] || {}
   if (!d.descoberto || JPCT_FORA.includes(sec)) return null

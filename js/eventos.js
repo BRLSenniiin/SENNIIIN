@@ -25,7 +25,7 @@ const ACOES = {
     f.scrollBy({ left: (+el.dataset.d) * f.clientWidth * .9, behavior: 'smooth' })
   },
   jnovh:  el => { const h = document.getElementById('jv-nh-' + el.dataset.h); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }) },
-  cvir:   el => { const c = document.getElementById('cv-c-' + el.dataset.i); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }) },   // Curiosidades: índice da base leva ao card
+  cvir:   el => { const c = document.getElementById('cv-c-' + el.dataset.i); if (c) { c.open = true; c.scrollIntoView({ behavior: 'smooth', block: 'start' }) } },   // Curiosidades: índice da base leva ao card
   cvtopo: el => { const n = document.getElementById('cv-indice'); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'start' }) },   // Curiosidades: seta do card volta ao índice
   ref:    el => jRefAbrir(el),
   ttipo:  el => { TROF_UI.tipo = el.dataset.v; trofAtualizar() },                         // Troféus: filtro por tipo
