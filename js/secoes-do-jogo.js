@@ -293,12 +293,31 @@ function jRelacao(d, sec) {
   }
   return `${jCab(sec)}<div class="rl-lista">${l.map(card).join('')}</div>`
 }
+/* Inspirações: cada item vira um cartão — imagem(ns) PNG à esquerda, um fio único e o texto à direita (no celular a imagem sobe e o fio fica na vertical).
+   d.inspiracoes: [ { nome: { pt, en }, tipo: { pt, en } (Filme, Jogo, Pessoa...), imgs: [ 'imagens/x.png' ou { src, leg: { pt, en } }, ... ] (vazio = moldura vazia; 2 ou mais = galeria com setas),
+     d: { pt, en } (texto; linha em branco = novo parágrafo), pontos: [ { pt, en }, ... ] (opcional), fonte: 'Nome do local' (só o nome, sem link),
+     conf: 'dev' | 'apontada' (opcional: confirmada pelos desenvolvedores / semelhança apontada) } ]
+   Se nenhum item tiver nome, a aba segue como texto corrido (blocos h, p, ul...). Notas: d.notas.inspiracoes (opcional). */
+Object.assign(JT.pt, { ins: { conf_dev: 'Confirmada pelos desenvolvedores', conf_ap: 'Semelhança apontada', fonte: 'Fonte:' } })
+Object.assign(JT.en, { ins: { conf_dev: 'Confirmed by the developers', conf_ap: 'Similarity pointed out', fonte: 'Source:' } })
+function jInspiracoes(d, sec) {
+  const T = jt('ins')
+  const card = x => {
+    const nome = L(x.nome || ''), imgs = (x.imgs || []).length ? x.imgs : ['']
+    const ps = L(x.d || '').split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('')
+    const pts = (x.pontos || []).length ? `<ul class="ins-pontos">${x.pontos.map(p => `<li>${esc(L(p))}</li>`).join('')}</ul>` : ''
+    const conf = x.conf === 'dev' || x.conf === 'apontada' ? `<span class="mono ins-conf ${x.conf}">${esc(x.conf === 'dev' ? T.conf_dev : T.conf_ap)}</span>` : ''
+    return `<article class="ins-card"><div class="ins-img">${bsGif(imgs, nome)}<span class="ins-fio" aria-hidden="true"></span></div><div class="ins-txt"><div class="ins-meta">${x.tipo ? `<span class="mono ins-tipo">${esc(L(x.tipo))}</span>` : ''}${conf}</div><h3>${esc(nome)}</h3>${ps}${pts}${x.fonte ? `<p class="mono ins-fonte">${esc(T.fonte)} ${esc(L(x.fonte))}</p>` : ''}</div></article>`
+  }
+  return `${jCab(sec)}${d.notas && d.notas[sec] ? jNota(L(d.notas[sec])) : ''}<div class="ins-lista">${d[sec].map(card).join('')}</div>`
+}
 function jogoConteudo(g, d, sec) {
   if (sec === 'veiculos' && (d[sec] || []).length) return jTransportes(d, sec)
   if (IT_GEN.includes(sec) && !PARTES_SECS.includes(sec) && (d[sec] || []).length) return `${jCab(sec)}${sec === 'objetos' ? jNota(jt('fonte_wiki')) : (d.notas && d.notas[sec]) ? jNota(L(d.notas[sec])) : ''}${itPagina(d, sec)}`
   if (sec === 'negocios' && (d[sec] || []).some(x => x.nome)) return jNegocios(d, sec)
   if ((sec === 'atributos' || sec === 'habilidades') && (d[sec] || []).some(x => x.nome)) return jAtributos(d, sec)   // Habilidades (Abiotic Factor) usa o mesmo sistema de Atributos e progressão
   if (sec === 'personalizacao' && (d[sec] || []).some(x => x.pontos)) return jPersonaliza(d, sec)
+  if (sec === 'inspiracoes' && (d[sec] || []).some(x => x.nome)) return jInspiracoes(d, sec)   // cartões imagem + fio + texto (veja jInspiracoes)
   if (TXT_SECS.includes(sec)) return `${jCab(sec)}${(d[sec] || []).length ? jArtigo(d, sec) : jVazio()}`
   if (sec === 'organizacoes') return jOrgs(d, sec)
   if (sec === 'servicos') return jServicos(d, sec)
