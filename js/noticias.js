@@ -77,6 +77,50 @@ function ntCardGrande(n, i) {
   </article>`
 }
 
+/* BASE DA PÁGINA: a notícia mais recente em destaque (bloco grande) + as 3 seguintes ao lado. Veja NT_RECENTES em dados/noticias.js. */
+function ntCardDestaque(n) {
+  return `<a class="nt-dest" href="${esc(n.href)}">
+    <span class="nt-dest-img">${imagemNv({ img: n.img, imgAlt: n.imgAlt })}</span>
+    <span class="nt-dest-corpo">
+      <span class="nv-top"><span class="pill hot">${esc(tx('nt_dest'))}</span><span class="pill">${esc(ntCat(n))}</span><span class="mono">${esc(quando(n.data))}</span></span>
+      <b class="nt-dest-t">${esc(n.titulo)}</b>
+      <span class="nt-dest-txt">${esc(n.resumo)}</span>
+      <span class="nv-go" aria-hidden="true">→</span>
+    </span>
+  </a>`
+}
+function ntCardLateral(n, i) {
+  return `<a class="nt-lat" style="--i:${i}" href="${esc(n.href)}">
+    <span class="nv-top"><span class="pill">${esc(ntCat(n))}</span><span class="mono">${esc(quando(n.data))}</span></span>
+    <b class="nt-lat-t">${esc(n.titulo)}</b>
+    <span class="nv-go" aria-hidden="true">→</span>
+  </a>`
+}
+function ntBase(rec) {
+  const lat = rec.slice(1)
+  return ntCardDestaque(rec[0]) + (lat.length ? `<div class="nt-laterais">${lat.map((n, i) => ntCardLateral(n, i + 1)).join('')}</div>` : '')
+}
+
+/* Carrossel "Mais notícias": setas só aparecem quando há o que rolar (mesmo jeito do carrossel de Dicas). */
+let ntRailPronto = false
+function ntRailAtualiza() {
+  const r = $('nt-carrossel'), ctl = $('nt-car-ctl')
+  if (!r || !ctl) return
+  ctl.hidden = !(r.scrollWidth - r.clientWidth > 4)
+  const [ant, prox] = ctl.querySelectorAll('.rail-btn')
+  ant.disabled = r.scrollLeft <= 4
+  prox.disabled = r.scrollLeft >= r.scrollWidth - r.clientWidth - 4
+}
+function ntRailIniciar() {
+  if (ntRailPronto) return
+  const r = $('nt-carrossel')
+  if (!r) return
+  ntRailPronto = true
+  r.addEventListener('scroll', ntRailAtualiza, { passive: true })
+  if ('ResizeObserver' in window) new ResizeObserver(ntRailAtualiza).observe(r)
+  window.addEventListener('resize', ntRailAtualiza)
+}
+
 /* PÁGINA DA NOTÍCIA (#noticia/<id>): o texto inteiro, a fonte (se houver), o link para o Calendário (se houver) e "continue lendo". */
 function ntArtigo(n, todas) {
   const paragrafos = String(n.texto).split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('')
@@ -108,7 +152,12 @@ function renderNoticias() {
   const recentes = todas.slice(0, NT_RECENTES)
 
   $('nt-recentes').parentNode.hidden = !recentes.length
-  $('nt-recentes').innerHTML = recentes.map(ntCardRecente).join('')
+  $('nt-recentes').innerHTML = recentes.length ? ntBase(recentes) : ''
+  const carrossel = todas.slice(NT_RECENTES, NT_RECENTES + NT_CARROSSEL)
+  $('nt-car-bloco').hidden = !carrossel.length
+  $('nt-carrossel').innerHTML = carrossel.map(ntCardRecente).join('')
+  ntRailIniciar()
+  ntRailAtualiza()
 
   $('nt-cats').hidden = presentes.length < 2
   $('nt-cats').innerHTML = ['todas'].concat(presentes).map(c =>

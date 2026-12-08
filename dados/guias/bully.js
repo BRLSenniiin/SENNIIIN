@@ -494,6 +494,36 @@ JOGOS['bully'] = {
     { t: 'School\'s Out', por: 'Shawn Lee' },
     { t: 'Welcome To Bullworth', por: 'Shawn Lee', d: { pt: 'Inspirada em "Suspiria", o tema do filme de terror italiano de Dario Argento (1977). Shawn Lee confirmou a inspiração em 24 de setembro de 2022.', en: 'Inspired by "Suspiria", the theme of Dario Argento\'s 1977 Italian horror film. Shawn Lee confirmed the inspiration on September 24, 2022.' } }
   ],
+  segredos: [   // EXEMPLO de estrutura (mesmo sistema de partes do GTA VI e do Silent Hill 2): cada item vira um card; clicando, abre a página com o corpo. Troque o texto "Exemplo" pelo real
+    { id: 'segredo-exemplo', setor: 'Exemplo', img: '',
+      t: { pt: 'Exemplo: nome do segredo', en: 'Example: secret name' },
+      d: { pt: 'Exemplo: resumo curto do segredo, que aparece no card.', en: 'Example: short summary of the secret, shown on the card.' },
+      legCapa: { pt: '', en: '' },
+      corpo: [
+        { destaque: { pt: 'Exemplo: aviso importante sobre o segredo (perdível, spoiler, condição para aparecer).', en: 'Example: important notice about the secret (missable, spoiler, condition to appear).' } },
+        { h: { pt: 'Exemplo: o que é', en: 'Example: what it is' } },
+        { p: { pt: 'Exemplo: texto corrido explicando o segredo.', en: 'Example: running text explaining the secret.' } },
+        { h: { pt: 'Exemplo: onde encontrar', en: 'Example: where to find it' } },
+        { ul: [ { pt: 'Exemplo: primeiro passo ou local.', en: 'Example: first step or place.' }, { pt: 'Exemplo: segundo passo ou local.', en: 'Example: second step or place.' } ] },
+        { ir: 'teorias', t: { pt: 'Ver Teorias →', en: 'See Theories →' } }
+      ] }
+  ],
+  teorias: [   // EXEMPLO de estrutura: texto corrido em blocos { destaque, h, p, ul, ir }. Troque o texto "Exemplo" pelo real
+    { destaque: { pt: '<strong>Teorias não são fatos.</strong> São explicações possíveis para o que o jogo deixa em aberto.', en: '<strong>Theories are not facts.</strong> They are possible explanations for what the game leaves open.' } },
+    { h: { pt: 'Exemplo: nome da teoria', en: 'Example: theory name' } },
+    { p: { pt: 'Exemplo: o que a teoria diz e em que ela se apoia.', en: 'Example: what the theory says and what it rests on.' } },
+    { ul: [ { pt: 'Exemplo: um ponto a favor.', en: 'Example: a point in favor.' }, { pt: 'Exemplo: um ponto contra ou o que o jogo não confirma.', en: 'Example: a point against, or what the game does not confirm.' } ] },
+    { ir: 'segredos', t: { pt: 'Ver Segredos →', en: 'See Secrets →' } }
+  ],
+  inspiracoes: [   // EXEMPLO de estrutura: cartão com imagem(ns) à esquerda, fio, e texto à direita. imgs vazio = moldura vazia; conf: 'dev' ou 'apontada'; fonte = só o NOME do local, sem link
+    { nome: { pt: 'Exemplo: nome da inspiração', en: 'Example: inspiration name' },
+      tipo: { pt: 'Filme', en: 'Film' },
+      conf: 'apontada',
+      imgs: [],
+      d: { pt: 'Exemplo: primeiro parágrafo, o que o jogo tem em comum com essa inspiração.\n\nExemplo: segundo parágrafo (linha em branco separa os parágrafos).', en: 'Example: first paragraph, what the game has in common with this inspiration.\n\nExample: second paragraph (a blank line separates paragraphs).' },
+      pontos: [ { pt: 'Exemplo: primeira semelhança.', en: 'Example: first similarity.' }, { pt: 'Exemplo: segunda semelhança.', en: 'Example: second similarity.' } ],
+      fonte: 'Exemplo: nome da fonte' }
+  ],
   detalhes: [],
   curiosidades: [
     { t: { pt: 'As experiências escolares de Dan Houser influenciaram Bully', en: 'Dan Houser\'s school experiences influenced Bully' }, d: { pt: 'Durante sua juventude, Dan Houser também passou pela experiência escolar, em um ambiente no qual existiam diferentes grupos de estudantes, cada um com seus próprios estilos, comportamentos e características. Em uma entrevista, Andrew Wood, artista de ambientes que trabalhou no jogo, comentou que parte das ideias da história veio de lembranças da infância de Houser, mas também de experiências compartilhadas por outros integrantes da equipe. Essas recordações envolviam grupos sociais, estereótipos e situações comuns do ambiente escolar, que ajudaram a dar forma à identidade de Bullworth.', en: 'In his youth, Dan Houser also went through school, in an environment with different groups of students, each with its own styles, behaviors and traits. In an interview, Andrew Wood, an environment artist who worked on the game, said part of the story\'s ideas came from Houser\'s childhood memories, but also from experiences shared by other team members. Those memories involved social groups, stereotypes and situations common to school life, which helped shape the identity of Bullworth.' } },
@@ -857,7 +887,7 @@ JOGOS['bully'] = {
             { t: 'SOCOM: Tactical Strike', tipo: 'jogo', papel: { pt: 'Designer de jogo (Slant Six / Sony)', en: 'Game Designer (Slant Six / Sony)' } }
           ] },
       ],
-  secoesExtra: ['atividades', 'missoes', 'organizacoes', 'servicos', 'catveiculos', 'veiculos', 'personalizacao', 'vestimentas', 'inspiracoes'],   // abas opcionais ligadas neste jogo
+  secoesExtra: ['atividades', 'segredos', 'missoes', 'organizacoes', 'servicos', 'catveiculos', 'veiculos', 'personalizacao', 'vestimentas', 'inspiracoes', 'teorias'],   // abas opcionais ligadas neste jogo
   mapaInterativo: 'mapa-bully.html',   // a aba Mapas mostra o mapa interativo desta página (a lista 'mapas' só aparece se você apagar esta linha)
   rotulos: { atividades: { pt: 'Aulas', en: 'Classes' }, organizacoes: { pt: 'Grupos', en: 'Groups' }, servicos: { pt: 'Estabelecimentos', en: 'Establishments' }, veiculos: { pt: 'Transporte', en: 'Transport' }, catveiculos: { pt: 'Veículos', en: 'Vehicles' } },
   ocultas: ['bestiario', 'perdiveis', 'dlcs', 'armaduras'],   // abas escondidas do menu

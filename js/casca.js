@@ -149,7 +149,17 @@ document.body.insertAdjacentHTML('afterbegin', `<header class="nav">
         <div class="sec-head">
           <div><p class="kicker" data-i18n="nt_rec_k">acabou de sair</p><h2 class="h2" id="nt-rec-t" data-i18n="nt_rec_h">Notícias recentes</h2></div>
         </div>
-        <div class="nv-lista" id="nt-recentes"></div>
+        <div class="nt-base" id="nt-recentes"></div>
+        <div class="nt-car" id="nt-car-bloco" hidden>
+          <div class="nt-car-cab">
+            <h3 class="nt-car-h" data-i18n="nt_car_h">Mais notícias</h3>
+            <div class="rail-ctl" id="nt-car-ctl" hidden>
+              <button class="rail-btn" type="button" data-action="rail" data-alvo="nt-carrossel" data-dir="-1" data-i18n-aria="nt_ant" aria-label="Notícias anteriores">←</button>
+              <button class="rail-btn" type="button" data-action="rail" data-alvo="nt-carrossel" data-dir="1" data-i18n-aria="nt_prox" aria-label="Próximas notícias">→</button>
+            </div>
+          </div>
+          <div class="nt-carrossel" id="nt-carrossel" role="region" tabindex="0" data-i18n-aria="nt_car_aria" aria-label="Mais notícias, role para o lado"></div>
+        </div>
       </section>
 
       <section class="nt-sec" aria-labelledby="nt-lista-t">

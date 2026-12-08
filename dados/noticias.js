@@ -38,10 +38,12 @@ const CATEGORIAS_NT = {
 }
 const NT_RECENTES = 4   // quantos cards entram na faixa "Notícias recentes" (a de cima); 4 fecha uma linha no computador, igual à faixa do Início
 const NT_LOTE = 6       // quantos cards grandes aparecem por vez (o botão "Mostrar mais" libera o próximo lote)
+const NT_CARROSSEL = 8  // quantas notícias entram no carrossel "Mais notícias" (as que vêm depois do destaque e dos 3 laterais)
 
 // Textos da interface da aba (pt e en), somados ao dicionário de dados/textos.js
 Object.assign(TXT.pt, {
   nt_rec_k: 'acabou de sair', nt_rec_h: 'Notícias recentes',
+  nt_dest: 'Em destaque', nt_car_h: 'Mais notícias', nt_ant: 'Notícias anteriores', nt_prox: 'Próximas notícias', nt_car_aria: 'Mais notícias, role para o lado',
   nt_k: 'em detalhe', nt_h: 'Todas as notícias',
   nt_todas: 'Todas', nt_ler_guia: 'Ler no guia →', nt_ler_fonte: 'Ler na fonte ↗', nt_fonte: 'Fonte',
   nt_mais: 'Mostrar mais', nt_vazio: 'Ainda não há notícias por aqui.',
@@ -50,6 +52,7 @@ Object.assign(TXT.pt, {
 })
 Object.assign(TXT.en, {
   nt_rec_k: 'just out', nt_rec_h: 'Latest news',
+  nt_dest: 'Featured', nt_car_h: 'More news', nt_ant: 'Previous news', nt_prox: 'Next news', nt_car_aria: 'More news, scroll sideways',
   nt_k: 'in detail', nt_h: 'All news',
   nt_todas: 'All', nt_ler_guia: 'Read in the guide →', nt_ler_fonte: 'Read at the source ↗', nt_fonte: 'Source',
   nt_mais: 'Show more', nt_vazio: 'No news here yet.',
