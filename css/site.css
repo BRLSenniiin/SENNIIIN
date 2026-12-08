@@ -2214,3 +2214,34 @@
   .nt-art-texto p:first-child { color: var(--text); font-size: 1.18rem; font-weight: 500; }
   .nt-art-pe { display: flex; align-items: center; gap: .8rem 1.4rem; flex-wrap: wrap; margin-top: 1.8rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
   .nt-art-mais { margin-top: clamp(32px, 6vw, 56px); padding-top: 1.4rem; border-top: 1px solid var(--line); }
+
+/* ── TEORIAS: catálogo de dossiês (cards com imagem, registro, categoria e indicadores; só acrescenta) ── */
+.teo-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 1.1rem; }
+.teo-card { display: flex; flex-direction: column; width: 100%; padding: 0; overflow: hidden; text-align: left; font: inherit; color: inherit; cursor: pointer; transition: transform .2s, border-color .2s; }
+.teo-card:hover { transform: translateY(-2px); border-color: var(--line2); }
+.teo-card:hover .jv-nov-go { transform: translateX(3px); }
+.teo-img { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; overflow: hidden; color: var(--mute); background: radial-gradient(120% 100% at 100% 0%, hsl(var(--h, 20) 85% 55% / .4), transparent 60%), linear-gradient(155deg, hsl(var(--h, 20) 35% 17%), hsl(var(--h, 20) 25% 8%)); }
+.teo-img > svg { width: 44px; height: 44px; opacity: .45; }
+.teo-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.teo-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45), transparent 38%, transparent 62%, rgba(0,0,0,.35)); pointer-events: none; }
+.teo-reg, .teo-cat { position: absolute; z-index: 1; padding: .28rem .55rem; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; border-radius: 6px; }
+.teo-reg { top: .7rem; left: .7rem; color: var(--text); background: rgba(18, 17, 16, .78); border: 1px dashed var(--line2); }
+.teo-cat { top: .7rem; right: .7rem; color: var(--butter); background: var(--butter-d); border: 1px solid rgba(242, 197, 92, .35); }
+.teo-corpo { display: flex; flex-direction: column; gap: .55rem; padding: 1.1rem 1.2rem 1.2rem; flex: 1; }
+.teo-corpo h3 { font: 700 1.25rem/1.2 var(--f-display); color: var(--text); }
+.teo-corpo p { color: var(--dim); font-size: .94rem; line-height: 1.55; }
+.teo-ind { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; margin-top: auto; padding: .8rem 0 0; border-top: 1px dashed var(--line2); list-style: none; color: var(--mute); font-size: .66rem; letter-spacing: .04em; text-transform: uppercase; }
+.teo-ind li { display: grid; grid-template-columns: auto 1fr; grid-template-areas: 'i n' 'r r'; align-items: center; column-gap: .35rem; row-gap: .1rem; min-width: 0; }
+.teo-ind .teo-ico { grid-area: i; }
+.teo-ind b { grid-area: n; color: var(--text); font: 700 1.15rem/1 var(--f-display); letter-spacing: 0; }
+.teo-ind span { grid-area: r; line-height: 1.25; }
+.teo-ico { width: 14px; height: 14px; color: var(--ember); flex: none; }
+.teo-corpo .jv-nov-go { margin-top: .2rem; }
+.teo-pag .teo-ficha { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: .9rem; }
+.teo-pag .teo-reg, .teo-pag .teo-cat { position: static; }
+.teo-pag .teo-ind { margin: 0 0 1.1rem; padding: .7rem 0; border-top: 1px dashed var(--line2); border-bottom: 1px dashed var(--line2); }
+.teo-env { max-width: 46rem; margin-top: 1.4rem; }
+.teo-env .mono { color: var(--ember); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
+.teo-env ul { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; list-style: none; padding: 0; }
+.teo-env li { padding: .35rem .75rem; font-size: .88rem; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 999px; }
+.teo-fonte { margin-top: 1.6rem; color: var(--mute); font-size: .78rem; }

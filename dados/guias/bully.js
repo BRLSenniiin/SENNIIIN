@@ -508,12 +508,22 @@ JOGOS['bully'] = {
         { ir: 'teorias', t: { pt: 'Ver Teorias →', en: 'See Theories →' } }
       ] }
   ],
-  teorias: [   // EXEMPLO de estrutura: texto corrido em blocos { destaque, h, p, ul, ir }. Troque o texto "Exemplo" pelo real
-    { destaque: { pt: '<strong>Teorias não são fatos.</strong> São explicações possíveis para o que o jogo deixa em aberto.', en: '<strong>Theories are not facts.</strong> They are possible explanations for what the game leaves open.' } },
-    { h: { pt: 'Exemplo: nome da teoria', en: 'Example: theory name' } },
-    { p: { pt: 'Exemplo: o que a teoria diz e em que ela se apoia.', en: 'Example: what the theory says and what it rests on.' } },
-    { ul: [ { pt: 'Exemplo: um ponto a favor.', en: 'Example: a point in favor.' }, { pt: 'Exemplo: um ponto contra ou o que o jogo não confirma.', en: 'Example: a point against, or what the game does not confirm.' } ] },
-    { ir: 'segredos', t: { pt: 'Ver Segredos →', en: 'See Secrets →' } }
+  teorias: [   // EXEMPLO de dossiê (UM): cada teoria vira um card com imagem, categoria, registro e indicadores; clicando, abre a página. Troque o texto "Exemplo" pelo real
+    { id: 'teoria-exemplo', cat: { pt: 'Mistério', en: 'Mystery' }, reg: 'TEO-001', img: '',
+      t: { pt: 'Exemplo: nome da teoria', en: 'Example: theory name' },
+      d: { pt: 'Exemplo: resumo curto da teoria, que aparece no card.', en: 'Example: short summary of the theory, shown on the card.' },
+      legCapa: { pt: '', en: '' },
+      personagens: [ { pt: 'Exemplo: personagem', en: 'Example: character' } ],   // quantos nomes, quantos personagens no indicador
+      fonte: 'Exemplo: nome da fonte',     // só o NOME do local, sem link
+      corpo: [   // o tempo de leitura é calculado do texto; cada bloco { img: 'imagens/x.jpg' } preenchido conta como uma evidência (ou escreva evidencias: 3 acima)
+        { destaque: { pt: '<strong>Teorias não são fatos.</strong> São explicações possíveis para o que o jogo deixa em aberto.', en: '<strong>Theories are not facts.</strong> They are possible explanations for what the game leaves open.' } },
+        { h: { pt: 'Exemplo: o que a teoria diz', en: 'Example: what the theory says' } },
+        { p: { pt: 'Exemplo: o que a teoria diz e em que ela se apoia.', en: 'Example: what the theory says and what it rests on.' } },
+        { img: '', leg: { pt: 'Exemplo: legenda da evidência', en: 'Example: evidence caption' } },
+        { h: { pt: 'Exemplo: pontos a favor e contra', en: 'Example: points for and against' } },
+        { ul: [ { pt: 'Exemplo: um ponto a favor.', en: 'Example: a point in favor.' }, { pt: 'Exemplo: um ponto contra ou o que o jogo não confirma.', en: 'Example: a point against, or what the game does not confirm.' } ] },
+        { ir: 'segredos', t: { pt: 'Ver Segredos →', en: 'See Secrets →' } }
+      ] }
   ],
   inspiracoes: [   // EXEMPLO de estrutura: cartão com imagem(ns) à esquerda, fio, e texto à direita. imgs vazio = moldura vazia; conf: 'dev' ou 'apontada'; fonte = só o NOME do local, sem link
     { nome: { pt: 'Exemplo: nome da inspiração', en: 'Example: inspiration name' },

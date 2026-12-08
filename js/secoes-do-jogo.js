@@ -311,6 +311,59 @@ function jInspiracoes(d, sec) {
   }
   return `${jCab(sec)}${d.notas && d.notas[sec] ? jNota(L(d.notas[sec])) : ''}<div class="ins-lista">${d[sec].map(card).join('')}</div>`
 }
+/* TEORIAS: catálogo de DOSSIÊS. Cada teoria vira um card com imagem de destaque, categoria, número de registro, título, descrição e indicadores
+   (evidências, tempo de leitura, personagens). Clicar abre a página da teoria (#jogo/ID/teorias/ID-DA-TEORIA).
+   Campos de JOGOS[id].teorias: [ { id, cat: { pt, en } (ex.: Mistério, Personagens, Narrativa), reg: 'TEO-001' (opcional: senão vale a posição),
+   t: { pt, en }, d: { pt, en }, img: 'imagens/x.jpg', legCapa: { pt, en }, personagens: [ 'Nome', ... ], evidencias: número (opcional: senão conta as imagens do corpo),
+   corpo: [ blocos { h, p, ul, destaque, img... } ], fonte: 'só o NOME do local' } ]. O tempo de leitura é calculado do texto.
+   Teoria em texto corrido (blocos h, p, ul direto na lista, sem t) continua funcionando como antes. */
+Object.assign(JT.pt, { teo: { reg: 'Registro', env: 'Personagens envolvidos', abrir: 'Abrir dossiê →', nesta: 'Neste dossiê', ant: '← dossiê anterior', prox: 'próximo dossiê →', fonte: 'Fonte:',
+  evid: n => n === 1 ? 'evidência' : 'evidências', pers: n => n === 1 ? 'personagem' : 'personagens', min: () => 'min de leitura' } })
+Object.assign(JT.en, { teo: { reg: 'File', env: 'Characters involved', abrir: 'Open dossier →', nesta: 'In this dossier', ant: '← previous dossier', prox: 'next dossier →', fonte: 'Source:',
+  evid: n => n === 1 ? 'evidence' : 'evidence', pers: n => n === 1 ? 'character' : 'characters', min: () => 'min read' } })
+const TEO_ICO = { evid: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 16-5-5-8 8"/>', tempo: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', pers: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>' }
+const teoIco = k => `<svg class="teo-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TEO_ICO[k]}</svg>`
+function teoDados(x, i) {
+  const corpo = x.corpo || []
+  const evid = typeof x.evidencias === 'number' ? x.evidencias : corpo.filter(k => 'img' in k && k.img).length
+  const txt = [L(x.d)].concat(corpo.map(k => k.p ? L(k.p) : k.destaque ? L(k.destaque) : k.ul ? k.ul.map(L).join(' ') : '')).join(' ')
+  const min = Math.max(1, Math.round(txt.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length / 200))
+  return { corpo, evid, min, pers: (x.personagens || []).length, reg: x.reg || 'TEO-' + String(i + 1).padStart(3, '0') }
+}
+const teoInd = m => { const T = jt('teo'); const li = (k, n, r) => `<li>${teoIco(k)}<b>${n}</b><span>${r}</span></li>`; return `<ul class="teo-ind mono">${li('evid', m.evid, T.evid(m.evid))}${li('tempo', m.min, T.min())}${li('pers', m.pers, T.pers(m.pers))}</ul>` }
+function jCardTeo(x, i) {
+  const m = teoDados(x, i), T = jt('teo')
+  const foto = x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''
+  return `<button class="jv-card teo-card" type="button" data-action="jpar" data-sec="teorias" data-pid="${esc(nvId(x, i))}">
+    <span class="teo-img" aria-hidden="true">${ICONE_IMG}${foto}<span class="teo-reg mono">${esc(m.reg)}</span>${x.cat ? `<span class="teo-cat mono">${esc(L(x.cat))}</span>` : ''}</span>
+    <span class="teo-corpo"><h3>${esc(L(x.t))}</h3><p>${esc(L(x.d))}</p>${teoInd(m)}<span class="jv-nov-go" aria-hidden="true">${T.abrir}</span></span></button>`
+}
+function jTeoPagina(lista, i) {
+  const x = lista[i], m = teoDados(x, i), T = jt('teo')
+  let n = 0
+  const idx = m.corpo.filter(k => k.h)
+  const html = m.corpo.map(k => k.h ? `<h2 class="jv-art-h" id="jv-nh-${n++}">${esc(L(k.h))}</h2>` : jBloco(k)).join('')
+  const viz = (k, rot) => k < 0 || k >= lista.length ? '' :
+    `<button class="jv-nov-viz-b" type="button" data-action="jpar" data-sec="teorias" data-pid="${esc(nvId(lista[k], k))}"><span class="mono">${rot}</span><b>${esc(L(lista[k].t))}</b><span class="mono">${esc(teoDados(lista[k], k).reg)}</span></button>`
+  return `<div class="jv-nov-pag teo-pag">
+    <button class="link jv-nov-volta" type="button" data-action="jsec" data-sec="teorias">← ${esc(jRot('teorias'))}</button>
+    <div class="jv-nov-capa">${jBloco({ img: x.img || '', razao: '21 / 9', alt: x.t, leg: x.legCapa })}</div>
+    <div class="teo-ficha"><span class="teo-reg mono">${T.reg} ${esc(m.reg)}</span>${x.cat ? `<span class="teo-cat mono">${esc(L(x.cat))}</span>` : ''}</div>
+    <h1 class="h1 jv-nov-h1">${esc(L(x.t))}</h1>
+    ${teoInd(m)}
+    <p class="jv-nov-lead">${esc(L(x.d))}</p>
+    ${m.pers ? `<div class="teo-env"><p class="mono">${T.env}</p><ul>${x.personagens.map(p => `<li>${esc(L(p))}</li>`).join('')}</ul></div>` : ''}
+    ${idx.length > 1 ? `<nav class="jv-nov-idx" aria-label="${T.nesta}"><p class="mono">${T.nesta}</p><ol>${idx.map((k, j) => `<li><button class="link" type="button" data-action="jnovh" data-h="${j}">${esc(L(k.h))}</button></li>`).join('')}</ol></nav>` : ''}
+    ${m.corpo.length ? `<article class="jv-art">${html}<svg class="jv-ref-svg" aria-hidden="true"><path pathLength="1" d="" /><circle r="3.5" cx="-99" cy="-99"/><circle r="4" cx="-99" cy="-99"/></svg></article>` : ''}
+    ${x.fonte ? `<p class="mono teo-fonte">${T.fonte} ${esc(x.fonte)}</p>` : ''}
+    <nav class="jv-nov-viz">${viz(i - 1, T.ant)}${viz(i + 1, T.prox)}</nav>
+  </div>`
+}
+function jTeorias(d, sec) {
+  const l = d[sec], pi = JOGO_UI.sub ? l.findIndex((x, k) => nvId(x, k) === JOGO_UI.sub) : -1
+  if (pi >= 0) return jTeoPagina(l, pi)
+  return `${jCab(sec)}${d.notas && d.notas[sec] ? jNota(L(d.notas[sec])) : ''}<div class="teo-lista">${l.map(jCardTeo).join('')}</div>`
+}
 function jogoConteudo(g, d, sec) {
   if (sec === 'veiculos' && (d[sec] || []).length) return jTransportes(d, sec)
   if (IT_GEN.includes(sec) && !PARTES_SECS.includes(sec) && (d[sec] || []).length) return `${jCab(sec)}${sec === 'objetos' ? jNota(jt('fonte_wiki')) : (d.notas && d.notas[sec]) ? jNota(L(d.notas[sec])) : ''}${itPagina(d, sec)}`
@@ -318,6 +371,7 @@ function jogoConteudo(g, d, sec) {
   if ((sec === 'atributos' || sec === 'habilidades') && (d[sec] || []).some(x => x.nome)) return jAtributos(d, sec)   // Habilidades (Abiotic Factor) usa o mesmo sistema de Atributos e progressão
   if (sec === 'personalizacao' && (d[sec] || []).some(x => x.pontos)) return jPersonaliza(d, sec)
   if (sec === 'inspiracoes' && (d[sec] || []).some(x => x.nome)) return jInspiracoes(d, sec)   // cartões imagem + fio + texto (veja jInspiracoes)
+  if (sec === 'teorias' && (d[sec] || []).some(x => x.t && !x.ir)) return jTeorias(d, sec)   // teorias no formato de dossiê (cards); em blocos de texto corrido segue abaixo
   if (TXT_SECS.includes(sec)) return `${jCab(sec)}${(d[sec] || []).length ? jArtigo(d, sec) : jVazio()}`
   if (sec === 'organizacoes') return jOrgs(d, sec)
   if (sec === 'servicos') return jServicos(d, sec)
@@ -453,7 +507,7 @@ function showJogo(resto, garantido) {
   const [id, sec, sub] = resto.split('/')
   if (!GUIAS.some(x => x.id === id)) return showTab('guias')
   JOGO_UI.id = id; JOGO_UI.sec = sec || 'visao'
-  JOGO_UI.sub = (JOGO_UI.sec === 'novidades' || JOGO_UI.sec === 'roteiro' || JOGO_UI.sec === 'dicas' || PARTES_SECS.includes(JOGO_UI.sec)) && sub ? sub : ''   // página de uma novidade: #jogo/ID/novidades/ID-DA-NOVIDADE
+  JOGO_UI.sub = (JOGO_UI.sec === 'novidades' || JOGO_UI.sec === 'roteiro' || JOGO_UI.sec === 'dicas' || JOGO_UI.sec === 'teorias' || PARTES_SECS.includes(JOGO_UI.sec)) && sub ? sub : ''   // página de uma novidade: #jogo/ID/novidades/ID-DA-NOVIDADE
   ABAS.forEach(a => {                       // "Guias" continua marcada no topo
     const on = a.id === 'guias'
     PAINEIS[a.id].classList.remove('active')

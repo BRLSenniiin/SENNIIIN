@@ -3,12 +3,12 @@
 const jt = (k, ...a) => { const v = JT[LANG][k] !== undefined ? JT[LANG][k] : JT.pt[k]; return typeof v === 'function' ? v(...a) : v }
 // Blocos do menu lateral da tela do jogo, agrupados por função. A ordem aqui é a ordem no menu.
 const JGRUPOS = [
-  { id: 'comeco', secs: ['visao', 'jogabilidade', 'novidades', 'dicas', 'trilha', 'detalhes', 'curiosidades', 'inspiracoes', 'comparacoes', 'vozes', 'desenvolvedores', 'dlcs'] },
+  { id: 'comeco', secs: ['visao', 'jogabilidade', 'historia', 'novidades', 'dicas', 'trilha', 'detalhes', 'curiosidades', 'inspiracoes', 'comparacoes', 'segredos', 'teorias', 'vozes', 'desenvolvedores', 'dlcs'] },
   { id: 'jogo',   secs: ['modos', 'roteiro', 'enigmas', 'finais', 'ngmais', 'mapas', 'bestiario', 'personagens'] },
   { id: 'equip',  secs: ['equipamentos', 'armaduras', 'vestimentas'] },
-  { id: 'mundo',  secs: ['atividades', 'colecionaveis', 'segredos', 'missoes', 'organizacoes', 'servicos', 'animais', 'catveiculos'], extra: true },
+  { id: 'mundo',  secs: ['atividades', 'colecionaveis', 'missoes', 'organizacoes', 'servicos', 'animais', 'catveiculos'], extra: true },
   { id: 'sist',   secs: ['evolucoes', 'recompensas', 'arcanas', 'objetos', 'veiculos', 'profissoes', 'tracos', 'habilidades', 'gatepal', 'policia', 'negocios', 'personalizacao', 'propriedades', 'relacionamento', 'atributos', 'radio', 'rabiscos', 'comportamentos'], extra: true },
-  { id: 'lore',   secs: ['lore', 'compendio', 'hologramas', 'emails', 'registro', 'anteversos', 'documentos', 'simbolismo', 'teorias'], extra: true },
+  { id: 'lore',   secs: ['lore', 'compendio', 'hologramas', 'emails', 'registro', 'anteversos', 'documentos', 'simbolismo'], extra: true },
   { id: 'estr',   secs: ['gate101', 'metajogo', 'bugs'], extra: true },
   { id: 'trof',   secs: ['trofeus', 'perdiveis'] }
 ]
@@ -17,7 +17,7 @@ const JSECOES = JGRUPOS.flatMap(x => x.secs)
 const WIKI_SECS = JGRUPOS.filter(x => x.extra).flatMap(x => x.secs)
 const WIKI_PAG = { objetos: 'Objects', veiculos: 'Vehicles', profissoes: 'Jobs', tracos: 'Traits', habilidades: 'Skills', gatepal: 'GATEPal', lore: 'Lore', compendio: 'Compendium_Entries', hologramas: 'Holograms', emails: 'Emails', registro: 'Immurement_Registry', anteversos: 'Anteverse', gate101: 'GATE-101', bugs: 'Bugs_and_Glitches' }   // página da Wiki de cada tópico
 // Seções opcionais de grupos que não são "extra" (ficam no lugar lógico do menu, mas só aparecem nos jogos que as listam em secoesExtra)
-const SECS_OPCIONAIS = ['comparacoes', 'enigmas', 'finais', 'ngmais', 'vestimentas', 'inspiracoes']
+const SECS_OPCIONAIS = ['comparacoes', 'enigmas', 'finais', 'ngmais', 'vestimentas', 'inspiracoes', 'historia', 'segredos', 'teorias']
 const jSecsDe = (id, gr) => (gr.extra ? gr.secs.filter(k => ((JOGOS[id] || {}).secoesExtra || []).includes(k)) : gr.secs.filter(k => !SECS_OPCIONAIS.includes(k) || ((JOGOS[id] || {}).secoesExtra || []).includes(k))).filter(k => !((JOGOS[id] || {}).ocultas || []).includes(k))
 const jRot = sec => { const o = ((JOGOS[JOGO_UI.id] || {}).rotulos || {})[sec]; return o ? L(o) : jt('s')[sec] }   // rótulo da aba: o jogo pode trocar o nome (rotulos: { equipamentos: { pt, en } })
 /* % descoberto de cada aba do jogo (número pequeno no menu do guia). Só as abas do jogo: Visão geral, Novidades e Dicas não têm.
@@ -55,6 +55,7 @@ function jogoSecCont(id, sec) {            // quantos itens a seção tem (null 
   if (sec === 'detalhes') return (d.detalhes || []).length
   if (['curiosidades', 'vozes', 'desenvolvedores', 'enigmas', 'finais'].includes(sec)) return (d[sec] || []).length
   if (sec === 'jogabilidade') return (d[sec] || []).length ? null : 0   // texto corrido: sem contador de itens
+  if (sec === 'segredos') return (d[sec] || []).length   // Segredos mudou para o grupo "O jogo" (antes contava por WIKI_SECS): o contador continua igual
   if (['bestiario', 'personagens', 'equipamentos', 'armaduras', 'novidades'].includes(sec)) return (d[sec] || []).length
   return null
 }
@@ -81,6 +82,7 @@ const jVazio = () => `<p class="jv-vazio">${jt('preparo')}</p>`
 /* Ícones dos blocos do guia: Phosphor Icons, versão duotone (licença MIT), embutidos como SVG, sem hotlink, então funcionam offline.
    Para trocar um ícone, substitua o conteúdo da chave (viewBox 0 0 256 256, cor vem de currentColor). */
 const ICONES_SEC = {
+  historia: '<path d="M200,224H56a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8h96l56,56V216A8,8,0,0,1,200,224Z" opacity="0.2"/><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"/>',
   visao: '<path d="M128,32a96,96,0,1,0,96,96A96,96,0,0,0,128,32Zm16,112L80,176l32-64,64-32Z" opacity="0.2"/><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216ZM172.42,72.84l-64,32a8.05,8.05,0,0,0-3.58,3.58l-32,64A8,8,0,0,0,80,184a8.1,8.1,0,0,0,3.58-.84l64-32a8.05,8.05,0,0,0,3.58-3.58l32-64a8,8,0,0,0-10.74-10.74ZM138,138,97.89,158.11,118,118l40.15-20.07Z"/>',
   jogabilidade: '<path d="M216.86,207.57a28,28,0,0,1-24.66-7.77L150.09,152H172a51.94,51.94,0,0,0,51.2-61h0l16.36,84.17A28,28,0,0,1,216.86,207.57Z" opacity="0.2"/><path d="M176,112H152a8,8,0,0,1,0-16h24a8,8,0,0,1,0,16ZM104,96H96V88a8,8,0,0,0-16,0v8H72a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0v-8h8a8,8,0,0,0,0-16ZM241.48,200.65a36,36,0,0,1-54.94,4.81c-.12-.12-.24-.24-.35-.37L146.48,160h-37L69.81,205.09l-.35.37A36.08,36.08,0,0,1,44,216,36,36,0,0,1,8.56,173.75a.68.68,0,0,1,0-.14L24.93,89.52A59.88,59.88,0,0,1,83.89,40H172a60.08,60.08,0,0,1,59,49.25c0,.06,0,.12,0,.18l16.37,84.17a.68.68,0,0,1,0,.14A35.74,35.74,0,0,1,241.48,200.65ZM172,144a44,44,0,0,0,0-88H83.89A43.9,43.9,0,0,0,40.68,92.37l0,.13L24.3,176.59A20,20,0,0,0,58,194.3l41.92-47.59a8,8,0,0,1,6-2.71Zm59.7,32.59-8.74-45A60,60,0,0,1,172,160h-4.2L198,194.31a20.09,20.09,0,0,0,17.46,5.39,20,20,0,0,0,16.23-23.11Z"/>',
   bestiario: '<path d="M232,108a20,20,0,1,1-20-20A20,20,0,0,1,232,108ZM64,108a20,20,0,1,0-20,20A20,20,0,0,0,64,108ZM92,80A20,20,0,1,0,72,60,20,20,0,0,0,92,80Zm72,0a20,20,0,1,0-20-20A20,20,0,0,0,164,80Zm19.24,75.85A43.46,43.46,0,0,1,162.57,130a36,36,0,0,0-69.14,0,43.49,43.49,0,0,1-20.67,25.9,32,32,0,0,0,27.73,57.62,72.49,72.49,0,0,1,55,0,32,32,0,0,0,27.73-57.62Z" opacity="0.2"/><path d="M212,80a28,28,0,1,0,28,28A28,28,0,0,0,212,80Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,212,120ZM72,108a28,28,0,1,0-28,28A28,28,0,0,0,72,108ZM44,120a12,12,0,1,1,12-12A12,12,0,0,1,44,120ZM92,88A28,28,0,1,0,64,60,28,28,0,0,0,92,88Zm0-40A12,12,0,1,1,80,60,12,12,0,0,1,92,48Zm72,40a28,28,0,1,0-28-28A28,28,0,0,0,164,88Zm0-40a12,12,0,1,1-12,12A12,12,0,0,1,164,48Zm23.12,100.86a35.3,35.3,0,0,1-16.87-21.14,44,44,0,0,0-84.5,0A35.25,35.25,0,0,1,69,148.82,40,40,0,0,0,88,224a39.48,39.48,0,0,0,15.52-3.13,64.09,64.09,0,0,1,48.87,0,40,40,0,0,0,34.73-72ZM168,208a24,24,0,0,1-9.45-1.93,80.14,80.14,0,0,0-61.19,0,24,24,0,0,1-20.71-43.26,51.22,51.22,0,0,0,24.46-30.67,28,28,0,0,1,53.78,0,51.27,51.27,0,0,0,24.53,30.71A24,24,0,0,1,168,208Z"/>',
