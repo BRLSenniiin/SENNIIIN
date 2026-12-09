@@ -239,6 +239,19 @@ function jPersVoz(x) {
   const val = jSecOk(id, 'vozes') ? `<button class="link" type="button" data-action="jsec" data-sec="vozes">${esc(nome)}</button>` : esc(nome)
   return `<p class="pe-voz"><span class="mono">${P.voz}</span> ${val}</p>`
 }
+function jPersVozTag(x) {
+  const id = JOGO_UI.id
+  let nome = x.voz ? (typeof x.voz === 'object' ? L(x.voz) : x.voz) : ''
+  if (!nome) {
+    const alvo = pNorm(x.nome)
+    const v = ((JOGOS[id] || {}).vozes || []).find(k => k.papel && [k.papel.pt, k.papel.en, typeof k.papel === 'string' ? k.papel : ''].some(p => p && pNorm(p) === alvo))
+    nome = v ? v.nome : ''
+  }
+  const P = jt('pe')
+  if (!nome) return `<span class="pe-vozb vazio"><span class="mono">${P.voz}</span><b>${P.sem_voz}</b></span>`
+  const val = jSecOk(id, 'vozes') ? `<button class="pe-vozb-b" type="button" data-action="jsec" data-sec="vozes">${esc(nome)}</button>` : `<b>${esc(nome)}</b>`
+  return `<span class="pe-vozb"><span class="mono">${P.voz}</span>${val}</span>`
+}
 function jPersFrase(x) {
   const P = jt('pe'), f = x.frase || (x.frases && x.frases[0])
   const txt = f ? (f.pt !== undefined || f.en !== undefined ? L(f) : L(f.t || '')) : ''
@@ -249,7 +262,8 @@ function jFichaPers(x) {
   const P = jt('pe')
   const dados = (x.dados || []).map(t => `<div><dt>${esc(L(t.rot))}</dt><dd>${esc(L(t.v))}</dd></div>`).join('')
   const lista = rs => `<dl class="bs-stats">${rs.map(t => `<div><dt>${esc(L(t.rot))}</dt><dd>${esc(L(t.v))}</dd></div>`).join('')}</dl>`
-  const extra = (x.descricao ? `<div class="pe-sec"><span class="pe-sec-t">${P.desc}</span><p>${esc(L(x.descricao))}</p></div>` : '')
+  const hist = x.historia || x.descricao
+  const extra = (hist ? `<div class="pe-sec"><span class="pe-sec-t">${P.desc}</span><p>${esc(L(hist))}</p></div>` : '')
     + (x.fisico && x.fisico.length ? `<div class="pe-sec"><span class="pe-sec-t">${P.fisico}</span>${lista(x.fisico)}</div>` : '')
     + (x.jogo && x.jogo.length ? `<div class="pe-sec"><span class="pe-sec-t">${P.jogo}</span>${lista(x.jogo)}</div>` : '')
     + (x.frases ? `<div class="pe-sec"><span class="pe-sec-t">${P.frases}</span>${x.frases.length ? x.frases.map(f => `<blockquote class="pe-frase">${esc(L(f.t))}${f.de ? `<cite>${esc(L(f.de))}</cite>` : ''}</blockquote>`).join('') : `<p>${P.nenhuma}</p>`}</div>` : '')
@@ -259,13 +273,14 @@ function jFichaPers(x) {
         ${x.mais && x.mais.length ? `<ul class="bs-ul">${x.mais.map(t => `<li>${L(t)}</li>`).join('')}</ul>` : ''}
         </details>` : ''
   return `<article class="jv-card pe-card" style="--cor:var(--ember)">
+    <div class="pe-faixa">${(x.funcao || x.papel) ? `<span class="mono pe-fn">${esc(L(x.funcao || x.papel))}</span>` : '<span></span>'}${jPersVozTag(x)}</div>
     <div class="pe-topo">
       <div class="pe-info">
-        ${x.funcao ? `<span class="mono pe-fn">${esc(L(x.funcao))}</span>` : ''}
         <h3 class="pe-nome">${esc(x.nome)}</h3>
-        ${x.resumo ? `<p class="pe-resumo">${esc(L(x.resumo))}</p>` : ''}
-        ${jPersVoz(x)}
-        ${x.tags && x.tags.length ? `<span class="bs-locais">${x.tags.map(t => `<span>${esc(L(t))}</span>`).join('')}</span>` : ''}
+        ${x.resumo || x.nota ? `<p class="pe-resumo">${esc(L(x.resumo || x.nota))}</p>` : ''}
+        ${x.tags && x.tags.length ? `<span class="bs-locais pe-tags">${x.tags.map(t => `<span>${esc(L(t))}</span>`).join('')}</span>` : ''}
+        ${x.destaques && x.destaques.length ? `<span class="bs-locais pe-dest"><span class="pe-sec-t">${P.dest}</span>${x.destaques.map(t => `<span>${esc(L(t))}</span>`).join('')}</span>` : ''}
+        ${x.demais && x.demais.length ? `<span class="bs-locais pe-dest pe-dest-demais"><span class="pe-sec-t">${P.demais}</span>${x.demais.map(t => `<span>${esc(L(t))}</span>`).join('')}</span>` : ''}
         ${dados ? `<dl class="bs-stats pe-dados">${dados}</dl>` : ''}
         ${x.alerta ? `<p class="pe-alerta">${esc(L(x.alerta.t))}${x.alerta.ir ? ` <button class="link" type="button" data-action="jsec" data-sec="${esc(x.alerta.ir)}">${jt('s')[x.alerta.ir]} →</button>` : ''}</p>` : ''}
       </div>
@@ -276,8 +291,7 @@ function jFichaPers(x) {
   </article>`
 }
 function jCardPers(x) {
-  if (x.resumo || x.dados || x.mais || x.descricao || x.fisico || x.jogo || x.frases) return jFichaPers(x)
-  return `<article class="jv-card"><h3>${esc(x.nome)}</h3><p>${esc(L(x.papel))}</p>${x.nota ? `<p>${esc(L(x.nota))}</p>` : ''}${jPersVoz(x)}${jPersFrase(x)}</article>`
+  return jFichaPers(x)
 }
 function jCardEquip(x) {
   return `<article class="jv-card"><header><span class="mono">${esc(jt('cats')[x.cat] || '')}</span>${x.dano != null ? `<span class="pill">${x.dano.toLocaleString(loc())} ${jt('dano')}</span>` : ''}</header>
@@ -373,37 +387,94 @@ function jPartePagina(lista, i, sec = 'roteiro') {
   </div>`
 }
 /* Missões: cards longos em retângulo, com número, nome e a descrição do que acontece (curta ou longa; linha em branco = novo parágrafo).
-   JOGOS[id].missoes: [ { n: 1 (opcional, senão vale a posição), t: { pt, en }, d: { pt, en } } ] */
+   Cards EXPANSÍVEIS: fechado mostra número, imagem, título e uma prévia; aberto mostra o texto todo. previa: { pt, en } (opcional; sem ela usa a 1ª frase de d).
+   JOGOS[id].missoes: [ { n: 1 (opcional, senão vale a posição), t: { pt, en }, d: { pt, en }, previa: { pt, en } (opcional) } ] */
 function jCardMissao(x, i) {
   const n = x.n != null ? x.n : i + 1
   const ps = L(x.d || '').split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('')
   const img = x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ICONE_IMG
-  return `<article class="jv-card jv-mis"><div class="jv-mis-lado"><span class="jv-mis-n mono" aria-hidden="true">${esc(String(n).padStart(2, '0'))}</span><span class="jv-mis-img" aria-hidden="true">${img}</span></div><div class="jv-mis-txt"><h3>${esc(L(x.t || ''))}</h3>${ps}</div></article>`
+  const prev = grPrevia(x)
+  return `<details class="jv-card jv-mis"><summary class="jv-mis-cab"><span class="jv-mis-lado"><span class="jv-mis-n mono" aria-hidden="true">${esc(String(n).padStart(2, '0'))}</span><span class="jv-mis-img" aria-hidden="true">${img}</span></span><span class="jv-mis-resumo"><h3>${esc(L(x.t || ''))}</h3>${prev ? `<span class="jv-mis-previa">${esc(prev)}</span>` : ''}</span><span class="jv-mis-seta" aria-hidden="true"></span></summary><div class="jv-mis-txt">${ps}</div></details>`
 }
-/* Organizações: trilho horizontal de caixas altas; cada caixa mostra o personagem principal em pé (PNG) e, ao tocar, abre só o painel de informações dela.
-   JOGOS[id].organizacoes: [ { id: 'curto', nome: { pt, en }, tipo: { pt, en } (ex.: Gangue), img: 'imagens/x.png' (PNG do personagem em pé; sem img aparece uma silhueta),
-     h: 345 (matiz 0-360 do fundo, opcional), lider: 'Nome do personagem' (opcional), d: { pt, en } (texto; linha em branco = novo parágrafo),
-     fatos: [ { k: { pt, en }, v: { pt, en } } ] (opcional), corpo: [ ...blocos da Visão geral: h, p, ul, destaque, img ] (opcional) } ] */
-const OG_SIL = '<svg viewBox="0 0 120 300" aria-hidden="true" focusable="false"><circle cx="60" cy="40" r="26"/><path d="M28 92Q60 78 92 92L100 190H84L82 292H64L60 200L56 292H38L36 190H20Z"/></svg>'
+/* Organizações (Grupos, Facções, Clãs, Equipes...): CARROSSEL CIRCULAR de cards. O card do meio é o atual; os vizinhos aparecem mais apagados nas laterais.
+   Setas, pontos, teclado e arrastar (celular) passam de grupo; depois do último volta ao primeiro. Tocar no card atual abre/fecha as informações dele.
+   JOGOS[id].organizacoes: [ { id: 'curto', nome: { pt, en }, tipo: { pt, en } (ex.: Gangue, Facção), img: 'imagens/x.jpg' (imagem LONGA, deitada, mostrando o grupo todo; sem img aparece a moldura colorida),
+     h: 345 (matiz 0-360 da moldura, opcional), previa: { pt, en } (frase curta sob o nome; sem ela usa o começo do texto d), lider: 'Nome' (opcional),
+     rivais: [ 'Nome do grupo rival', ... ] (opcional; aceita { pt, en }), local: { pt, en } (onde encontrar, opcional),
+     d: { pt, en } (HISTÓRIA do grupo; linha em branco = novo parágrafo), fatos: [ { k: { pt, en }, v: { pt, en } } ] (opcional), corpo: [ ...blocos da Visão geral: h, p, ul, destaque, img ] (opcional) } ] */
 const OG_HUES = [345, 28, 205, 150, 270, 45]
-function jCardOrg(x, i) {
+const GR_UI = { i: 0 }
+const grOff = (k, n) => { let o = ((k - GR_UI.i) % n + n) % n; if (o > n / 2) o -= n; const a = Math.abs(o); return { o, pos: a === 0 ? 'atual' : a === 1 ? 'perto' : a === 2 ? 'longe' : 'oculto' } }
+const grPrevia = x => { if (x.previa) return L(x.previa); const t = L(x.d || '').split(/\n\s*\n/)[0] || ''; const f = (t.match(/^.{20,}?[.!?](?=\s|$)/) || [t])[0]; return f.length > 140 ? f.slice(0, 137).trimEnd() + '…' : f }
+function jCardOrg(x, i, n) {
   const id = String(nvId(x, i)), nome = L(x.nome || ''), T = jt('og')
-  const fig = x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('span'),{innerHTML:OG_SIL}).firstChild)">` : OG_SIL
+  const foto = x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''
   const ps = L(x.d || '').split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('')
+  const rivais = (x.rivais || []).length ? `<div class="gr-linha"><span class="mono">${T.rivais}</span><ul class="gr-chips">${x.rivais.map(r => `<li>${esc(L(r))}</li>`).join('')}</ul></div>` : ''
+  const ficha = (x.lider ? `<div class="gr-linha"><span class="mono">${T.lider}</span><b>${esc(x.lider)}</b></div>` : '') + rivais + (x.local ? `<div class="gr-linha"><span class="mono">${T.local}</span><span>${esc(L(x.local))}</span></div>` : '')
   const fatos = (x.fatos || []).length ? `<dl class="og-fatos">${x.fatos.map(f => `<dt>${esc(L(f.k))}</dt><dd>${esc(L(f.v))}</dd>`).join('')}</dl>` : ''
   const corpo = (x.corpo || []).map(b => jBloco(b)).join('')
-  const lider = x.lider ? `<p><b>${esc(T.lider)}:</b> ${esc(x.lider)}</p>` : ''
   const h = typeof x.h === 'number' ? x.h : OG_HUES[i % OG_HUES.length]
-  return `<article class="og-card" style="--h:${h}">
-    <button class="og-capa" type="button" data-action="og" aria-expanded="false" aria-controls="og-i-${esc(id)}"><span class="og-fig">${fig}</span><span class="og-seta" aria-hidden="true">›</span><span class="og-nome">${x.tipo ? `<span class="mono og-tag">${esc(L(x.tipo))}</span>` : ''}<b>${esc(nome)}</b></span></button>
-    <div class="og-info" id="og-i-${esc(id)}" role="region" aria-label="${esc(nome)}"><div class="og-info-in">${x.tipo ? `<span class="mono">${esc(L(x.tipo))}</span>` : ''}<h3>${esc(nome)}</h3>${lider}${ps}${fatos}${corpo}${ps || fatos || corpo || lider ? '' : `<p class="jv-vazio">${jt('preparo')}</p>`}</div></div>
+  const previa = grPrevia(x), vazio = !(ps || fatos || corpo || ficha), p = grOff(i, n)
+  return `<article class="gr-slide" data-i="${i}" data-pos="${p.pos}" style="--h:${h};--o:${p.o}"${p.pos === 'atual' ? '' : ' aria-hidden="true" inert'}>
+    <div class="gr-card">
+      <button class="gr-capa" type="button" data-action="gr"${p.pos === 'atual' ? '' : ' tabindex="-1"'} aria-expanded="false" aria-controls="gr-i-${esc(id)}">
+        <span class="gr-img">${ICONE_IMG}${foto}${x.tipo ? `<span class="gr-tipo mono">${esc(L(x.tipo))}</span>` : ''}</span>
+        <span class="gr-cab"><span class="gr-nome"><b>${esc(nome)}</b>${previa ? `<span class="gr-previa">${esc(previa)}</span>` : ''}</span><span class="gr-mais mono"><span class="gr-mais-a">${T.abrir}</span><span class="gr-mais-f">${T.fechar}</span><i aria-hidden="true">⌄</i></span></span>
+      </button>
+      <div class="gr-info" id="gr-i-${esc(id)}" role="region" aria-label="${esc(nome)}"><div class="gr-info-fora"><div class="gr-info-in">
+        ${ficha ? `<div class="gr-ficha">${ficha}</div>` : ''}${ps ? `<h4 class="gr-h mono">${T.hist}</h4><div class="gr-hist">${ps}</div>` : ''}${fatos}${corpo}${vazio ? `<p class="jv-vazio">${jt('preparo')}</p>` : ''}
+      </div></div></div>
+    </div>
   </article>`
 }
 function jOrgs(d, sec) {
   const l = d[sec] || [], T = jt('og')
-  const nav = l.length > 1 ? `<div class="og-nav"><button type="button" data-action="ogrola" data-dir="-1" aria-label="${esc(T.ant)}">‹</button><button type="button" data-action="ogrola" data-dir="1" aria-label="${esc(T.prox)}">›</button></div>` : ''
-  return `${jCab(sec, nav)}${l.length ? `${jNota(T.intro)}<div class="og-trilho" role="group" aria-label="${esc(jRot(sec))}">${l.map((x, k) => jCardOrg(x, k)).join('')}</div>` : jVazio()}`
+  if (!l.length) return `${jCab(sec)}${jVazio()}`
+  GR_UI.i = Math.min(Math.max(GR_UI.i, 0), l.length - 1)
+  const nav = l.length > 1 ? `<div class="og-nav"><button type="button" data-action="grnav" data-dir="-1" aria-label="${esc(T.ant)}">‹</button><button type="button" data-action="grnav" data-dir="1" aria-label="${esc(T.prox)}">›</button></div>` : ''
+  const pontos = l.length > 1 ? `<div class="gr-pontos" role="group">${l.map((x, k) => `<button type="button" data-action="grir" data-i="${k}" aria-current="${k === GR_UI.i}" aria-label="${esc(L(x.nome || ''))}"></button>`).join('')}</div>` : ''
+  return `${jCab(sec, nav)}${jNota(T.intro)}<div class="gr-carrossel" role="region" aria-roledescription="carrossel" aria-label="${esc(jRot(sec))}" tabindex="0"><div class="gr-stage">${l.map((x, k) => jCardOrg(x, k, l.length)).join('')}</div><div class="gr-pe"><span class="mono gr-cont" aria-live="polite">${String(GR_UI.i + 1).padStart(2, '0')} ${T.de} ${String(l.length).padStart(2, '0')}</span>${pontos}</div></div>`
 }
+/* posiciona os cards em círculo: offset de cada um em relação ao atual, entre -n/2 e n/2 */
+function grPosiciona(car) {
+  const sl = [...car.querySelectorAll('.gr-slide')], n = sl.length, T = jt('og')
+  GR_UI.i = ((GR_UI.i % n) + n) % n
+  sl.forEach((s, k) => {
+    const p = grOff(k, n), at = p.pos === 'atual'
+    s.style.setProperty('--o', p.o)
+    s.dataset.pos = p.pos
+    s.setAttribute('aria-hidden', at ? 'false' : 'true')
+    s.inert = p.pos !== 'atual' && p.pos !== 'perto'
+    const bt = s.querySelector('.gr-capa'); bt.tabIndex = at ? 0 : -1
+    if (!at) { s.classList.remove('aberto'); bt.setAttribute('aria-expanded', 'false') }
+  })
+  car.querySelectorAll('.gr-pontos button').forEach((b, k) => b.setAttribute('aria-current', k === GR_UI.i))
+  const c = car.querySelector('.gr-cont'); if (c) c.textContent = `${String(GR_UI.i + 1).padStart(2, '0')} ${T.de} ${String(n).padStart(2, '0')}`
+}
+function grIr(i) { const car = document.querySelector('#jv-main .gr-carrossel'); if (!car) return; GR_UI.i = i; grPosiciona(car) }
+function grNav(el) { grIr(GR_UI.i + (+el.dataset.dir)) }
+function grAbre(el) {
+  const s = el.closest('.gr-slide')
+  if (Date.now() - grUltimoArrasto < 400) return   // acabou de arrastar: não conta como toque
+  if (s.dataset.pos !== 'atual') { grIr(+s.dataset.i); return }   // tocar num vizinho traz ele para o meio
+  const on = s.classList.toggle('aberto'); el.setAttribute('aria-expanded', on)
+}
+/* arrastar (celular e mouse) e setas do teclado */
+let grDrag = null, grUltimoArrasto = 0
+document.addEventListener('pointerdown', e => { const st = e.target.closest && e.target.closest('.gr-stage'); if (st && e.isPrimary) grDrag = { x: e.clientX, y: e.clientY, t: Date.now() } })
+document.addEventListener('pointerup', e => {
+  if (!grDrag) return
+  const dx = e.clientX - grDrag.x, dy = e.clientY - grDrag.y, ok = Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4
+  grDrag = null
+  if (ok) { grUltimoArrasto = Date.now(); grIr(GR_UI.i + (dx < 0 ? 1 : -1)) }
+})
+document.addEventListener('pointercancel', () => { grDrag = null })
+document.addEventListener('keydown', e => {
+  const car = e.target.closest && e.target.closest('.gr-carrossel'); if (!car || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return
+  if (e.target.closest('.gr-info')) return
+  e.preventDefault(); grIr(GR_UI.i + (e.key === 'ArrowRight' ? 1 : -1))
+})
 function ogAbre(el) {
   const c = el.closest('.og-card'), t = c.parentNode, abrir = !c.classList.contains('aberto')
   t.querySelectorAll('.og-card.aberto').forEach(o => { o.classList.remove('aberto'); o.querySelector('.og-capa').setAttribute('aria-expanded', 'false') })
@@ -415,7 +486,7 @@ function ogRola(el) {
   const t = document.querySelector('#jv-main .og-trilho'); if (!t) return
   t.scrollBy({ left: +el.dataset.dir * Math.max(240, t.clientWidth * .8), behavior: 'smooth' })
 }
-/* Serviços: quadrados de imagem colados lado a lado, cada um com o nome da função; de cada quadrado desce uma linha que liga ao bloco de informações, com um círculo no fim.
+/* Serviços (Estabelecimentos): cards COMPACTOS em grade. Imagem em banner com o nome; embaixo, fatos em linhas curtas, prévia do texto e "Ler mais" (o card abre na própria coluna).
    JOGOS[id].servicos: [ { id: 'curto', nome: { pt, en }, img: 'imagens/x.jpg' (sem img aparece a moldura vazia), h: 345 (matiz do fundo, opcional),
      d: { pt, en } (texto; linha em branco = novo parágrafo), fatos: [ { k: { pt, en }, v: { pt, en } } ] (opcional), corpo: [ ...blocos da Visão geral ] (opcional) } ] */
 function jServicos(d, sec) {
@@ -424,9 +495,15 @@ function jServicos(d, sec) {
     const nome = L(x.nome || ''), h = typeof x.h === 'number' ? x.h : OG_HUES[i % OG_HUES.length]
     const foto = x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''
     const ps = L(x.d || '').split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('')
-    const fatos = (x.fatos || []).length ? `<dl class="og-fatos">${x.fatos.map(f => `<dt>${esc(L(f.k))}</dt><dd>${esc(L(f.v))}</dd>`).join('')}</dl>` : ''
     const corpo = (x.corpo || []).map(b => jBloco(b)).join('')
-    return `<article class="sv-item" style="--h:${h}"><div class="sv-quad">${ICONE_IMG}${foto}<span class="sv-nome">${esc(nome)}</span></div><div class="sv-lig" aria-hidden="true"></div><div class="sv-info"><h3>${esc(nome)}</h3>${ps}${fatos}${corpo}${ps || fatos || corpo ? '' : `<p class="jv-vazio">${jt('preparo')}</p>`}</div></article>`
+    const prev = grPrevia(x), V = jt('sv')
+    const fatosC = (x.fatos || []).length ? `<dl class="sv-fatos">${x.fatos.map(f => `<div><dt>${esc(L(f.k))}</dt><dd>${esc(L(f.v))}</dd></div>`).join('')}</dl>` : ''
+    const temMais = ps || corpo
+    const resumo = `${fatosC}${prev ? `<p class="sv-previa">${esc(prev)}</p>` : ''}`
+    const info = temMais
+      ? `<details class="sv-info"><summary class="sv-sum">${resumo}<span class="sv-mais-b"><span class="sv-t-mais">${V.mais}</span><span class="sv-t-menos">${V.menos}</span></span></summary><div class="sv-corpo">${ps}${corpo}</div></details>`
+      : `<div class="sv-info">${resumo || `<p class="jv-vazio">${jt('preparo')}</p>`}</div>`
+    return `<article class="sv-item" style="--h:${h}"><div class="sv-quad">${ICONE_IMG}${foto}<span class="sv-nome">${esc(nome)}</span></div>${info}</article>`
   }
   return `${jCab(sec)}${l.length ? `<div class="sv-grade">${l.map(item).join('')}</div>` : jVazio()}`
 }

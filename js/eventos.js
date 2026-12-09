@@ -119,6 +119,9 @@ Object.assign(ACOES, {                              // Trilha sonora e Detalhes
   cvroda:   el => cvRoda(el),
   og:       el => ogAbre(el),
   ogrola:   el => ogRola(el),
+  gr:       el => grAbre(el),                       // Grupos: abre/fecha o card (ou traz o vizinho para o meio)
+  grnav:    el => grNav(el),                        // Grupos: setas anterior / próximo (em círculo)
+  grir:     el => grIr(+el.dataset.i),              // Grupos: pontos abaixo do carrossel
   trloc:    el => { trParar(); TR_UI.loc = el.dataset.v; $('tr-corpo').innerHTML = trCorpo(JOGOS[JOGO_UI.id]); document.querySelectorAll('.tr-filtros .tf-chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === TR_UI.loc)); fselSync() },
 })
 document.addEventListener('input', e => {            // barra de posição da faixa

@@ -198,12 +198,12 @@ function jPersonaliza(d, sec, semCab) {
     const ps = x.pontos.map(p => Object.assign({}, p, { lado: p.lado || (p.x < 50 ? 'e' : 'd'), ty: typeof p.ty === 'number' ? p.ty : p.y }))
     const fig = x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : sil[1]
     const pv = v => `<span class="pz-th">${ICONE_IMG}${v.img ? `<img src="${esc(v.img)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</span><span class="pz-tx"><b>${esc(L(v.nome))}</b>${v.d ? `<small>${esc(L(v.d))}</small>` : ''}</span>`
-    const col = lado => ps.filter(p => p.lado === lado).map(p => {
+    const col = lado => ps.map((p, k) => [p, k]).filter(([p]) => p.lado === lado).map(([p, k]) => {
       const vs = (p.itens || []).length ? p.itens : [p]           // todo ponto é um bloco só: mostra um item e a seta › troca pelo próximo
       const mais = vs.length > 1
-      return `<div class="pz-it ${lado}${mais ? ' pz-multi' : ''}" style="top:${p.ty}%">${vs.map((v, k) => `<div class="pz-v"${k ? ' hidden' : ''}>${pv(v)}</div>`).join('')}${mais ? `<div class="pz-nav"><button class="pz-seta" type="button" data-action="pzvar" aria-label="${esc(L({ pt: 'Próximo item', en: 'Next item' }))}">›</button><span class="pz-pts" aria-hidden="true">${vs.map((v, k) => `<i${k ? '' : ' class="on"'}></i>`).join('')}</span></div>` : ''}</div>`
+      return `<div class="pz-it ${lado}${mais ? ' pz-multi' : ''}" data-k="${k}" data-ty="${p.ty}" style="top:${p.ty}%">${vs.map((v, k) => `<div class="pz-v"${k ? ' hidden' : ''}>${pv(v)}</div>`).join('')}${mais ? `<div class="pz-nav"><button class="pz-seta" type="button" data-action="pzvar" aria-label="${esc(L({ pt: 'Próximo item', en: 'Next item' }))}">›</button><span class="pz-pts" aria-hidden="true">${vs.map((v, k) => `<i${k ? '' : ' class="on"'}></i>`).join('')}</span></div>` : ''}</div>`
     }).join('')
-    const linhas = ps.map(p => `<line x1="${p.lado === 'e' ? 30 : 70}" y1="${p.ty}" x2="${30 + p.x * 0.4}" y2="${p.y}"/>`).join('')
+    const linhas = ps.map((p, k) => `<line data-k="${k}" x1="${p.lado === 'e' ? 30 : 70}" y1="${p.ty}" x2="${30 + p.x * 0.4}" y2="${p.y}"/>`).join('')
     return `<section class="pz-sub"><h3>${esc(L(x.nome))}</h3>${x.nota ? `<p>${esc(L(x.nota))}</p>` : ''}${sec === 'personalizacao' ? `<button class="pz-zoom" type="button" data-action="pzzoom" data-a="${esc(L({ pt: 'Ampliar', en: 'Enlarge' }))}" data-b="${esc(L({ pt: 'Reduzir', en: 'Shrink' }))}" aria-pressed="false">${esc(L({ pt: 'Ampliar', en: 'Enlarge' }))}</button>` : ''}
       <div class="pz-rol"><div class="pz-stage"><svg class="pz-lin" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${linhas}</svg>
         <div class="pz-col">${col('e')}</div>
@@ -212,6 +212,50 @@ function jPersonaliza(d, sec, semCab) {
   }
   return `${semCab ? '' : jCab(sec)}<div class="pz-lista">${l.map(item).join('')}</div>${resto.length ? jArtigo({ [sec]: resto }, sec) : ''}`
 }
+/* Personalização: o encaixe dos blocos laterais é medido no navegador. Cada bloco nasce na altura (ty) do seu ponto, mas, se o texto for longo e ele bater no vizinho do mesmo lado,
+   os blocos são empurrados para não se sobreporem; se faltar espaço embaixo, o palco cresce. As linhas são redesenhadas do bloco até a bolinha. Roda de novo ao redimensionar,
+   ampliar/reduzir, trocar o item da seta ›, mudar de idioma ou carregar fonte. */
+function pzLayout(st) {
+  const fig = st.querySelector('.pz-fig'), svg = st.querySelector('.pz-lin'); if (!fig || !svg || !st.offsetWidth) return
+  const GAP = 10, its = [...st.querySelectorAll('.pz-it')], dots = [...st.querySelectorAll('.pz-dot')]
+  st.style.paddingBottom = ''
+  its.forEach(e => { e.style.transform = 'none' })
+  const sr = st.getBoundingClientRect(), fr = fig.getBoundingClientRect(), figTop = fr.top - sr.top, figH = fr.height, baseH = st.offsetHeight
+  let extra = 0
+  const tops = new Map()
+  ;['e', 'd'].forEach(lado => {
+    const col = its.filter(e => e.classList.contains(lado)).map(e => ({ e, h: e.offsetHeight, c: figTop + (+e.dataset.ty / 100) * figH })).sort((a, b) => a.c - b.c)
+    if (!col.length) return
+    let prev = -Infinity
+    col.forEach(o => { o.top = Math.max(o.c - o.h / 2, prev + GAP, 0); prev = o.top + o.h })
+    let lim = baseH
+    for (let i = col.length - 1; i >= 0; i--) { col[i].top = Math.min(col[i].top, lim - col[i].h); lim = col[i].top - GAP }   // se passou do fim, sobe o que der
+    if (col[0].top < 0) { const s = -col[0].top; col.forEach(o => { o.top += s }) }
+    const fim = col[col.length - 1].top + col[col.length - 1].h
+    extra = Math.max(extra, fim - baseH)
+    col.forEach(o => tops.set(o.e, o))
+  })
+  if (extra > 0) st.style.paddingBottom = Math.ceil(extra) + 'px'
+  const H = st.offsetHeight
+  its.forEach(e => { const o = tops.get(e); if (o) e.style.top = o.top + 'px' })
+  svg.querySelectorAll('line').forEach(l => {
+    const k = +l.dataset.k, e = st.querySelector(`.pz-it[data-k="${k}"]`), dt = dots[k], o = e && tops.get(e); if (!o || !dt) return
+    l.setAttribute('y1', ((o.top + o.h / 2) / H * 100).toFixed(2))
+    l.setAttribute('y2', ((figTop + parseFloat(dt.style.top) / 100 * figH) / H * 100).toFixed(2))
+  })
+}
+const pzRO = typeof ResizeObserver === 'function' ? new ResizeObserver(es => es.forEach(en => { const st = en.target.closest ? en.target.closest('.pz-stage') : null; if (st) pzLayout(st) })) : null
+function pzObserva() {
+  document.querySelectorAll('.pz-stage:not([data-pz])').forEach(st => {
+    st.dataset.pz = '1'; pzLayout(st)
+    if (pzRO) { pzRO.observe(st); st.querySelectorAll('.pz-it').forEach(e => pzRO.observe(e)) }
+  })
+}
+if (typeof MutationObserver === 'function') {
+  const pzIni = () => { new MutationObserver(() => { if (document.querySelector('.pz-stage:not([data-pz])')) pzObserva() }).observe(document.body, { childList: true, subtree: true }); pzObserva() }
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', pzIni) : pzIni()
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => document.querySelectorAll('.pz-stage').forEach(pzLayout))
 /* Atributos e progressão (seção 'atributos'): lista de tópicos; cada linha tem o ícone, o nome, a barra de progresso e o número máximo; clicar na linha (ícone incluído) abre o texto do tópico.
    JOGOS[id].atributos: [ { id, grupo: { pt, en } (opcional: abre um subtítulo quando muda), nome: { pt, en }, img: 'imagens/icone.png' (sem img aparece um ícone padrão),
      max: 100 (número máximo; sem max a barra fica vazia e o número vira —), unid: '%' (opcional), atual: 40 (opcional: preenche a barra até aí; sem atual a barra fica cheia),
