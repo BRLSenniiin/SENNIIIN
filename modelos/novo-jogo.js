@@ -23,6 +23,11 @@ JOGOS['ID-DO-JOGO'] = {
     { p: { pt: 'Escreva aqui um parágrafo. Use <strong>negrito</strong> para destacar.', en: 'Write a paragraph here. Use <strong>bold</strong> to highlight.' } },
     { ul: [ { pt: 'Item de lista de exemplo.', en: 'Example list item.' } ] }
   ],
+  modos: [                       // aba "Modos de jogo": MESMA estrutura da jogabilidade (texto corrido). Para cada modo repita o trio: título, imagem, texto leve
+    { h: { pt: 'Exemplo: nome do modo', en: 'Example: mode name' } },
+    { img: '', razao: '21 / 9', alt: { pt: 'Exemplo: nome do modo', en: 'Example: mode name' }, leg: { pt: 'Exemplo: legenda da imagem do modo.', en: 'Example: caption for the mode image.' } },
+    { p: { pt: 'Exemplo: um ou dois parágrafos curtos dizendo o que muda neste modo. Use <strong>negrito</strong> só no essencial.', en: 'Example: one or two short paragraphs saying what changes in this mode. Use <strong>bold</strong> only for what matters.' } }
+  ],
   roteiro: [                     // aba "Guia" (passo a passo); status 'base' = rascunho
     { id: 'roteiro-exemplo', setor: 'Exemplo', status: 'base', img: '',
       t: { pt: 'Exemplo: primeira parte do roteiro', en: 'Example: first part of the walkthrough' },
@@ -45,7 +50,10 @@ JOGOS['ID-DO-JOGO'] = {
   personagens: [
     { id: 'personagem-exemplo', nome: 'Exemplo: personagem', funcao: { pt: 'Função', en: 'Role' }, img: '',
       resumo: { pt: 'Resumo curto.', en: 'Short summary.' }, tags: [ { pt: 'Exemplo', en: 'Example' } ],
-      descricao: { pt: 'Descrição do personagem.', en: 'Character description.' },
+      // Ficha universal: voz (nome de quem dubla; se vazio, procura em vozes[].papel = nome do personagem), tags (traços), destaques (o que marca o personagem), demais (destaque dele frente aos outros), frase (fala provável), historia (enredo; se vazio, usa descricao)
+      voz: '', destaques: [ { pt: 'Exemplo', en: 'Example' } ], demais: [], frase: { pt: '', en: '' },
+      dados: [ { rot: { pt: 'Idade', en: 'Age' }, v: { pt: 'a preencher', en: 'to fill in' } } ],
+      historia: { pt: 'História do personagem.', en: 'Character story.' },
       jogo: [ { rot: { pt: 'Papel', en: 'Role' }, v: { pt: 'a preencher', en: 'to fill in' } } ] }
   ],
   equipamentos: [                // cat = categoria (corpo a corpo: melee, distância: ranged...; outro texto vira o título do grupo)
