@@ -27,6 +27,11 @@ JOGOS['disco-elysium'] = {
       { pt: 'Exemplo: muitas escolhas e testes de perícia só aparecem uma vez; vale salvar em arquivos separados nos pontos de decisão.', en: 'Example: many choices and skill checks only show up once; it pays to save in separate files at decision points.' }
     ] }
   ],
+  modos: [   // aba "Modos de jogo": MESMA estrutura da jogabilidade, para TODOS os jogos. Por modo, repita o trio: título, imagem, texto leve. Troque o "Exemplo:" pelo real
+    { h: { pt: 'Exemplo: nome do modo', en: 'Example: mode name' } },
+    { img: '', razao: '21 / 9', alt: { pt: 'Exemplo: nome do modo', en: 'Example: mode name' }, leg: { pt: 'Exemplo: legenda da imagem do modo.', en: 'Example: caption for the mode image.' } },
+    { p: { pt: 'Exemplo: um ou dois parágrafos curtos dizendo o que muda neste modo. Use <strong>negrito</strong> só no essencial.', en: 'Example: one or two short paragraphs saying what changes in this mode. Use <strong>bold</strong> only for what matters.' } }
+  ],
   jogabilidade: [
     { h: { pt: 'Exemplo: perícias e testes', en: 'Example: skills and checks' } },
     { p: { pt: 'Escreva aqui como funcionam as perícias, os testes e o pensamento do personagem. Use <strong>negrito</strong> para destacar.', en: 'Write here how skills, checks and the character\'s thoughts work. Use <strong>bold</strong> to highlight.' } },

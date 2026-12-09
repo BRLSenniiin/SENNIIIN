@@ -38,6 +38,11 @@ JOGOS['silent-hill-2'] = {
       { pt: 'O Novo Jogo+ não passa itens, mas libera itens exclusivos para três finais e a motosserra.', en: 'New Game+ carries no items over, but unlocks exclusive items for three endings and the chainsaw.' }
     ] }
   ],
+  modos: [   // aba "Modos de jogo": MESMA estrutura da jogabilidade, para TODOS os jogos. Por modo, repita o trio: título, imagem, texto leve. Troque o "Exemplo:" pelo real
+    { h: { pt: 'Exemplo: nome do modo', en: 'Example: mode name' } },
+    { img: '', razao: '21 / 9', alt: { pt: 'Exemplo: nome do modo', en: 'Example: mode name' }, leg: { pt: 'Exemplo: legenda da imagem do modo.', en: 'Example: caption for the mode image.' } },
+    { p: { pt: 'Exemplo: um ou dois parágrafos curtos dizendo o que muda neste modo. Use <strong>negrito</strong> só no essencial.', en: 'Example: one or two short paragraphs saying what changes in this mode. Use <strong>bold</strong> only for what matters.' } }
+  ],
   jogabilidade: [
     { h: { pt: 'Saves', en: 'Saves' } },
     { p: { pt: 'Há 10 slots de save manual. Em um jogo cheio de coisas perdíveis, a regra é <strong>salvar em um slot diferente em cada local importante</strong>, girando entre os 10. Assim você pode recarregar se algo escapar.', en: 'There are 10 manual save slots. In a game full of missables, the rule is to <strong>save to a different slot at each main location</strong>, rotating through all 10. That way you can reload if something slips.' } },

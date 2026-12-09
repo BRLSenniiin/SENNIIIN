@@ -38,6 +38,11 @@ JOGOS['subnautica'] = {
       { pt: '<strong>Online:</strong> nenhuma fonte aponta troféu que exija conexão. Mas a cápsula do tempo é enviada a um servidor no lançamento, e eu não consegui confirmar se isso afeta o troféu. Na dúvida, lance com o console conectado.', en: '<strong>Online:</strong> no source points to a trophy that needs a connection. But the time capsule is sent to a server at launch, and I could not confirm whether that affects the trophy. When in doubt, launch with the console connected.' }
     ] }
   ],
+  modos: [   // aba "Modos de jogo": MESMA estrutura da jogabilidade, para TODOS os jogos. Por modo, repita o trio: título, imagem, texto leve. Troque o "Exemplo:" pelo real
+    { h: { pt: 'Exemplo: nome do modo', en: 'Example: mode name' } },
+    { img: '', razao: '21 / 9', alt: { pt: 'Exemplo: nome do modo', en: 'Example: mode name' }, leg: { pt: 'Exemplo: legenda da imagem do modo.', en: 'Example: caption for the mode image.' } },
+    { p: { pt: 'Exemplo: um ou dois parágrafos curtos dizendo o que muda neste modo. Use <strong>negrito</strong> só no essencial.', en: 'Example: one or two short paragraphs saying what changes in this mode. Use <strong>bold</strong> only for what matters.' } }
+  ],
   jogabilidade: [
     { h: { pt: 'Como o jogo funciona', en: 'How the game works' } },
     { p: { pt: 'Você explora um oceano enorme com um estoque limitado de <strong>oxigênio</strong>. O relógio corre para achar água, comida e desenvolver o equipamento que permite ir mais fundo, e a água está cheia de vida, em parte útil e em parte perigosa, com predadores misteriosos.', en: 'You explore a huge ocean with a limited <strong>oxygen</strong> supply. The clock is ticking to find water and food and to develop the gear that lets you go deeper, and the water is full of life, partly useful and partly dangerous, with mysterious predators.' } },

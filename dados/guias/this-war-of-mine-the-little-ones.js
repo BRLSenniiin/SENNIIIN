@@ -27,6 +27,11 @@ JOGOS['this-war-of-mine-the-little-ones'] = {
       { pt: 'Exemplo: a platina vem de terminar a guerra por diferentes caminhos, então conhecer os troféus antes de começar economiza partidas.', en: 'Example: the platinum comes from ending the war in different ways, so knowing the trophies before you start saves runs.' }
     ] }
   ],
+  modos: [   // aba "Modos de jogo": MESMA estrutura da jogabilidade, para TODOS os jogos. Por modo, repita o trio: título, imagem, texto leve. Troque o "Exemplo:" pelo real
+    { h: { pt: 'Exemplo: nome do modo', en: 'Example: mode name' } },
+    { img: '', razao: '21 / 9', alt: { pt: 'Exemplo: nome do modo', en: 'Example: mode name' }, leg: { pt: 'Exemplo: legenda da imagem do modo.', en: 'Example: caption for the mode image.' } },
+    { p: { pt: 'Exemplo: um ou dois parágrafos curtos dizendo o que muda neste modo. Use <strong>negrito</strong> só no essencial.', en: 'Example: one or two short paragraphs saying what changes in this mode. Use <strong>bold</strong> only for what matters.' } }
+  ],
   jogabilidade: [
     { h: { pt: 'Exemplo: dia e noite', en: 'Example: day and night' } },
     { p: { pt: 'Escreva aqui como funciona o ciclo de dia e noite, o abrigo e as saídas. Use <strong>negrito</strong> para destacar.', en: 'Write here how the day and night cycle, the shelter and the scavenging runs work. Use <strong>bold</strong> to highlight.' } },

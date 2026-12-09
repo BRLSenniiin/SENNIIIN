@@ -38,6 +38,11 @@ JOGOS['ball-x-pit'] = {
     { p: { pt: 'Comece pela aba <strong>Guia</strong> (o roteiro), veja as <strong>Fases</strong> e os <strong>Personagens</strong> e use os filtros da aba <strong>Troféus</strong> para ver o que falta.',
            en: 'Start with the <strong>Guide</strong> tab (the roadmap), see the <strong>Stages</strong> and <strong>Characters</strong> and use the filters in the <strong>Trophies</strong> tab to see what is left.' } }
   ],
+  modos: [   // aba "Modos de jogo": MESMA estrutura da jogabilidade, para TODOS os jogos. Por modo, repita o trio: título, imagem, texto leve. Troque o "Exemplo:" pelo real
+    { h: { pt: 'Exemplo: nome do modo', en: 'Example: mode name' } },
+    { img: '', razao: '21 / 9', alt: { pt: 'Exemplo: nome do modo', en: 'Example: mode name' }, leg: { pt: 'Exemplo: legenda da imagem do modo.', en: 'Example: caption for the mode image.' } },
+    { p: { pt: 'Exemplo: um ou dois parágrafos curtos dizendo o que muda neste modo. Use <strong>negrito</strong> só no essencial.', en: 'Example: one or two short paragraphs saying what changes in this mode. Use <strong>bold</strong> only for what matters.' } }
+  ],
   jogabilidade: [
     { h: { pt: 'Bolas, fissão, fusão e evolução', en: 'Balls, fission, fusion and evolution' } },
     { p: { pt: 'Os itens especiais podem ser divididos (fissão), fundidos ou evoluídos para criar bolas mais fortes. A lista de troféus pede a primeira evolução, a primeira fusão, a fusão de duas bolas já evoluídas e cinco criações específicas: Nosferatu, Nuclear Bomb, Satan, Soul Reaver e Deadeye\'s Cross.',

@@ -91,6 +91,11 @@ JOGOS['vampire-survivors'] = {
     { p: { pt: 'O menu à esquerda separa o guia por função. <strong>Jogabilidade</strong> explica as regras; <strong>Fases</strong>, <strong>Bestiário</strong>, <strong>Personagens</strong>, <strong>Armas</strong> e <strong>Passivas</strong> servem de consulta rápida; <strong>Sistemas e Mecânicas</strong> reúne a evolução das armas, as recompensas e as arcanas; <strong>Troféus</strong> e <strong>Dicas</strong> valem a leitura antes de começar a platina.',
            en: 'The menu on the left splits the guide by function. <strong>Gameplay</strong> explains the rules; <strong>Stages</strong>, <strong>Bestiary</strong>, <strong>Characters</strong>, <strong>Weapons</strong> and <strong>Passives</strong> are for quick lookups; <strong>Systems and Mechanics</strong> gathers weapon evolution, rewards and arcanas; <strong>Trophies</strong> and <strong>Tips</strong> are worth reading before you start the platinum.' } }
   ],                // aba Visão geral (texto corrido com imagens)
+  modos: [   // aba "Modos de jogo": MESMA estrutura da jogabilidade, para TODOS os jogos. Por modo, repita o trio: título, imagem, texto leve. Troque o "Exemplo:" pelo real
+    { h: { pt: 'Exemplo: nome do modo', en: 'Example: mode name' } },
+    { img: '', razao: '21 / 9', alt: { pt: 'Exemplo: nome do modo', en: 'Example: mode name' }, leg: { pt: 'Exemplo: legenda da imagem do modo.', en: 'Example: caption for the mode image.' } },
+    { p: { pt: 'Exemplo: um ou dois parágrafos curtos dizendo o que muda neste modo. Use <strong>negrito</strong> só no essencial.', en: 'Example: one or two short paragraphs saying what changes in this mode. Use <strong>bold</strong> only for what matters.' } }
+  ],
   jogabilidade: [                // EXEMPLO (formato do GTA VI): troque pelos textos reais e acrescente mais blocos { h } { p } { ul }
     { h: { pt: 'Exemplo: como funciona uma partida', en: 'Example: how a run works' } },
     { p: { pt: 'Escreva aqui um parágrafo sobre a jogabilidade. Use <strong>negrito</strong> para destacar o que importa.', en: 'Write a paragraph about the gameplay here. Use <strong>bold</strong> to highlight what matters.' } },

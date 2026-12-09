@@ -27,6 +27,11 @@ JOGOS['dark-souls-ii'] = {
       { pt: 'Exemplo: matar certos NPCs pode bloquear magias e itens ligados a troféus, então vale conferir os avisos antes de agir.', en: 'Example: killing certain NPCs can block spells and items tied to trophies, so it pays to check the warnings before acting.' }
     ] }
   ],
+  modos: [   // aba "Modos de jogo": MESMA estrutura da jogabilidade, para TODOS os jogos. Por modo, repita o trio: título, imagem, texto leve. Troque o "Exemplo:" pelo real
+    { h: { pt: 'Exemplo: nome do modo', en: 'Example: mode name' } },
+    { img: '', razao: '21 / 9', alt: { pt: 'Exemplo: nome do modo', en: 'Example: mode name' }, leg: { pt: 'Exemplo: legenda da imagem do modo.', en: 'Example: caption for the mode image.' } },
+    { p: { pt: 'Exemplo: um ou dois parágrafos curtos dizendo o que muda neste modo. Use <strong>negrito</strong> só no essencial.', en: 'Example: one or two short paragraphs saying what changes in this mode. Use <strong>bold</strong> only for what matters.' } }
+  ],
   jogabilidade: [
     { h: { pt: 'Exemplo: ciclo de jogo', en: 'Example: game loop' } },
     { p: { pt: 'Escreva aqui como funciona o ciclo do jogo (fogueiras, almas, evolução, chefes). Use <strong>negrito</strong> para destacar.', en: 'Write here how the game loop works (bonfires, souls, leveling, bosses). Use <strong>bold</strong> to highlight.' } },

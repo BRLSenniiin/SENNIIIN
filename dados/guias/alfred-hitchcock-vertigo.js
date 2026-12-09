@@ -34,6 +34,11 @@ JOGOS['alfred-hitchcock-vertigo'] = {
       { pt: 'Em algumas cenas o jogo só deixa avançar depois de você interagir com tudo ("sempre no último lugar que você procura"). Se travar, examine todos os pontos da cena.', en: 'In some scenes the game only lets you move on after you interact with everything ("it is always in the last place you look"). If you get stuck, examine every spot in the scene.' }
     ] }
   ],
+  modos: [   // aba "Modos de jogo": MESMA estrutura da jogabilidade, para TODOS os jogos. Por modo, repita o trio: título, imagem, texto leve. Troque o "Exemplo:" pelo real
+    { h: { pt: 'Exemplo: nome do modo', en: 'Example: mode name' } },
+    { img: '', razao: '21 / 9', alt: { pt: 'Exemplo: nome do modo', en: 'Example: mode name' }, leg: { pt: 'Exemplo: legenda da imagem do modo.', en: 'Example: caption for the mode image.' } },
+    { p: { pt: 'Exemplo: um ou dois parágrafos curtos dizendo o que muda neste modo. Use <strong>negrito</strong> só no essencial.', en: 'Example: one or two short paragraphs saying what changes in this mode. Use <strong>bold</strong> only for what matters.' } }
+  ],
   jogabilidade: [
     { h: { pt: 'Como o jogo funciona', en: 'How the game works' } },
     { p: { pt: 'É uma <strong>aventura narrativa</strong> para um jogador: você explora as cenas, interage com objetos e personagens e faz escolhas em diálogos e em eventos pontuais. O PSNProfiles classifica o jogo como aventura, quebra-cabeça e visual novel.', en: 'It is a single-player <strong>narrative adventure</strong>: you explore scenes, interact with objects and characters and make choices in dialogues and in one-off events. PSNProfiles tags the game as adventure, puzzle and visual novel.' } },

@@ -112,6 +112,11 @@ JOGOS['until-dawn'] = {
     { p: { pt: 'Comece pela aba <strong>Guia</strong> (o roteiro) e consulte <strong>Perdíveis</strong> antes de cada escolha importante. Os <strong>Troféus</strong> têm filtros por tipo e por perdível.',
            en: 'Start with the <strong>Guide</strong> tab (the roadmap) and check <strong>Missables</strong> before each important choice. <strong>Trophies</strong> has filters by type and by missable.' } }
   ],
+  modos: [   // aba "Modos de jogo": MESMA estrutura da jogabilidade, para TODOS os jogos. Por modo, repita o trio: título, imagem, texto leve. Troque o "Exemplo:" pelo real
+    { h: { pt: 'Exemplo: nome do modo', en: 'Example: mode name' } },
+    { img: '', razao: '21 / 9', alt: { pt: 'Exemplo: nome do modo', en: 'Example: mode name' }, leg: { pt: 'Exemplo: legenda da imagem do modo.', en: 'Example: caption for the mode image.' } },
+    { p: { pt: 'Exemplo: um ou dois parágrafos curtos dizendo o que muda neste modo. Use <strong>negrito</strong> só no essencial.', en: 'Example: one or two short paragraphs saying what changes in this mode. Use <strong>bold</strong> only for what matters.' } }
+  ],
   jogabilidade: [
     { h: { pt: 'Escolhas e consequências', en: 'Choices and consequences' } },
     { p: { pt: 'Cada decisão pode mudar o destino dos oito amigos. Por isso a platina pede finais opostos: <strong>todos vivos</strong>, <strong>só Matt e Jessica vivos</strong> e <strong>todos mortos</strong>.',

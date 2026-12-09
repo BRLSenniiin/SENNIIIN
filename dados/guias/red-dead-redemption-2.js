@@ -27,6 +27,11 @@ JOGOS['red-dead-redemption-2'] = {
       { pt: 'Exemplo: algumas coisas só podem ser feitas em certos momentos da história, então vale conferir os avisos antes de avançar.', en: 'Example: some things can only be done at certain points in the story, so it pays to check the warnings before moving on.' }
     ] }
   ],
+  modos: [   // aba "Modos de jogo": MESMA estrutura da jogabilidade, para TODOS os jogos. Por modo, repita o trio: título, imagem, texto leve. Troque o "Exemplo:" pelo real
+    { h: { pt: 'Exemplo: nome do modo', en: 'Example: mode name' } },
+    { img: '', razao: '21 / 9', alt: { pt: 'Exemplo: nome do modo', en: 'Example: mode name' }, leg: { pt: 'Exemplo: legenda da imagem do modo.', en: 'Example: caption for the mode image.' } },
+    { p: { pt: 'Exemplo: um ou dois parágrafos curtos dizendo o que muda neste modo. Use <strong>negrito</strong> só no essencial.', en: 'Example: one or two short paragraphs saying what changes in this mode. Use <strong>bold</strong> only for what matters.' } }
+  ],
   jogabilidade: [
     { h: { pt: 'Exemplo: rotina de jogo', en: 'Example: game routine' } },
     { p: { pt: 'Escreva aqui como funciona o ciclo do jogo (missões, acampamento, atividades livres). Use <strong>negrito</strong> para destacar.', en: 'Write here how the game loop works (missions, camp, free activities). Use <strong>bold</strong> to highlight.' } },
