@@ -33,6 +33,8 @@ const ARQUIVOS_DO_SITE = [
   'dados/guias/virginia.js',
   'dados/guias/vampyr.js',
   'dados/guias/shadow-of-the-colossus.js',
+  'dados/guias/sanitarium.js',
+  'dados/guias/gadget-past-as-future.js',
   'js/base.js',
   'js/paginas.js',
   'js/tela-do-jogo.js',

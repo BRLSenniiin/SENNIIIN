@@ -149,11 +149,11 @@ function renderNoticias() {
   const presentes = Object.keys(CATEGORIAS_NT).filter(c => todas.some(n => n.cat === c))
   if (NT_UI.cat !== 'todas' && !presentes.includes(NT_UI.cat)) NT_UI.cat = 'todas'   // categoria sem notícia: volta para Todas
   const filtradas = NT_UI.cat === 'todas' ? todas : todas.filter(n => n.cat === NT_UI.cat)
-  const recentes = todas.slice(0, NT_RECENTES)
+  const recentes = todas.filter(n => n.completa).slice(0, NT_RECENTES)   // faixa de cima: só notícias gerais (escritas fora dos guias)
 
   $('nt-recentes').parentNode.hidden = !recentes.length
   $('nt-recentes').innerHTML = recentes.length ? ntBase(recentes) : ''
-  const carrossel = todas.slice(NT_RECENTES, NT_RECENTES + NT_CARROSSEL)
+  const carrossel = todas.filter(n => !recentes.includes(n)).slice(0, NT_CARROSSEL)   // o resto (novidades dos guias) vem aqui
   $('nt-car-bloco').hidden = !carrossel.length
   $('nt-carrossel').innerHTML = carrossel.map(ntCardRecente).join('')
   ntRailIniciar()

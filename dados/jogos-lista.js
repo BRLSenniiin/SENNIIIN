@@ -392,6 +392,50 @@ const GUIAS = [
     progresso: 5,
     tags: { pt: ['Mistério', 'Narrativo', 'Platina curta', 'Guia em base'], en: ['Mystery', 'Narrative', 'Short platinum', 'Guide in progress'] },
     resumo: { pt: 'Platina curta de um jogo investigativo em primeira pessoa: 18 troféus, todos offline. Guia em base, com o sistema pronto e o conteúdo chegando.', en: 'A short platinum from a first-person investigative game: 18 trophies, all offline. Guide in progress, with the system ready and the content coming.' }
+  },
+  // SANITARIUM (DreamForge Intertainment, 1998; PC/Windows): guia em BASE. Sem troféus na versão original, então platina: false e trofeus: 0.
+  // PROVISÓRIO: dif (3) é estimativa minha (adventure de puzzles lógicos), a conferir por quem jogou; horasMin/horasMax (8/10) vêm do "Time to beat" da GOG; perdiveis (0) = ainda não levantado; raridade e colecionaveis não se aplicam.
+  {
+    id: 'sanitarium',
+    jogo: 'Sanitarium',
+    subtitulo: { pt: 'Horror psicológico · Point-and-click', en: 'Psychological horror · Point-and-click' },
+    plataformas: ['PC'],
+    href: '#jogo/sanitarium',
+    hue: 95,
+    platina: false,
+    trofeus: 0,
+    dif: 3,
+    horasMin: 8,
+    horasMax: 10,
+    playthroughs: 1,
+    perdiveis: 0,
+    colecionaveis: null,
+    raridade: null,
+    progresso: 5,
+    tags: { pt: ['Horror psicológico', 'Point-and-click', 'Clássico de 1998', 'Guia em base'], en: ['Psychological horror', 'Point-and-click', '1998 classic', 'Guide in progress'] },
+    resumo: { pt: 'Clássico de 1998 de horror psicológico e puzzles: você vive Max, que acorda sem memória em um sanatório. Guia em base, com o sistema pronto e o conteúdo chegando.', en: 'A 1998 psychological horror and puzzle classic: you play Max, who wakes up with no memory in an asylum. Guide in progress, with the system ready and the content coming.' }
+  },
+  // GADGET: PAST AS FUTURE (Synergy Inc., 1993; edição ampliada de 1997; PC, Mac, PS1 e iOS): guia em BASE. Sem troféus, então platina: false e trofeus: 0.
+  // PROVISÓRIO: dif (2) e horasMin/horasMax (3/5) são estimativas minhas, SEM fonte, a conferir por quem jogou; perdiveis (0) = ainda não levantado; raridade e colecionaveis não se aplicam.
+  {
+    id: 'gadget-past-as-future',
+    jogo: 'Gadget: Past as Future',
+    subtitulo: { pt: 'Aventura · Filme interativo', en: 'Adventure · Interactive movie' },
+    plataformas: ['PC', 'Mac', 'PS1', 'iOS'],
+    href: '#jogo/gadget-past-as-future',
+    hue: 35,
+    platina: false,
+    trofeus: 0,
+    dif: 2,
+    horasMin: 3,
+    horasMax: 5,
+    playthroughs: 1,
+    perdiveis: 0,
+    colecionaveis: null,
+    raridade: null,
+    progresso: 5,
+    tags: { pt: ['Aventura', 'Filme interativo', 'Clássico de 1993', 'Guia em base'], en: ['Adventure', 'Interactive movie', '1993 classic', 'Guide in progress'] },
+    resumo: { pt: 'Aventura de gráficos pré-renderizados e história linear, de Haruhiko Shono: um agente procura um cientista sumido numa nação de tecnologia retrô. Guia em base, com o sistema pronto e o conteúdo chegando.', en: 'A pre-rendered, linear adventure by Haruhiko Shono: an agent looks for a missing scientist in a nation of retro technology. Guide in progress, with the system ready and the content coming.' }
   }
   // TODO: adicionar novos guias aqui conforme forem concluídos (sempre com pt e en)
 ]
