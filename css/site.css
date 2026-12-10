@@ -1419,80 +1419,56 @@
   .bs-nota { margin-top: .9rem; color: var(--dim); font-size: .85rem; line-height: 1.55; }
   .bs-fonte { margin-top: .4rem; padding-top: .8rem; border-top: 1px solid var(--line); color: var(--mute); font-size: .7rem; }
   .bs-fonte a { color: var(--dim); text-decoration: underline; text-underline-offset: 3px; }
-  /* Personagens: ficha de pessoa minimalista, duas por fileira, retrato em pé à direita */
+  /* Personagens: card EXPANSÍVEL (<details>, sempre fechado ao abrir). Rosto: retrato com o nome por cima, função, voz e pontos fortes. Corpo: frase, sobre, história, informações gerais e curiosidades. */
   .pe-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-  .pe-card { padding: 0; }
-  .pe-topo { display: grid; grid-template-columns: minmax(0, 1fr) 7.2rem; gap: 1.1rem; padding: 1.1rem 1.1rem 1.1rem 1.4rem; }
-  .pe-info { display: grid; align-content: start; gap: .55rem; min-width: 0; }
-  .pe-fn { color: var(--ember); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; }
-  .pe-nome { font: 800 1.3rem/1.1 var(--f-display); letter-spacing: -.015em; color: var(--text); }
-  .pe-resumo { color: var(--dim); font-size: .88rem; line-height: 1.55; }
-  .pe-dados div { gap: .8rem; padding: .4rem 0; font-size: .8rem; }
-  .pe-alerta { font-size: .82rem; color: var(--dim); line-height: 1.5; }
-  .pe-retrato { aspect-ratio: 3 / 4; margin: 0; align-self: start; }
-  .pe-mais { margin: 0 1.1rem 0 1.4rem; padding: .8rem 0 1rem; border-top: 1px dashed var(--line2); }
-  .pe-mais summary { display: flex; align-items: center; gap: .6rem; cursor: pointer; list-style: none; color: var(--ember); font: 500 .76rem var(--f-mono); letter-spacing: .06em; text-transform: uppercase; }
-  .pe-mais summary::-webkit-details-marker { display: none; }
-  .pe-mais summary::after { content: '+'; margin-left: auto; font: 600 1.25rem/1 var(--f-display); transition: transform .25s; }
-  .pe-mais[open] summary::after { transform: rotate(45deg); }
-  .pe-mais .bs-ul { margin-top: .8rem; font-size: .88rem; }
-  .pe-mais .bs-fonte { margin-top: .8rem; }
+  .pe-card { padding: 0; overflow: hidden; }
+  .pe-face { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'hero' 'info'; gap: 0; cursor: pointer; list-style: none; }
+  .pe-card > .pe-face::after, .pe-card[open] > .pe-face::after { content: none; }
+  .pe-face::-webkit-details-marker { display: none; }
+  .pe-hero { grid-area: hero; aspect-ratio: 16 / 10; margin: 0; border-width: 0 0 1px; border-radius: 0; }
+  .pe-hero::before, .pe-hero::after { display: none; }
+  .pe-fn { position: absolute; top: .6rem; left: .6rem; z-index: 2; max-width: calc(100% - 1.2rem); padding: .2rem .55rem; border-radius: 999px; background: var(--ember); color: #fff; font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; overflow-wrap: anywhere; }
+  .pe-nome { grid-area: hero; align-self: end; z-index: 2; margin: 0; padding: 2.6rem 1rem .75rem; background: linear-gradient(to top, rgba(8, 7, 7, .92), rgba(8, 7, 7, 0)); color: #fff; font: 800 1.4rem/1.1 var(--f-display); letter-spacing: -.015em; text-shadow: 0 2px 8px rgba(0, 0, 0, .6); pointer-events: none; overflow-wrap: anywhere; }
+  .pe-face-info { grid-area: info; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .8rem 1rem; min-width: 0; }
+  .pe-tg { display: flex; flex-wrap: wrap; gap: .35rem; flex-basis: 100%; }
+  .pe-tg > span, .pe-chips > span { padding: .2rem .6rem; border: 1px solid var(--line2); border-radius: 999px; background: var(--card2); color: var(--text); font-size: .74rem; line-height: 1.3; }
+  .pe-abrir { margin-left: auto; display: inline-flex; align-items: center; gap: .4rem; color: var(--ember); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; }
+  .pe-abrir::after { content: '+'; font: 600 1.25rem/1 var(--f-display); transition: transform .25s; }
+  .pe-card[open] .pe-abrir::after { transform: rotate(45deg); }
+  .pe-t-fechar, .pe-card[open] .pe-t-abrir { display: none; }
+  .pe-card[open] .pe-t-fechar { display: inline; }
+  .pe-corpo { margin: 0 1rem; padding: .3rem 0 1.1rem; border-top: 1px dashed var(--line2); }
   .pe-sec { margin-top: .9rem; }
   .pe-sec-t { display: block; margin-bottom: .45rem; color: var(--ember); font: 500 .7rem var(--f-mono); letter-spacing: .1em; text-transform: uppercase; }
   .pe-sec p { color: var(--dim); font-size: .88rem; line-height: 1.55; }
-  .pe-sec .bs-stats { margin: 0; }
-  .pe-voz { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem; font-size: .84rem; color: var(--dim); }
-  .pe-voz .mono { color: var(--ember); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; }
-  .pe-voz .link { white-space: normal; text-align: left; padding: 0; font-size: .84rem; }
-  .pe-faixa { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .7rem 1.1rem 0 1.4rem; min-width: 0; }
-  .pe-faixa .pe-fn { min-width: 0; overflow-wrap: anywhere; }
-  .pe-vozb { display: inline-flex; align-items: center; gap: .45rem; max-width: 60%; padding: .22rem .65rem; border: 1px solid var(--ember); border-radius: 999px; background: var(--card); font-size: .78rem; color: var(--text); }
+  .pe-sub { display: block; margin: .8rem 0 .4rem; color: var(--mute, var(--dim)); font: 500 .66rem var(--f-mono); letter-spacing: .1em; text-transform: uppercase; }
+  .pe-ig { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .55rem 1rem; margin: 0; }
+  .pe-ig > div { min-width: 0; padding-bottom: .4rem; border-bottom: 1px dashed var(--line); }
+  .pe-ig dt { color: var(--dim); font: 500 .64rem var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
+  .pe-ig dd { margin: .15rem 0 0; color: var(--text); font-size: .86rem; line-height: 1.4; overflow-wrap: anywhere; }
+  .pe-chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .pe-nota { margin-top: .9rem; color: var(--dim); font-size: .82rem; line-height: 1.5; }
+  .pe-frase-vazia { margin-top: .9rem; color: var(--dim); font-size: .78rem; font-style: italic; opacity: .75; }
+  .pe-frase.pe-frase-dest { margin: .9rem 0 0; padding: .6rem .9rem; border-left: 3px solid var(--ember); border-radius: 0 var(--r) var(--r) 0; background: var(--card2); font-size: 1rem; line-height: 1.5; }
+  .pe-frase-dest .pe-sec-t { margin-bottom: .25rem; font-style: normal; }
+  .pe-vozb { display: inline-flex; align-items: center; gap: .45rem; max-width: 100%; padding: .22rem .65rem; border: 1px solid var(--ember); border-radius: 999px; background: var(--card); font-size: .78rem; color: var(--text); }
   .pe-vozb .mono { color: var(--ember); font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; }
   .pe-vozb b, .pe-vozb-b { font-weight: 700; font-size: .78rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: inherit; background: none; border: 0; padding: 0; font-family: inherit; }
   .pe-vozb-b { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
   .pe-vozb.vazio { border-style: dashed; border-color: var(--line2); opacity: .75; }
   .pe-vozb.vazio b { font-weight: 400; font-style: italic; color: var(--dim); }
-  .pe-dest { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
-  .bs-locais.pe-dest .pe-sec-t { flex-basis: 100%; margin: .15rem 0 0; padding: 0; border: 0; border-radius: 0; font: 500 .7rem var(--f-mono); color: var(--ember); }
-  .pe-dest > span:not(.pe-sec-t) { border-color: var(--ember); }
-  .pe-frase.pe-frase-face { margin: 0 1.1rem .9rem 1.4rem; padding: .25rem 0 .25rem .8rem; }
-  .pe-frase-face .pe-sec-t { margin-bottom: .2rem; }
-  .pe-frase-vazia { margin: 0 1.1rem .9rem 1.4rem; color: var(--dim); font-size: .78rem; font-style: italic; opacity: .75; }
-  .jv-card:not(.pe-card) > .pe-voz, .jv-card:not(.pe-card) > .pe-frase.pe-frase-face, .jv-card:not(.pe-card) > .pe-frase-vazia { margin-left: 0; margin-right: 0; }
-  /* Personagens no celular: duas fichas por fileira em formato de bloco compacto (retrato, função e nome); "Mais detalhes" abre a ficha inteira na largura toda.
-     Fica depois das regras-base de .pe-* para valer sobre elas. */
+  /* Personagens no celular: duas por fileira, cartão compacto; o card aberto ocupa a fileira inteira. Fica depois das regras-base de .pe-* para valer sobre elas. */
   @media (max-width: 640px) {
     .pe-lista { gap: .6rem; }
-    .pe-topo { grid-template-columns: minmax(0, 1fr); gap: .5rem; padding: .6rem .6rem .5rem; }
-    .pe-retrato { order: -1; aspect-ratio: 4 / 3; }
-    .pe-info { gap: .2rem; }
-    .pe-nome { font-size: 1rem; }
-    .pe-resumo, .bs-locais, .pe-dados, .pe-alerta { display: none; }
-    .pe-card:not(:has(.pe-mais)) .pe-resumo, .pe-card:not(:has(.pe-mais)) .pe-alerta { display: block; }
-    .pe-card:not(:has(.pe-mais)) .bs-locais { display: flex; }
-    .pe-card:not(:has(.pe-mais)) .pe-dados { display: grid; }
-    .pe-mais { margin: 0 .6rem; padding: .55rem 0 .65rem; }
-    .pe-mais summary { gap: .3rem; font-size: .64rem; }
-    .pe-mais summary .pill { display: none; }
-    .pe-card:has(.pe-mais[open]) { grid-column: 1 / -1; }
-    .pe-card:has(.pe-mais[open]) .pe-topo { grid-template-columns: minmax(0, 1fr) 6rem; gap: .9rem; padding: 1.1rem 1.1rem 1.1rem 1.4rem; }
-    .pe-card:has(.pe-mais[open]) .pe-retrato { order: 0; aspect-ratio: 3 / 4; }
-    .pe-card:has(.pe-mais[open]) .pe-info { gap: .55rem; }
-    .pe-card:has(.pe-mais[open]) .pe-nome { font-size: 1.3rem; }
-    .pe-card:has(.pe-mais[open]) .pe-resumo, .pe-card:has(.pe-mais[open]) .pe-alerta { display: block; }
-    .pe-card:has(.pe-mais[open]) .bs-locais { display: flex; }
-    .pe-card:has(.pe-mais[open]) .pe-dados { display: grid; }
-    .pe-card:has(.pe-mais[open]) .pe-mais { margin: 0 1.1rem 0 1.4rem; padding: .8rem 0 1rem; }
-    .pe-card:has(.pe-mais[open]) .pe-mais summary { font-size: .76rem; }
-    .pe-card:has(.pe-mais[open]) .pe-mais summary .pill { display: inline-flex; }
-    .pe-faixa { padding: .5rem .6rem 0; gap: .3rem; flex-wrap: wrap; }
-    .pe-vozb { max-width: 100%; padding: .15rem .5rem; }
-    .pe-card:has(.pe-mais[open]) .pe-faixa { padding: .7rem 1.1rem 0 1.4rem; }
-    .pe-card .pe-voz, .pe-card .pe-frase-face, .pe-card .pe-frase-vazia { display: none; }
-    .pe-card:not(:has(.pe-mais)) .pe-voz, .pe-card:has(.pe-mais[open]) .pe-voz { display: flex; }
-    .pe-card:not(:has(.pe-mais)) .pe-frase-face, .pe-card:has(.pe-mais[open]) .pe-frase-face { display: block; }
-    .pe-card:not(:has(.pe-mais)) .pe-frase-vazia, .pe-card:has(.pe-mais[open]) .pe-frase-vazia { display: block; }
-    .pe-frase.pe-frase-face, .pe-frase-vazia { margin-left: .6rem; margin-right: .6rem; }
+    .pe-hero { aspect-ratio: 4 / 3; }
+    .pe-nome { padding: 1.8rem .6rem .5rem; font-size: 1rem; }
+    .pe-fn { top: .4rem; left: .4rem; font-size: .58rem; }
+    .pe-face-info { padding: .5rem .6rem; gap: .35rem; }
+    .pe-t-abrir, .pe-t-fechar, .pe-card[open] .pe-t-fechar { display: none; }
+    .pe-card[open] { grid-column: 1 / -1; }
+    .pe-card[open] .pe-hero { aspect-ratio: 16 / 10; }
+    .pe-card[open] .pe-nome { padding: 2.6rem 1rem .75rem; font-size: 1.4rem; }
+    .pe-corpo { margin: 0 .8rem; }
   }
   .pe-frase { margin: 0 0 .5rem; padding: .1rem 0 .1rem .8rem; border-left: 2px solid var(--ember); color: var(--text); font-size: .88rem; font-style: italic; line-height: 1.5; }
   .pe-frase cite { display: block; margin-top: .15rem; color: var(--dim); font: 400 .72rem var(--f-mono); font-style: normal; }
