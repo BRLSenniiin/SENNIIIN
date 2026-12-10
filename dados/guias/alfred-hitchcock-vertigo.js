@@ -6,11 +6,11 @@
 // FONTES: PlatPursuit e MetaGame.guide (nomes, descrições e taxas dos troféus), guia de troféus do PSNProfiles (Trozenator: dificuldade 2/10, 1 jogatina, ~10 h, perdíveis),
 //   PS Store (premissa, 1 jogador, offline) e Wikipedia (estúdio, direção, apresentação). Onde as fontes divergem, o texto diz isso em vez de escolher um lado.
 // NOMES DOS TROFÉUS: ficam no original em inglês (como nos outros guias); só as descrições foram traduzidas. Não achei lista oficial em português.
-// Abas escondidas (ocultas) porque o jogo não precisa delas: modos, vozes, equipamentos, armaduras, bestiario, personagens, mapas, dlcs, trilha, detalhes.
+// Abas escondidas (ocultas) porque o jogo não precisa delas: modos, vozes, equipamentos, armaduras, bestiario, mapas, dlcs, detalhes.
 // Para ligar uma, tire o nome da lista ocultas no fim do arquivo.
 // ═══════════════════════════════════════
 JOGOS['alfred-hitchcock-vertigo'] = {
-  atualizado: '2026-12-02',
+  atualizado: '2026-12-09',
   img: '',                       // capa: 'imagens/alfred-hitchcock-vertigo.jpg'. Vazio = capa colorida com a primeira letra
   abertura: [
     { pt: '<strong>Alfred Hitchcock – Vertigo</strong> (Pendulo Studios, Microids) é uma aventura narrativa inspirada no clássico de Hitchcock: uma história original sobre obsessão, manipulação e loucura, que começa com o escritor <strong>Ed Miller</strong> saindo ileso de um acidente de carro no Brody Canyon, na Califórnia. A platina tem <strong>32 troféus</strong>, todos offline, e sai em <strong>uma única jogatina</strong> de cerca de 10 horas. Este guia está em <strong>base</strong>: a lista completa de troféus e os perdíveis já estão aqui, e o roteiro entra aos poucos.', en: '<strong>Alfred Hitchcock – Vertigo</strong> (Pendulo Studios, Microids) is a narrative adventure inspired by Hitchcock\'s classic: an original story about obsession, manipulation and madness that starts with the writer <strong>Ed Miller</strong> walking away unscathed from a car crash in Brody Canyon, California. The platinum has <strong>32 trophies</strong>, all offline, and comes in <strong>a single playthrough</strong> of about 10 hours. This guide is a <strong>base</strong>: the full trophy list and the missables are already here, and the walkthrough is added little by little.' }
@@ -79,7 +79,38 @@ JOGOS['alfred-hitchcock-vertigo'] = {
   ],
   mapas: [],
   bestiario: [],
-  personagens: [],
+  personagens: [   // elenco de voz (inglês) conforme o IMDb; resumos só com o que a sinopse oficial e os troféus mostram
+    { id: 'ed-miller', nome: 'Ed Miller', funcao: { pt: 'Protagonista', en: 'Protagonist' }, img: '', voz: 'Florian Hutter',
+      resumo: { pt: 'Escritor que saiu ileso de uma queda de carro no Brody Canyon, na Califórnia.', en: 'A writer who walked away unharmed from a car crash into Brody Canyon, California.' },
+      tags: [ { pt: 'Escritor', en: 'Writer' }, { pt: 'Vertigem', en: 'Vertigo' }, { pt: 'Em terapia', en: 'In therapy' } ],
+      descricao: { pt: 'Ninguém foi encontrado nos destroços, mas o Ed insiste que viajava com a esposa e a filha. Traumatizado, passa a sofrer de vertigem forte e entra em terapia para descobrir o que aconteceu naquele dia. A história avança pelas cinco sessões de terapia dele (troféus One a Five).', en: 'No one was found in the wreckage, but Ed insists he was traveling with his wife and daughter. Traumatized, he starts suffering from severe vertigo and enters therapy to find out what happened that day. The story moves through his five therapy sessions (trophies One to Five).' },
+      jogo: [ { rot: { pt: 'Troféus ligados', en: 'Related trophies' }, v: { pt: 'One, Two, Three, Four e Five', en: 'One, Two, Three, Four and Five' } }, { rot: { pt: 'Fonte da sinopse e da voz', en: 'Synopsis and voice source' }, v: { pt: 'Microids e IMDb', en: 'Microids and IMDb' } } ] },
+    { id: 'julia-lomas', nome: 'Julia Lomas', funcao: { pt: 'Personagem da história', en: 'Story character' }, img: '', voz: 'Margeaux Lampley',
+      resumo: { pt: 'O Ed a encontra logo no começo do jogo, num aperto de mão que vale troféu.', en: 'Ed meets her right at the start of the game, in a handshake that earns a trophy.' },
+      tags: [ { pt: 'Troféu: Hand', en: 'Trophy: Hand' }, { pt: 'Troféu: Tree', en: 'Trophy: Tree' }, { pt: 'Troféu: Romance', en: 'Trophy: Romance' } ],
+      descricao: { pt: 'A Julia aparece em três troféus: Hand (fazer o Ed apertar a mão dela), Tree (mergulhar no passado da Julia e do Nick) e Romance (unir os dois, uma escolha no Necrotério). O Hand e o Romance são perdíveis.', en: 'Julia appears in three trophies: Hand (get Ed to shake her hand), Tree (dive into Julia and Nick\'s past) and Romance (get the two together, a choice in the Morgue). Hand and Romance are missable.' },
+      jogo: [ { rot: { pt: 'Fonte da voz', en: 'Voice source' }, v: { pt: 'IMDb', en: 'IMDb' } } ] },
+    { id: 'nick-reyes', nome: 'Nick Reyes', funcao: { pt: 'Personagem da história', en: 'Story character' }, img: '', voz: 'David Coburn',
+      resumo: { pt: 'Aparece ao lado da Julia nos troféus Tree e Romance.', en: 'Appears alongside Julia in the Tree and Romance trophies.' },
+      tags: [ { pt: 'Troféu: Tree', en: 'Trophy: Tree' }, { pt: 'Troféu: Romance', en: 'Trophy: Romance' } ],
+      descricao: { pt: 'O passado do Nick e da Julia é o tema do troféu Tree, e unir os dois é o troféu Romance. A trilha sonora do jogo tem uma faixa chamada "Theme for Julia and Nick".', en: 'Nick and Julia\'s past is the subject of the Tree trophy, and getting the two together is the Romance trophy. The game\'s soundtrack has a track called "Theme for Julia and Nick".' },
+      jogo: [ { rot: { pt: 'Fonte da voz', en: 'Voice source' }, v: { pt: 'IMDb', en: 'IMDb' } } ] },
+    { id: 'faye', nome: 'Faye', funcao: { pt: 'Personagem da história', en: 'Story character' }, img: '', voz: 'Tiffany Hofstetter',
+      resumo: { pt: 'Ligada a dois troféus de tarefa: Blanket e Melody.', en: 'Tied to two task trophies: Blanket and Melody.' },
+      tags: [ { pt: 'Troféu: Blanket', en: 'Trophy: Blanket' }, { pt: 'Troféu: Melody', en: 'Trophy: Melody' } ],
+      descricao: { pt: 'No Blanket, o objetivo é não deixar a Faye sentir frio. No Melody, é ouvir a música dela até o fim.', en: 'In Blanket, the goal is to not let Faye get cold. In Melody, it is to listen to her song all the way through.' },
+      jogo: [ { rot: { pt: 'Fonte da voz', en: 'Voice source' }, v: { pt: 'IMDb', en: 'IMDb' } } ] },
+    { id: 'adam-franklin', nome: 'Adam Franklin', funcao: { pt: 'Personagem da história', en: 'Story character' }, img: '', voz: 'David Gasman', spoiler: true,
+      resumo: { pt: 'É a pessoa que você precisa convencer no troféu Pliers.', en: 'He is the person you must convince in the Pliers trophy.' },
+      tags: [ { pt: 'Troféu: Pliers', en: 'Trophy: Pliers' } ],
+      descricao: { pt: 'O troféu Pliers pede que você convença o Adam a libertar você.', en: 'The Pliers trophy asks you to convince Adam to release you.' },
+      jogo: [ { rot: { pt: 'Fonte da voz', en: 'Voice source' }, v: { pt: 'IMDb', en: 'IMDb' } } ] },
+    { id: 'eddie-miller', nome: 'Eddie Miller', funcao: { pt: 'Ed criança', en: 'Ed as a child' }, img: '', voz: 'Matias Luoto Meister',
+      resumo: { pt: 'Listado no elenco como Eddie Miller (criança), ao lado do Ed Miller adulto.', en: 'Listed in the cast as Eddie Miller (child), next to the adult Ed Miller.' },
+      tags: [ { pt: 'Troféu: MVP', en: 'Trophy: MVP' } ],
+      descricao: { pt: 'O troféu MVP pede que você ajude o Eddie Miller a ser o herói da temporada.', en: 'The MVP trophy asks you to help Eddie Miller become the season\'s hero.' },
+      jogo: [ { rot: { pt: 'Fonte da voz', en: 'Voice source' }, v: { pt: 'IMDb', en: 'IMDb' } } ] }
+  ],
   equipamentos: [],
   armaduras: [],
   trofeus: [
@@ -156,11 +187,55 @@ JOGOS['alfred-hitchcock-vertigo'] = {
       fonte: { pt: 'Guia de troféus do PSNProfiles (Trozenator), página do troféu Romance.', en: 'PSNProfiles trophy guide (Trozenator), Romance trophy page.' } }
   ],
   novidades: [
+    { id: 'novas-paginas', badge: 'atualizado', data: '2026-12-09', img: '',
+      t: { pt: 'Novas páginas no guia', en: 'New pages in the guide' }, d: { pt: 'Personagens, Trilha sonora, Inspirações, Atividades, Colecionáveis e Missões entram no menu, e a página de Desenvolvedores ganha o compositor e o artista.', en: 'Characters, Soundtrack, Inspirations, Activities, Collectibles and Missions join the menu, and the Developers page gains the composer and the artist.' },
+      corpo: [ { h: { pt: 'O que entrou', en: 'What was added' } }, { ul: [
+        { pt: '<strong>Personagens:</strong> seis fichas, com a voz do elenco original em inglês (IMDb).', en: '<strong>Characters:</strong> six profiles, with the original English voice cast (IMDb).' },
+        { pt: '<strong>Trilha sonora:</strong> as 33 faixas do álbum oficial, de Juan Miguel Martín.', en: '<strong>Soundtrack:</strong> the 33 tracks of the official album, by Juan Miguel Martín.' },
+        { pt: '<strong>Inspirações, Atividades, Colecionáveis e Missões:</strong> só com o que as fontes e as listas de troféus confirmam; o resto entra aos poucos.', en: '<strong>Inspirations, Activities, Collectibles and Missions:</strong> only with what the sources and trophy lists confirm; the rest comes in over time.' }
+      ] } ] },
     { id: 'guia-criado', badge: 'novo', data: '2026-12-02', img: '',
       t: { pt: 'Guia criado', en: 'Guide created' }, d: { pt: 'Base do guia do Alfred Hitchcock – Vertigo no ar: Visão geral, Jogabilidade, Guia, Troféus (os 32) e Perdíveis.', en: 'Alfred Hitchcock – Vertigo guide base is live: Overview, Gameplay, Guide, Trophies (all 32) and Missables.' }, legCapa: { pt: '', en: '' },
       corpo: [ { h: { pt: 'O que já existe', en: 'What already exists' } }, { p: { pt: 'A lista completa dos 32 troféus, com a raridade da PSN, e os quatro perdíveis confirmados. O "como fazer" dos demais troféus e o roteiro cena a cena entram nas próximas atualizações.', en: 'The full list of the 32 trophies, with PSN rarity, and the four confirmed missables. The "how to" for the other trophies and the scene-by-scene walkthrough come in the next updates.' } } ] }
   ],
-  trilha: [],
+  trilhaTexto: [
+    { p: { pt: 'A trilha original é do compositor <strong>Juan Miguel Martín</strong>, o mesmo de Blacksad: Under the Skin e Yesterday Origins. Segundo o diário de desenvolvimento publicado pela Microids, ele se cercou de doze músicos para capturar o estilo de Bernard Herrmann, o compositor favorito do Hitchcock. A lista abaixo segue o álbum oficial (33 faixas, lançado em 14/01/2022), na ordem em que aparece no Spotify, segundo o pressakey.com.', en: 'The original score is by composer <strong>Juan Miguel Martín</strong>, the same as Blacksad: Under the Skin and Yesterday Origins. According to the developer diary published by Microids, he surrounded himself with twelve musicians to capture the style of Bernard Herrmann, Hitchcock\'s favorite composer. The list below follows the official album (33 tracks, released on 01/14/2022), in the order it appears on Spotify, according to pressakey.com.' } }
+  ],
+  trilha: [   // álbum oficial; sem audio/youtube o play fica desativado ('Áudio em breve')
+    { t: 'Main Theme', por: 'Juan Miguel Martín', dur: '3:48' },
+    { t: 'Wake Up', por: 'Juan Miguel Martín', dur: '1:51' },
+    { t: 'My Favorite Movie', por: 'Juan Miguel Martín', dur: '1:08' },
+    { t: 'The Call', por: 'Juan Miguel Martín', dur: '1:54' },
+    { t: 'Let\'s Remember', por: 'Juan Miguel Martín', dur: '1:08' },
+    { t: 'Face to the Ground', por: 'Juan Miguel Martín', dur: '1:12' },
+    { t: 'The Bitch in Me', por: 'Juan Miguel Martín', dur: '2:02' },
+    { t: 'Hypnosis', por: 'Juan Miguel Martín', dur: '1:04' },
+    { t: 'The Neighbor', por: 'Juan Miguel Martín', dur: '3:52' },
+    { t: 'Find Samuel', por: 'Juan Miguel Martín', dur: '2:07' },
+    { t: 'The Lake', por: 'Juan Miguel Martín', dur: '1:18' },
+    { t: 'Captain Roberts', por: 'Juan Miguel Martín', dur: '2:44' },
+    { t: 'What Happened', por: 'Juan Miguel Martín', dur: '2:01' },
+    { t: 'Brody Canyon Bridge', por: 'Juan Miguel Martín', dur: '2:09' },
+    { t: 'Agent Miller', por: 'Juan Miguel Martín', dur: '2:46' },
+    { t: 'Fucking Happiness', por: 'Juan Miguel Martín', dur: '1:29' },
+    { t: 'Jenny\'s Nightmare', por: 'Juan Miguel Martín', dur: '2:16' },
+    { t: 'The Bitch in You', por: 'Juan Miguel Martín', dur: '1:01' },
+    { t: 'She Was Never There', por: 'Juan Miguel Martín', dur: '3:09' },
+    { t: 'Who Is Veronica?', por: 'Juan Miguel Martín', dur: '3:14' },
+    { t: 'Are We Best Friends or Not?', por: 'Juan Miguel Martín', dur: '2:21' },
+    { t: 'The Monster\'s Not Here', por: 'Juan Miguel Martín', dur: '1:06' },
+    { t: 'So Close', por: 'Juan Miguel Martín', dur: '1:56' },
+    { t: 'Theme for Julia and Nick', por: 'Juan Miguel Martín', dur: '1:23' },
+    { t: 'A Good Host', por: 'Juan Miguel Martín', dur: '2:15' },
+    { t: 'The Fight', por: 'Juan Miguel Martín', dur: '1:45' },
+    { t: 'Childhood', por: 'Juan Miguel Martín', dur: '2:05' },
+    { t: 'V for Veronica', por: 'Juan Miguel Martín', dur: '2:09' },
+    { t: 'Why?', por: 'Juan Miguel Martín', dur: '2:08' },
+    { t: 'She Died Twice', por: 'Juan Miguel Martín', dur: '1:54' },
+    { t: 'Saving Esther', por: 'Juan Miguel Martín', dur: '1:55' },
+    { t: 'Leave Her Johnny (faixa bônus)', por: 'Juan Miguel Martín', dur: '2:27' },
+    { t: 'Suspiction (faixa bônus)', por: 'Juan Miguel Martín', dur: '0:48' }
+  ],
   detalhes: [],
   curiosidades: [
     { t: { pt: 'Mostrado na E3 de 2021', en: 'Shown at E3 2021' }, d: { pt: 'O jogo apareceu pela primeira vez no Guerrilla Collective Showcase, durante a E3, em junho de 2021.', en: 'The game was first shown at the Guerrilla Collective Showcase, during E3, in June 2021.' } },
@@ -172,9 +247,60 @@ JOGOS['alfred-hitchcock-vertigo'] = {
     { nome: 'Pendulo Studios', cargo: { pt: 'Desenvolvimento', en: 'Developer' }, neste: { pt: 'Estúdio espanhol que desenvolveu o jogo.', en: 'The Spanish studio that developed the game.' } },
     { nome: 'Microids', cargo: { pt: 'Publicação', en: 'Publisher' }, neste: { pt: 'Publicou o jogo.', en: 'Published the game.' } },
     { nome: 'Ramón Hernáez', cargo: { pt: 'Direção', en: 'Director' }, neste: { pt: 'Dirigiu o jogo.', en: 'Directed the game.' } },
-    { nome: 'Josué Monchan', cargo: { pt: 'Design narrativo', en: 'Narrative design' }, neste: { pt: 'Designer narrativo; falou do jogo como "livremente inspirado" no filme.', en: 'Narrative designer; described the game as "freely inspired" by the film.' } }
+    { nome: 'Josué Monchan', cargo: { pt: 'Design narrativo', en: 'Narrative design' }, neste: { pt: 'Designer narrativo; falou do jogo como "livremente inspirado" no filme.', en: 'Narrative designer; described the game as "freely inspired" by the film.' } },
+    { nome: 'Juan Miguel Martín', cargo: { pt: 'Trilha sonora', en: 'Music' }, neste: { pt: 'Compôs a trilha original, com doze músicos, no estilo de Bernard Herrmann (diário de desenvolvimento da Microids).', en: 'Composed the original score, with twelve musicians, in the style of Bernard Herrmann (Microids developer diary).' } },
+    { nome: 'Alberto Lozando Domínguez', cargo: { pt: 'Arte', en: 'Art' }, neste: { pt: 'Artista creditado do jogo (Wikipédia).', en: 'Credited artist of the game (Wikipedia).' } }
   ],
-  ocultas: ['modos', 'vozes', 'equipamentos', 'armaduras', 'bestiario', 'personagens', 'mapas', 'dlcs', 'trilha', 'detalhes'],   // abas escondidas do menu
+  inspiracoes: [
+    { nome: { pt: 'Um Corpo que Cai (Vertigo, 1958)', en: 'Vertigo (1958)' },
+      tipo: { pt: 'Filme', en: 'Film' }, conf: 'dev', imgs: [],
+      d: { pt: 'O jogo não adapta o filme: é uma história original, descrita pela Microids como "livremente inspirada" no clássico de 1958 do Hitchcock. O designer narrativo Josué Monchan disse que o Hitchcock teve uma influência profunda em todos os jogos do estúdio.', en: 'The game does not adapt the film: it is an original story, described by Microids as "freely inspired" by Hitchcock\'s 1958 classic. Narrative designer Josué Monchan said Hitchcock has had a deep influence on all of the studio\'s games.' },
+      pontos: [ { pt: 'A edição Digital Deluxe traz filtros dentro do jogo inspirados no filme original.', en: 'The Digital Deluxe Edition includes in-game filters inspired by the original film.' } ],
+      fonte: 'Microids e Epic Games Store' },
+    { nome: { pt: 'Bernard Herrmann', en: 'Bernard Herrmann' },
+      tipo: { pt: 'Música', en: 'Music' }, conf: 'dev', imgs: [],
+      d: { pt: 'Herrmann compôs a música do filme de 1958 e foi o compositor favorito do Hitchcock. No diário de desenvolvimento da trilha, a Microids conta que o compositor do jogo, Juan Miguel Martín, reuniu doze músicos para capturar o estilo dele.\n\nVeja a aba Trilha sonora para a lista completa de faixas.', en: 'Herrmann composed the music for the 1958 film and was Hitchcock\'s favorite composer. In the soundtrack developer diary, Microids says the game\'s composer, Juan Miguel Martín, brought together twelve musicians to capture his style.\n\nSee the Soundtrack tab for the full track list.' },
+      fonte: 'Microids e Wikipédia' },
+    { nome: { pt: 'O universo do Hitchcock e o thriller', en: 'Hitchcock\'s universe and the thriller' },
+      tipo: { pt: 'Cinema', en: 'Cinema' }, conf: 'apontada', imgs: [],
+      d: { pt: 'Além do Vertigo, a Epic Games Store descreve o jogo como livremente inspirado no universo do Hitchcock, e a Steam diz que ele homenageia as técnicas visuais e de narrativa do gênero thriller. A Wikipédia em inglês o resume como baseado de forma livre nos filmes do diretor, em particular no Vertigo.', en: 'Beyond Vertigo, the Epic Games Store describes the game as freely inspired by Hitchcock\'s universe, and Steam says it pays tribute to the visual and storytelling techniques of the thriller genre. English Wikipedia sums it up as loosely based on the director\'s films, particularly Vertigo.' },
+      fonte: 'Epic Games Store, Steam e Wikipédia' }
+  ],
+  atividades: [   // tarefas dentro das cenas que valem troféu (descrições dos troféus: PlatPursuit, MetaGame.guide, PSNProfiles)
+    { id: 'tarefas-das-cenas', setor: 'Tarefas', status: 'base', img: '',
+      t: { pt: 'Tarefas que valem troféu', en: 'Tasks that earn trophies' },
+      d: { pt: 'Pequenas tarefas dentro das cenas, sem relação com as sessões de terapia, cada uma com o seu troféu.', en: 'Small tasks inside the scenes, separate from the therapy sessions, each with its own trophy.' },
+      legCapa: { pt: '', en: '' },
+      corpo: [
+        { h: { pt: 'Cuidar de quem está por perto', en: 'Looking after the people around' } },
+        { ul: [
+          { pt: '<strong>Feed:</strong> encher a tigela do Petronius.', en: '<strong>Feed:</strong> fill Petronius\' bowl.' },
+          { pt: '<strong>Blanket:</strong> não deixar a Faye sentir frio.', en: '<strong>Blanket:</strong> do not let Faye get cold.' },
+          { pt: '<strong>Host:</strong> garantir que o Ed não fique com sede.', en: '<strong>Host:</strong> make sure Ed does not get thirsty.' },
+          { pt: '<strong>Groceries:</strong> guardar as compras rápido e receber os parabéns da mãe.', en: '<strong>Groceries:</strong> store the groceries quickly and get mom\'s congratulations.' }
+        ] },
+        { h: { pt: 'Mão na massa', en: 'Hands-on' } },
+        { ul: [
+          { pt: '<strong>Engine:</strong> consertar um carro.', en: '<strong>Engine:</strong> fix a car.' },
+          { pt: '<strong>Melody:</strong> ouvir a música da Faye até o fim.', en: '<strong>Melody:</strong> listen to Faye\'s song all the way through.' },
+          { pt: '<strong>Restaurant:</strong> jantar no Mamma Louise.', en: '<strong>Restaurant:</strong> dine at Mamma Louise.' },
+          { pt: '<strong>Feast:</strong> dar de comer ao Frankie Laine como ele merece.', en: '<strong>Feast:</strong> feed Frankie Laine just like he deserves.' }
+        ] },
+        { p: { pt: 'As descrições vêm das listas de troféus. O ponto exato de cada tarefa ainda não foi conferido no jogo.', en: 'The descriptions come from the trophy lists. The exact spot of each task has not been checked in the game yet.' } }
+      ] }
+  ],
+  colecionaveis: [
+    { nome: 'Espiões do Capitão Roberts', cat: 'desafio', nota: { pt: 'Troféu Figurines: encontre todos os espiões do Capitão Roberts. É o troféu mais raro da lista e é perdível (veja a aba Perdíveis).', en: 'Figurines trophy: find all of Captain Roberts\' spies. It is the rarest trophy on the list and it is missable (see the Missables tab).' } }
+  ],
+  missoes: [   // as cinco sessões de terapia do Ed; raridade = taxa da PSN (PS5) segundo o PlatPursuit, em 02/12/2026
+    { n: 1, t: { pt: 'Sessão 1: One', en: 'Session 1: One' }, d: { pt: 'Primeira sessão de terapia do Ed. Concluí-la libera o troféu One (ouro), que 64,7% dos jogadores têm.', en: 'Ed\'s first therapy session. Completing it unlocks the One trophy (gold), which 64.7% of players have.' } },
+    { n: 2, t: { pt: 'Sessão 2: Two', en: 'Session 2: Two' }, d: { pt: 'Segunda sessão de terapia do Ed. Libera o troféu Two (ouro), com 51,1% dos jogadores.', en: 'Ed\'s second therapy session. Unlocks the Two trophy (gold), held by 51.1% of players.' } },
+    { n: 3, t: { pt: 'Sessão 3: Three', en: 'Session 3: Three' }, d: { pt: 'Terceira sessão de terapia do Ed. Libera o troféu Three (ouro), com 48,4% dos jogadores.', en: 'Ed\'s third therapy session. Unlocks the Three trophy (gold), held by 48.4% of players.' } },
+    { n: 4, t: { pt: 'Sessão 4: Four', en: 'Session 4: Four' }, d: { pt: 'Quarta sessão de terapia do Ed. Libera o troféu Four (ouro), com 46,6% dos jogadores.', en: 'Ed\'s fourth therapy session. Unlocks the Four trophy (gold), held by 46.6% of players.' } },
+    { n: 5, t: { pt: 'Sessão 5: Five', en: 'Session 5: Five' }, d: { pt: 'Quinta e última sessão de terapia do Ed. Libera o troféu Five (ouro), com 45,0% dos jogadores. O troféu Vertigo (ouro, salvar Esther Franklin e Jenny) é outro marco da reta final.', en: 'Ed\'s fifth and last therapy session. Unlocks the Five trophy (gold), held by 45.0% of players. The Vertigo trophy (gold, saving Esther Franklin and Jenny) is another milestone of the final stretch.' } }
+  ],
+  secoesExtra: ['atividades', 'colecionaveis', 'missoes', 'inspiracoes'],   // abas opcionais ligadas neste jogo
+  ocultas: ['modos', 'vozes', 'equipamentos', 'armaduras', 'bestiario', 'mapas', 'dlcs', 'detalhes'],   // abas escondidas do menu
   descoberto: { jogabilidade: 40, roteiro: 30, trofeus: 55, perdiveis: 50 },
   notas: {
     trofeus: { pt: 'Nomes e descrições conferidos em PlatPursuit, MetaGame.guide e PSNProfiles (32 troféus). Nomes no original; descrições traduzidas do inglês. Raridade: taxa da PSN (PS5) segundo o PlatPursuit, em 02/12/2026. O "como fazer" só aparece onde há fonte.', en: 'Names and descriptions checked against PlatPursuit, MetaGame.guide and PSNProfiles (32 trophies). Names in the original; descriptions translated from English. Rarity: PSN rate (PS5) per PlatPursuit, on 02/12/2026. The "how to" only appears where there is a source.' }

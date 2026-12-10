@@ -57,9 +57,18 @@ JOGOS['dark-souls-ii'] = {
   mapas: [                       // t = nome, d = descrição, href = link do mapa
     { t: { pt: 'Exemplo: mapa de Drangleic', en: 'Example: Drangleic map' }, d: { pt: 'Descrição curta.', en: 'Short description.' }, href: '#jogo/dark-souls-ii/mapas' }
   ],
-  bestiario: [],
+  bestiario: [
+    { id: 'the-last-giant', tipo: 'criatura', nome: 'The Last Giant', img: '', locais: ['Forest of Fallen Giants'],
+      resumo: { pt: 'Chefe: gigante com um pilar de pedra cravado no tronco e várias espadas nas costas.', en: 'Boss: a giant with a stone pillar impaled through its torso and many swords lodged in its back.' },
+      info: [
+        { k: 'comportamento', gif: '', itens: [ { pt: 'Quando chega à metade da vida, arranca o próprio braço e o usa como clava.', en: 'At half health it rips off its own arm and uses it as a club.' }, { pt: 'A cabeça é um ponto fraco: os golpes que acertam ali causam muito mais dano.', en: 'The head is a weak point: hits that land there deal far more damage.' } ] },
+        { k: 'solta', gif: '', itens: [ { pt: 'Soul of the Last Giant, Soldier Key e 10.000 almas.', en: 'Soul of the Last Giant, Soldier Key and 10,000 souls.' } ] }
+      ] }
+  ],
   personagens: [],
-  equipamentos: [],
+  equipamentos: [
+    { cat: 'melee', nome: 'Hand Axe', nota: { pt: 'Arma inicial da classe Bandit, que também começa com um arco curto e 25 flechas de madeira.', en: 'Starting weapon of the Bandit class, which also starts with a short bow and 25 wooden arrows.' } }
+  ],
   armaduras: [],
   trofeus: [],                   // a lista de troféus; formato nos comentários do guia do Abiotic Factor e no Silent Hill 2
   perdiveis: [],
@@ -68,7 +77,41 @@ JOGOS['dark-souls-ii'] = {
       t: { pt: 'Guia criado', en: 'Guide created' }, d: { pt: 'Base do guia do Dark Souls II no ar: Visão geral, Jogabilidade, Guia, Mapas e Troféus.', en: 'Dark Souls II guide base is live: Overview, Gameplay, Guide, Maps and Trophies.' }, legCapa: { pt: '', en: '' },
       corpo: [ { h: { pt: 'O que já existe', en: 'What already exists' } }, { p: { pt: 'O sistema das abas está pronto. Os troféus e o roteiro completo entram nas próximas atualizações.', en: 'The tab system is ready. Trophies and the full walkthrough come in the next updates.' } } ] }
   ],
-  trilha: [],
+  inspiracoes: [
+    { nome: { pt: 'King\'s Field (FromSoftware, 1994)', en: 'King\'s Field (FromSoftware, 1994)' },
+      tipo: { pt: 'Jogo', en: 'Game' },
+      conf: 'dev',
+      imgs: [],
+      d: { pt: 'Yui Tanimura, um dos diretores do Dark Souls II, contou em entrevista que a série King\'s Field foi o que o levou à indústria de jogos. A série, da própria FromSoftware, é tratada como ponto de partida do estúdio.', en: 'Yui Tanimura, one of the directors of Dark Souls II, said in an interview that the King\'s Field series is what brought him to the game industry. The series, from FromSoftware itself, is treated as one of the studio\'s starting points.' },
+      pontos: [ { pt: 'King\'s Field é visto como antecessor espiritual de Demon\'s Souls e Dark Souls.', en: 'King\'s Field is seen as the spiritual predecessor of Demon\'s Souls and Dark Souls.' } ],
+      fonte: 'Spong, Red Bull e Destructoid' }
+  ],
+  organizacoes: [
+    { id: 'way-of-blue', nome: { pt: 'Way of Blue', en: 'Way of Blue' }, tipo: { pt: 'Pacto', en: 'Covenant' }, img: '',
+      lider: 'Crestfallen Saulden', local: { pt: 'Majula', en: 'Majula' },
+      d: { pt: 'O Way of Blue é um dos pactos do jogo e o mais cedo que dá para encontrar. Ele ajuda quem é invadido por outros jogadores, e os Blue Sentinels socorrem seus membros nessas invasões.', en: 'The Way of Blue is one of the game\'s covenants and the earliest one you can find. It helps those who are invaded by other players, and the Blue Sentinels come to the aid of its members during those invasions.' },
+      fatos: [ { k: { pt: 'Como entrar', en: 'How to join' }, v: { pt: 'Falar com Crestfallen Saulden, na base da torre de Majula, sem requisito.', en: 'Speak with Crestfallen Saulden at the base of the tower in Majula, no requirement.' } } ] }
+  ],
+  colecionaveis: [
+    { nome: 'Coração da Névoa Cinzenta (Ashen Mist Heart)', cat: 'desafio', nota: { pt: 'Troféu Ancient Dragon: adquira o Ashen Mist Heart.', en: 'Ancient Dragon trophy: acquire the Ashen Mist Heart.' } }
+  ],
+  segredos: [
+    { id: 'gigantes-escondidos', setor: '', img: '',
+      t: { pt: 'Gigantes escondidos na Black Gulch', en: 'Hidden giants in Black Gulch' },
+      d: { pt: 'Dois gigantes vivem em uma sala escondida, além do Last Giant.', en: 'Two giants live in a hidden room, besides the Last Giant.' },
+      legCapa: { pt: '', en: '' },
+      corpo: [
+        { h: { pt: 'O detalhe', en: 'The detail' } },
+        { p: { pt: 'Apesar do nome, o Last Giant não é o único: há outros dois gigantes em uma sala escondida na Black Gulch. Derrotá-los rende a Forgotten Key e a quinta Soul of a Giant.', en: 'Despite his name, the Last Giant is not the only one: two other giants live in a hidden room in Black Gulch. Defeating them yields the Forgotten Key and the fifth Soul of a Giant.' } },
+        { destaque: { pt: 'Fonte: Dark Souls Wiki e GameSpot.', en: 'Source: Dark Souls Wiki and GameSpot.' } }
+      ] }
+  ],
+  trilha: [
+    { t: 'Majula', por: 'Motoi Sakuraba' }
+  ],
+  vozes: [
+    { nome: 'Sarah Beck Mather', papel: { pt: 'Lucatiel de Mirrah', en: 'Lucatiel of Mirrah' } }
+  ],
   detalhes: [],
   curiosidades: [],
   desenvolvedores: [
@@ -86,8 +129,9 @@ JOGOS['dark-souls-ii'] = {
         { nome: 'Motoi Sakuraba', cargo: { pt: 'Compositor', en: 'Composer' } },
         { nome: 'Yuka Kitamura', cargo: { pt: 'Compositora', en: 'Composer' } },
       ],
-  ocultas: ['modos', 'vozes', 'equipamentos', 'armaduras', 'bestiario', 'personagens', 'perdiveis', 'dlcs', 'trilha', 'detalhes', 'curiosidades'],   // abas escondidas do menu
-  secoesExtra: ['inspiracoes'],   // abas opcionais ligadas neste jogo
+  ocultas: ['modos', 'armaduras', 'personagens', 'perdiveis', 'dlcs', 'detalhes', 'curiosidades'],   // abas escondidas do menu
+  secoesExtra: ['inspiracoes', 'organizacoes', 'colecionaveis', 'segredos'],   // abas opcionais ligadas neste jogo
+  rotulos: { equipamentos: { pt: 'Armas', en: 'Weapons' } },   // a aba Equipamentos aparece como Armas
   descoberto: { jogabilidade: 5, roteiro: 5, mapas: 5, trofeus: 0 },
   notas: {
     trofeus: { pt: 'Lista de troféus em preparo.', en: 'Trophy list in progress.' }

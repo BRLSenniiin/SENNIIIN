@@ -618,7 +618,24 @@ JOGOS['silent-hill-2'] = {
         { ir: 'teorias', t: { pt: 'Ver Teorias →', en: 'See Theories →' } }
       ] }
   ],
-  trilha: [],
+  inspiracoes: [
+    { nome: { pt: 'Crime e Castigo (Fiódor Dostoiévski, 1866)', en: 'Crime and Punishment (Fyodor Dostoevsky, 1866)' },
+      tipo: { pt: 'Livro', en: 'Book' },
+      conf: 'dev',
+      imgs: [],
+      d: { pt: 'A história do Silent Hill 2 original, de 2001, partiu de uma proposta de Takayoshi Sato, diretor de CGI da Team Silent, que se baseou no romance russo sobre um homem às voltas com a culpa por um assassinato. O remake de 2024 conta essa mesma história.', en: 'The story of the original 2001 Silent Hill 2 started from a pitch by Takayoshi Sato, Team Silent\'s CGI director, who based it on the Russian novel about a man wrestling with the guilt of a murder. The 2024 remake tells that same story.' },
+      pontos: [ { pt: 'Os temas de culpa e punição do jogo partem do romance.', en: 'The game\'s themes of guilt and punishment come from the novel.' } ],
+      fonte: 'Wikipédia, Bloody Disgusting e GameRant' }
+  ],
+  colecionaveis: [
+    { nome: 'Fotos Estranhas (Strange Photos)', cat: 'desafio', nota: { pt: 'Troféu Pieces Unarranged: colete as 26 Fotos Estranhas na mesma partida. É perdível (veja o card Coletáveis na aba Perdíveis).', en: 'Pieces Unarranged trophy: collect all 26 Strange Photos in the same run. It is missable (see the Collectibles card in the Missables tab).' } }
+  ],
+  trilha: [
+    { t: 'Theme of Laura II', por: 'Akira Yamaoka' }
+  ],
+  vozes: [
+    { nome: 'Luke Roberts', papel: { pt: 'James Sunderland', en: 'James Sunderland' } }
+  ],
   detalhes: [],
   curiosidades: [
     { t: { pt: 'O original é de 2001', en: 'The original is from 2001' }, d: { pt: 'O Silent Hill 2 original foi lançado em 2001, no PS2, pela Konami. O remake de 2024, da Bloober Team, saiu para PS5 e PC.', en: 'The original Silent Hill 2 came out in 2001 on PS2, from Konami. The 2024 remake, by Bloober Team, came out for PS5 and PC.' } },
@@ -687,8 +704,8 @@ JOGOS['silent-hill-2'] = {
     { ex: 'party-like-its-2001', tipo: 'ouro', nome: 'Party Like It\'s 2001', desc: { pt: 'Veja os finais Leave, Maria, In Water, Rebirth e Dog.', en: 'Get the Leave, Maria, In Water, Rebirth and Dog endings.' }, perdivel: 'atencao', como: { pt: 'Veja os cinco finais. O troféu é considerado o mais difícil da lista.', en: 'See all five endings. It is considered the hardest trophy on the list.' }, dica: { pt: 'Confira o contador depois de cada final: o troféu pode travar em 4 de 5.', en: 'Check the tracker after each ending: it can stall at 4 out of 5.' } },
     { ex: 'echoes', tipo: 'ouro', nome: 'Echoes', desc: { pt: 'Presencie todos os 26 Vislumbres do Passado (Glimpses of the Past) na mesma jogatina.', en: 'Witness all 26 Glimpses of the Past in one playthrough.' }, perdivel: 'atencao', como: { pt: 'Veja os 26 Glimpses of the Past na mesma partida. Veja o card Coletáveis na aba Perdíveis.', en: 'See all 26 Glimpses of the Past in the same run. See the Collectibles card in the Missables tab.' }, dica: { pt: 'Eles não são marcados nem no modo de alto contraste, e são os mais difíceis de achar.', en: 'They are not highlighted even in High Contrast mode, and they are the hardest to find.' } }
   ],
-  ocultas: ['vozes', 'armaduras', 'dlcs', 'trilha', 'detalhes'],   // abas que ficam escondidas do menu
-  secoesExtra: ['comparacoes', 'enigmas', 'finais', 'ngmais', 'segredos', 'documentos', 'simbolismo', 'teorias', 'radio', 'rabiscos', 'comportamentos', 'inspiracoes'],   // páginas extras ligadas neste jogo
+  ocultas: ['armaduras', 'dlcs', 'detalhes'],   // abas que ficam escondidas do menu
+  secoesExtra: ['comparacoes', 'enigmas', 'finais', 'ngmais', 'segredos', 'documentos', 'simbolismo', 'teorias', 'radio', 'rabiscos', 'comportamentos', 'inspiracoes', 'colecionaveis'],   // páginas extras ligadas neste jogo
   rotulos: { equipamentos: { pt: 'Armas', en: 'Weapons' } },   // a aba Equipamentos aparece como Armas
   descoberto: { jogabilidade: 40, roteiro: 60, personagens: 40, bestiario: 40, equipamentos: 50, mapas: 20, curiosidades: 30, comparacoes: 40, enigmas: 60, finais: 70, ngmais: 50, segredos: 30, documentos: 30, simbolismo: 20, teorias: 20, radio: 50, rabiscos: 20, comportamentos: 50, trofeus: 90, perdiveis: 70 },
   notas: {
