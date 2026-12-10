@@ -259,36 +259,43 @@ function jPersFrase(x) {
   return `<blockquote class="pe-frase pe-frase-face"><span class="pe-sec-t">${P.frase}</span>${esc(txt)}${f.de ? `<cite>${esc(L(f.de))}</cite>` : ''}</blockquote>`
 }
 function jFichaPers(x) {
+  /* Ficha de personagem em card EXPANSÍVEL (sempre fechado ao abrir a página). Rosto (sempre visível): retrato com o nome em destaque por cima,
+     função, tag da voz, pontos fortes (tags). Ao abrir: frase em destaque, Sobre (resumo), História (descricao), Informações gerais
+     (dados + jogo + fisico, em pares rótulo/valor: primeira aparição, relações, hábitos, missões, altura, cabelo...) e Curiosidades (mais/curiosidades). Tudo opcional. */
   const P = jt('pe')
-  const dados = (x.dados || []).map(t => `<div><dt>${esc(L(t.rot))}</dt><dd>${esc(L(t.v))}</dd></div>`).join('')
-  const lista = rs => `<dl class="bs-stats">${rs.map(t => `<div><dt>${esc(L(t.rot))}</dt><dd>${esc(L(t.v))}</dd></div>`).join('')}</dl>`
+  const par = rs => `<dl class="pe-ig">${rs.map(t => `<div><dt>${esc(L(t.rot))}</dt><dd>${esc(L(t.v))}</dd></div>`).join('')}</dl>`
   const hist = x.historia || x.descricao
-  const extra = (hist ? `<div class="pe-sec"><span class="pe-sec-t">${P.desc}</span><p>${esc(L(hist))}</p></div>` : '')
-    + (x.fisico && x.fisico.length ? `<div class="pe-sec"><span class="pe-sec-t">${P.fisico}</span>${lista(x.fisico)}</div>` : '')
-    + (x.jogo && x.jogo.length ? `<div class="pe-sec"><span class="pe-sec-t">${P.jogo}</span>${lista(x.jogo)}</div>` : '')
-    + (x.frases ? `<div class="pe-sec"><span class="pe-sec-t">${P.frases}</span>${x.frases.length ? x.frases.map(f => `<blockquote class="pe-frase">${esc(L(f.t))}${f.de ? `<cite>${esc(L(f.de))}</cite>` : ''}</blockquote>`).join('') : `<p>${P.nenhuma}</p>`}</div>` : '')
-  const mais = (x.mais && x.mais.length) || extra
-    ? `<details class="pe-mais"><summary><span>${P.mais}</span>${x.spoiler ? `<span class="pill warn">${P.spoiler}</span>` : ''}</summary>
-        ${extra}
-        ${x.mais && x.mais.length ? `<ul class="bs-ul">${x.mais.map(t => `<li>${L(t)}</li>`).join('')}</ul>` : ''}
-        </details>` : ''
-  return `<article class="jv-card pe-card" style="--cor:var(--ember)">
-    <div class="pe-faixa">${(x.funcao || x.papel) ? `<span class="mono pe-fn">${esc(L(x.funcao || x.papel))}</span>` : '<span></span>'}${jPersVozTag(x)}</div>
-    <div class="pe-topo">
-      <div class="pe-info">
-        <h3 class="pe-nome">${esc(x.nome)}</h3>
-        ${x.resumo || x.nota ? `<p class="pe-resumo">${esc(L(x.resumo || x.nota))}</p>` : ''}
-        ${x.tags && x.tags.length ? `<span class="bs-locais pe-tags">${x.tags.map(t => `<span>${esc(L(t))}</span>`).join('')}</span>` : ''}
-        ${x.destaques && x.destaques.length ? `<span class="bs-locais pe-dest"><span class="pe-sec-t">${P.dest}</span>${x.destaques.map(t => `<span>${esc(L(t))}</span>`).join('')}</span>` : ''}
-        ${x.demais && x.demais.length ? `<span class="bs-locais pe-dest pe-dest-demais"><span class="pe-sec-t">${P.demais}</span>${x.demais.map(t => `<span>${esc(L(t))}</span>`).join('')}</span>` : ''}
-        ${dados ? `<dl class="bs-stats pe-dados">${dados}</dl>` : ''}
-        ${x.alerta ? `<p class="pe-alerta">${esc(L(x.alerta.t))}${x.alerta.ir ? ` <button class="link" type="button" data-action="jsec" data-sec="${esc(x.alerta.ir)}">${jt('s')[x.alerta.ir]} →</button>` : ''}</p>` : ''}
-      </div>
-      <span class="bs-retrato pe-retrato${x.img ? '' : ' vazio'}">${ICONE_IMG}${x.img ? `<img src="${esc(x.img)}" alt="${esc(x.nome)}" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('vazio');this.remove()">` : ''}</span>
-    </div>
-    ${jPersFrase(x)}
-    ${mais}
-  </article>`
+  const f = x.frase || (x.frases && x.frases[0])
+  const fTxt = f ? (f.pt !== undefined || f.en !== undefined ? L(f) : L(f.t || '')) : ''
+  const extras = (x.frases || []).slice(x.frase ? 0 : 1).filter(k => k && (k.t || k.pt !== undefined || k.en !== undefined))
+  const curios = x.curiosidades || x.mais || []
+  const grupoJogo = (x.dados || []).concat(x.jogo || [])
+  const quote = fTxt
+    ? `<blockquote class="pe-frase pe-frase-dest"><span class="pe-sec-t">${P.frase}</span>${esc(fTxt)}${f.de ? `<cite>${esc(L(f.de))}</cite>` : ''}</blockquote>`
+    : `<p class="pe-frase-vazia">${P.frase}: ${P.sem_frase}</p>`
+  const corpo = quote
+    + (x.resumo || x.nota ? `<div class="pe-sec"><span class="pe-sec-t">${P.sobre}</span><p>${esc(L(x.resumo || x.nota))}</p></div>` : '')
+    + (hist ? `<div class="pe-sec"><span class="pe-sec-t">${P.desc}</span><p>${esc(L(hist))}</p></div>` : '')
+    + (grupoJogo.length || (x.fisico && x.fisico.length)
+      ? `<div class="pe-sec"><span class="pe-sec-t">${P.geral}</span>${grupoJogo.length ? par(grupoJogo) : ''}${x.fisico && x.fisico.length ? `<span class="pe-sub">${P.fisico}</span>${par(x.fisico)}` : ''}</div>` : '')
+    + (x.destaques && x.destaques.length ? `<div class="pe-sec"><span class="pe-sec-t">${P.dest}</span><span class="pe-chips">${x.destaques.map(t => `<span>${esc(L(t))}</span>`).join('')}</span></div>` : '')
+    + (x.demais && x.demais.length ? `<div class="pe-sec"><span class="pe-sec-t">${P.demais}</span><span class="pe-chips">${x.demais.map(t => `<span>${esc(L(t))}</span>`).join('')}</span></div>` : '')
+    + (extras.length ? `<div class="pe-sec"><span class="pe-sec-t">${P.frases}</span>${extras.map(k => `<blockquote class="pe-frase">${esc(L(k.t !== undefined ? k.t : k))}${k.de ? `<cite>${esc(L(k.de))}</cite>` : ''}</blockquote>`).join('')}</div>` : '')
+    + (curios.length ? `<div class="pe-sec"><span class="pe-sec-t">${P.curio}</span><ul class="bs-ul">${curios.map(t => `<li>${L(t)}</li>`).join('')}</ul></div>` : '')
+    + (x.alerta ? `<p class="pe-nota">${esc(L(x.alerta.t))}${x.alerta.ir ? ` <button class="link" type="button" data-action="jsec" data-sec="${esc(x.alerta.ir)}">${jt('s')[x.alerta.ir]} →</button>` : ''}</p>` : '')
+  return `<details class="jv-card pe-card" style="--cor:var(--ember)">
+    <summary class="pe-face">
+      <span class="bs-retrato pe-retrato pe-hero${x.img ? '' : ' vazio'}">${ICONE_IMG}${x.img ? `<img src="${esc(x.img)}" alt="${esc(x.nome)}" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('vazio');this.remove()">` : ''}${(x.funcao || x.papel) ? `<span class="mono pe-fn">${esc(L(x.funcao || x.papel))}</span>` : ''}</span>
+      <h3 class="pe-nome">${esc(x.nome)}</h3>
+      <span class="pe-face-info">
+        ${jPersVozTag(x)}
+        ${x.spoiler ? `<span class="pill warn">${P.spoiler}</span>` : ''}
+        ${x.tags && x.tags.length ? `<span class="pe-tg">${x.tags.map(t => `<span>${esc(L(t))}</span>`).join('')}</span>` : ''}
+        <span class="pe-abrir mono" aria-hidden="true"><span class="pe-t-abrir">${P.ver}</span><span class="pe-t-fechar">${P.rec}</span></span>
+      </span>
+    </summary>
+    <div class="pe-corpo">${corpo}</div>
+  </details>`
 }
 function jCardPers(x) {
   return jFichaPers(x)

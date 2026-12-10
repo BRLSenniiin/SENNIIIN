@@ -386,8 +386,12 @@ function atualizarRail() {
   prox.disabled = r.scrollLeft >= r.scrollWidth - r.clientWidth - 4
 }
 
+/* Guias do mais recente para o mais antigo, pela data JOGOS[id].atualizado (AAAA-MM-DD). Empate ou sem data: vale a ordem da lista GUIAS. Usada na faixa "Últimos guias" e no painel da busca. */
+function guiasRecentes() {
+  return GUIAS.map((g, i) => ({ g, i, d: ((JOGOS[g.id] || {}).atualizado || '') })).sort((a, b) => (b.d > a.d ? 1 : b.d < a.d ? -1 : a.i - b.i)).map(x => x.g)
+}
 function renderUltimos() {
-  $('g-ultimos').innerHTML = GUIAS.slice(0, LIMITES.ultimos).map(cardPoster).join('') + `
+  $('g-ultimos').innerHTML = guiasRecentes().slice(0, LIMITES.ultimos).map(cardPoster).join('') + `
     <div class="poster poster-slot">
       <span class="poster-img" aria-hidden="true">···</span>
       <span class="poster-info"><b class="poster-nome">${tx('slot_h')}</b></span>
