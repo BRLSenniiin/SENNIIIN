@@ -279,6 +279,52 @@ const GUIAS = [
     tags: { pt: ['Sobrevivência', 'Todos offline', 'Troféus ocultos', 'Guia em base'], en: ['Survival', 'All offline', 'Hidden trophies', 'Guide in progress'] },
     resumo: { pt: 'Platina de sobrevivência e paciência: 29 troféus, todos offline e quase todos ocultos. Guia em base, com o sistema pronto e o conteúdo chegando.', en: 'A platinum of survival and patience: 29 trophies, all offline and almost all hidden. Guide in progress, with the system ready and content on the way.' }
   },
+  // SHADOW OF THE COLOSSUS (remake da Bluepoint Games; PS4, 6/fev/2018): guia em BASE, só o sistema.
+  // Confirmado: 38 troféus (1 platina, 5 ouros, 7 pratas, 25 bronzes), todos offline; 2 perdíveis (Dormin's Rage, Seeking Salvation); 5–6 jogatinas + Ataque ao Tempo nas duas dificuldades (PowerPyx).
+  // PROVISÓRIO: dif 6 (PowerPyx dá 5–6) e 20–30 h (PowerPyx); playthroughs 5 (piso do intervalo 5–6); raridade não preenchida; progresso estimado.
+  {
+    id: 'shadow-of-the-colossus',
+    jogo: 'Shadow of the Colossus',
+    subtitulo: { pt: 'Aventura · Remake de 2018', en: 'Adventure · 2018 remake' },
+    plataformas: ['PS4', 'PS5'],
+    href: '#jogo/shadow-of-the-colossus',
+    hue: 45,
+    platina: true,
+    trofeus: 38,
+    dif: 6,
+    horasMin: 20,
+    horasMax: 30,
+    playthroughs: 5,
+    perdiveis: 2,
+    colecionaveis: null,
+    raridade: null,
+    progresso: 5,
+    tags: { pt: ['Aventura', 'Todos offline', 'Várias jogatinas', 'Guia em base'], en: ['Adventure', 'All offline', 'Multiple playthroughs', 'Guide in progress'] },
+    resumo: { pt: 'Platina de chefes e repetição: 38 troféus, todos offline, com várias jogatinas e o Ataque ao Tempo nas duas dificuldades. Guia em base, com o sistema pronto e o conteúdo chegando.', en: 'A platinum of bosses and repetition: 38 trophies, all offline, with several playthroughs and Time Attack on both difficulties. Guide in progress, with the system ready and content on the way.' }
+  },
+  // VAMPYR (DONTNOD Entertainment; PS4, jun/2018): guia em BASE, só o sistema.
+  // Confirmado: 29 troféus (1 platina, 5 ouros, 17 pratas, 6 bronzes), todos offline (PowerPyx, PlatPrices). Mínimo de 2 jogatinas (Gamepressure). 15 perdíveis (PowerPyx).
+  // PROVISÓRIO: dif 4 (PlatPrices; PowerPyx dá 5) e 25–35 h (PlatPrices); raridade não preenchida; progresso estimado.
+  {
+    id: 'vampyr',
+    jogo: 'Vampyr',
+    subtitulo: { pt: 'RPG de ação · Londres, 1918', en: 'Action RPG · London, 1918' },
+    plataformas: ['PS4', 'PS5', 'Xbox One', 'Switch', 'PC'],
+    href: '#jogo/vampyr',
+    hue: 350,
+    platina: true,
+    trofeus: 29,
+    dif: 4,
+    horasMin: 25,
+    horasMax: 35,
+    playthroughs: 2,
+    perdiveis: 15,
+    colecionaveis: null,
+    raridade: null,
+    progresso: 5,
+    tags: { pt: ['RPG de ação', 'Todos offline', 'Duas jogatinas', 'Guia em base'], en: ['Action RPG', 'All offline', 'Two playthroughs', 'Guide in progress'] },
+    resumo: { pt: 'Platina de escolhas e vampiros: 29 troféus, todos offline, com duas jogatinas e vários perdíveis. Guia em base, com o sistema pronto e o conteúdo chegando.', en: 'A platinum of choices and vampires: 29 trophies, all offline, with two playthroughs and several missables. Guide in progress, with the system ready and content on the way.' }
+  },
   // RED DEAD REDEMPTION 2 (Rockstar, 2018; PS4, jogável no PS5): guia em BASE, só o sistema.
   // Confirmado: 52 troféus, com platina. Os 52 só entram na aba Troféus quando você preencher.
   // PROVISÓRIO: dif (5), horasMin/horasMax (60/90), playthroughs (1), perdiveis (0 = ainda não levantado) e progresso são estimativas minhas, a conferir no PS5.
@@ -324,6 +370,28 @@ const GUIAS = [
     progresso: 5,
     tags: { pt: ['Souls', 'Três jogatinas', 'NPCs a vigiar', 'Guia em base'], en: ['Souls', 'Three playthroughs', 'NPCs to watch', 'Guide in progress'] },
     resumo: { pt: 'Platina da FromSoftware que pede três jogatinas e atenção aos NPCs, para não bloquear magias e itens. Guia em base, com o sistema pronto e o conteúdo chegando.', en: 'A FromSoftware platinum that asks for three playthroughs and care with NPCs, so you do not lock spells and items. Guide in progress, with the system ready and the content coming.' }
+  },
+  // VIRGINIA (Variable State, 2016; PS4, vale no PS5): guia em BASE. Troféus: 18 (1 platina, 9 ouros, 6 pratas, 2 bronzes).
+  // PROVISÓRIO: dif (1), horasMin/horasMax (3/4), playthroughs (1), perdiveis (0 = ainda não levantado), raridade (null) e progresso são estimativas minhas, a conferir por quem platinou.
+  {
+    id: 'virginia',
+    jogo: 'Virginia',
+    subtitulo: { pt: 'Mistério investigativo · FBI, 1992', en: 'Investigative mystery · FBI, 1992' },
+    plataformas: ['PS4', 'PS5', 'Xbox One', 'PC'],
+    href: '#jogo/virginia',
+    hue: 12,
+    platina: true,
+    trofeus: 18,
+    dif: 1,
+    horasMin: 3,
+    horasMax: 4,
+    playthroughs: 1,
+    perdiveis: 0,
+    colecionaveis: null,
+    raridade: null,
+    progresso: 5,
+    tags: { pt: ['Mistério', 'Narrativo', 'Platina curta', 'Guia em base'], en: ['Mystery', 'Narrative', 'Short platinum', 'Guide in progress'] },
+    resumo: { pt: 'Platina curta de um jogo investigativo em primeira pessoa: 18 troféus, todos offline. Guia em base, com o sistema pronto e o conteúdo chegando.', en: 'A short platinum from a first-person investigative game: 18 trophies, all offline. Guide in progress, with the system ready and the content coming.' }
   }
   // TODO: adicionar novos guias aqui conforme forem concluídos (sempre com pt e en)
 ]
