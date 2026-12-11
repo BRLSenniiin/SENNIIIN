@@ -342,16 +342,18 @@ function jRelacao(d, sec) {
      d: { pt, en } (texto; linha em branco = novo parágrafo), pontos: [ { pt, en }, ... ] (opcional), fonte: 'Nome do local' (só o nome, sem link),
      conf: 'dev' | 'apontada' (opcional: confirmada pelos desenvolvedores / semelhança apontada) } ]
    Se nenhum item tiver nome, a aba segue como texto corrido (blocos h, p, ul...). Notas: d.notas.inspiracoes (opcional). */
-Object.assign(JT.pt, { ins: { conf_dev: 'Confirmada pelos desenvolvedores', conf_ap: 'Semelhança apontada', fonte: 'Fonte:' } })
-Object.assign(JT.en, { ins: { conf_dev: 'Confirmed by the developers', conf_ap: 'Similarity pointed out', fonte: 'Source:' } })
+Object.assign(JT.pt, { ins: { conf_dev: 'Confirmada pelos desenvolvedores', conf_ap: 'Semelhança apontada', fonte: 'Fonte:', abrir: 'Ver mais', fechar: 'Fechar' } })
+Object.assign(JT.en, { ins: { conf_dev: 'Confirmed by the developers', conf_ap: 'Similarity pointed out', fonte: 'Source:', abrir: 'See more', fechar: 'Close' } })
+/* Destaque de foco: no texto e nos pontos, [[palavra ou trecho]] vira marca-texto (<mark class="ins-dest">). */
+const insDest = t => esc(t).replace(/\[\[(.+?)\]\]/g, '<mark class="ins-dest">$1</mark>')
 function jInspiracoes(d, sec) {
   const T = jt('ins')
   const card = x => {
     const nome = L(x.nome || ''), imgs = (x.imgs || []).length ? x.imgs : ['']
-    const ps = L(x.d || '').split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('')
-    const pts = (x.pontos || []).length ? `<ul class="ins-pontos">${x.pontos.map(p => `<li>${esc(L(p))}</li>`).join('')}</ul>` : ''
+    const ps = L(x.d || '').split(/\n\s*\n/).filter(Boolean).map(p => `<p>${insDest(p)}</p>`).join('')
+    const pts = (x.pontos || []).length ? `<ul class="ins-pontos">${x.pontos.map(p => `<li>${insDest(L(p))}</li>`).join('')}</ul>` : ''
     const conf = x.conf === 'dev' || x.conf === 'apontada' ? `<span class="mono ins-conf ${x.conf}">${esc(x.conf === 'dev' ? T.conf_dev : T.conf_ap)}</span>` : ''
-    return `<article class="ins-card"><div class="ins-img">${bsGif(imgs, nome)}<span class="ins-fio" aria-hidden="true"></span></div><div class="ins-txt"><div class="ins-meta">${x.tipo ? `<span class="mono ins-tipo">${esc(L(x.tipo))}</span>` : ''}${conf}</div><h3>${esc(nome)}</h3>${ps}${pts}${x.fonte ? `<p class="mono ins-fonte">${esc(T.fonte)} ${esc(L(x.fonte))}</p>` : ''}</div></article>`
+    return `<details class="ins-card"><summary class="ins-sum"><span class="ins-sum-t"><span class="ins-meta">${x.tipo ? `<span class="mono ins-tipo">${esc(L(x.tipo))}</span>` : ''}${conf}</span><h3>${esc(nome)}</h3></span><span class="ins-abrir" aria-hidden="true"><span class="mono ins-abrir-t"><span class="ins-t-ab">${esc(T.abrir)}</span><span class="ins-t-fe">${esc(T.fechar)}</span></span><svg class="ins-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="ins-corpo"><div class="ins-img">${bsGif(imgs, nome)}<span class="ins-fio" aria-hidden="true"></span></div><div class="ins-txt">${ps}${pts}${x.fonte ? `<p class="mono ins-fonte">${esc(T.fonte)} ${esc(L(x.fonte))}</p>` : ''}</div></div></details>`
   }
   return `${jCab(sec)}${d.notas && d.notas[sec] ? jNota(L(d.notas[sec])) : ''}<div class="ins-lista">${d[sec].map(card).join('')}</div>`
 }
