@@ -542,6 +542,7 @@ function jGrupos(itens, chave, rotulo, card) {          // agrupa por categoria,
    { h }  título de seção          { p }  parágrafo (aceita <strong> e <em>)    { ul: [ ... ] }  lista
    { destaque }  quadro de aviso   { ir: 'secao', t }  link para outra seção
    { img: 'imagens/x.jpg' (ou '' = moldura vazia), alt, leg, razao: '16 / 9' }  imagem grande com legenda
+   { img: ..., lado: 'esq' | 'dir' }  mesma imagem, mas ao lado do texto (o texto seguinte contorna a figura)
    Dentro de p, ul e destaque: [[id|palavra]] vira palavra-chave clicável (imagem em refs[id], veja jRefAbrir) */
 /* Palavra-chave com linha: [[id|palavra]] no texto vira um botão na cor do site. Ao clicar, abre a figura d.refs[id]
    logo depois do parágrafo e uma linha SVG liga a palavra à imagem (a linha corre pela margem esquerda, sem cobrir o texto).
@@ -558,7 +559,7 @@ function jBloco(b) {
   if (b.ir) return `<p><button class="link" type="button" data-action="jsec" data-sec="${esc(b.ir)}">${esc(L(b.t))}</button></p>`
   if ('img' in b) {
     const foto = b.img ? `<img src="${esc(b.img)}" alt="${esc(L(b.alt || ''))}" loading="lazy" decoding="async" onerror="this.remove()">` : ''
-    return `<figure class="jv-fig" style="--razao:${esc(b.razao || '16 / 9')}"><div class="jv-fig-img">${ICONE_IMG}${foto}</div>${b.leg ? `<figcaption>${esc(L(b.leg))}</figcaption>` : ''}</figure>`
+    return `<figure class="jv-fig${b.lado ? ' jv-fig-lado jv-fig-' + (b.lado === 'esq' ? 'esq' : 'dir') : ''}" style="--razao:${esc(b.razao || '16 / 9')}"><div class="jv-fig-img">${ICONE_IMG}${foto}</div>${b.leg ? `<figcaption>${esc(L(b.leg))}</figcaption>` : ''}</figure>`
   }
   return ''
 }

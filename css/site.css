@@ -1100,6 +1100,12 @@
   .jv-art > .jv-art-card + .jv-art-card { margin-top: .6rem; }
   @media (max-width: 560px) { .jv-art-card { grid-template-columns: 1fr; } }
   .jv-art > .jv-fig { margin-block: clamp(24px, 4vw, 40px); }
+  /* imagem ao lado do texto (bloco { img, lado: 'esq' | 'dir' }): flutua dentro da coluna de leitura de 46rem e o texto seguinte contorna */
+  .jv-art > .jv-fig-lado { float: right; width: clamp(9rem, 38vw, 18rem); margin: .3rem max(0px, calc(100% - 46rem)) 1rem 1.4rem; }
+  .jv-art > .jv-fig-esq { float: left; margin: .3rem 1.4rem 1rem 0; }
+  .jv-art > .jv-fig-lado + * { margin-top: 0; }
+  .jv-art > .jv-art-h { clear: both; }
+  .jv-art:has(> .jv-fig-lado)::after { content: ''; display: block; clear: both; }
   /* Novidades do guia: card clicável na lista e página própria de cada novidade */
   .jv-nov { display: block; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; overflow: hidden; transition: transform .2s, border-color .2s; }
   .jv-nov-thumb { display: block; margin: -1.1rem -1.1rem 1rem -1.4rem; aspect-ratio: 16 / 9; overflow: hidden; background: var(--line); }
@@ -1994,8 +2000,8 @@
 
 
   /* ── INSPIRAÇÕES: cartão com a imagem (PNG) à esquerda, um fio único e o texto à direita; no celular a imagem sobe e o fio fica na vertical ── */
-  .ins-lista { display: grid; gap: clamp(1rem, 3vw, 1.6rem); }
-  .ins-card { display: grid; justify-items: center; row-gap: 2.6rem; padding: clamp(.9rem, 2.4vw, 1.5rem); background: var(--card); border: 1px solid var(--line); border-radius: var(--r); }
+  .ins-lista { display: grid; gap: clamp(.8rem, 2.4vw, 1.2rem); }
+  .ins-card { display: grid; justify-items: center; align-content: start; row-gap: 2rem; padding: clamp(.7rem, 2vw, 1.1rem); background: var(--card); border: 1px solid var(--line); border-radius: var(--r); }
   .ins-det { width: 100%; min-width: 0; }
   .ins-det > summary { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .9rem; cursor: pointer; list-style: none; }   /* só o título fica à mostra; o resto abre */
   .ins-det > summary::-webkit-details-marker { display: none; }
@@ -2011,26 +2017,28 @@
   .ins-det[open] .ins-seta { transform: rotate(180deg); background: var(--ember-d, transparent); }
   @media (hover: hover) { .ins-det > summary:hover .ins-seta { background: var(--ember-d, transparent); } }
   .ins-dest { padding: 0 .2em; margin: 0 -.05em; background: linear-gradient(transparent 55%, color-mix(in srgb, var(--ember) 42%, transparent) 55%); color: var(--text); font-weight: 700; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-  .ins-img { position: relative; width: 100%; max-width: 46rem; min-width: 0; }   /* imagem sempre visível, centrada, acima do título */
+  .ins-img { position: relative; width: 100%; max-width: 30rem; min-width: 0; }   /* imagem sempre visível, centrada, acima do título */
   .ins-img .jv-fig { margin: 0; }
   .ins-img .jv-fig-img img { object-fit: contain; }
   .ins-img .bs-gal-faixa > .jv-fig { flex-basis: 100%; }   /* um slide por vez, sem mostrar a ponta do próximo */
-  .ins-fio { position: absolute; left: 50%; top: 100%; width: 2px; height: 2.2rem; margin: 0 0 0 -1px; background: linear-gradient(180deg, var(--ember), var(--line2)); }
+  .ins-fio { position: absolute; left: 50%; top: 100%; width: 2px; height: 1.6rem; margin: 0 0 0 -1px; background: linear-gradient(180deg, var(--ember), var(--line2)); }
   .ins-fio::before, .ins-fio::after { content: ''; position: absolute; left: 50%; width: 9px; height: 9px; margin-left: -4.5px; border: 2px solid var(--ember); border-radius: 50%; }
   .ins-fio::before { top: -4px; background: var(--ember); }
   .ins-fio::after { bottom: -4px; background: var(--card); border-color: var(--line2); }
-  .ins-txt { min-width: 0; max-width: 62ch; margin: 1.2rem auto 0; padding-top: 1.2rem; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; align-content: center; overflow-wrap: anywhere; text-align: left; }
+  .ins-txt { min-width: 0; max-width: 62ch; margin: 1rem auto 0; padding-top: 1rem; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; align-content: center; overflow-wrap: anywhere; text-align: left; }
   .ins-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .7rem; }
   .ins-meta:empty { display: none; }
   .ins-tipo { color: var(--ember); }
   .ins-conf { padding: .12rem .55rem; border: 1px solid currentColor; border-radius: 999px; }
   .ins-conf.dev { color: var(--sage); background: var(--sage-d); }
   .ins-conf.apontada { color: var(--butter); background: var(--butter-d); }
-  .ins-sum-t h3, .ins-txt h3 { font: 800 clamp(1.35rem, 2.6vw, 1.8rem)/1.08 var(--f-display); letter-spacing: -.02em; color: var(--text); }
-  .ins-txt p { color: var(--dim); font-size: 1rem; line-height: 1.65; }
+  .ins-sum-t h3, .ins-txt h3 { font: 800 clamp(1.1rem, 2.1vw, 1.4rem)/1.1 var(--f-display); letter-spacing: -.02em; color: var(--text); }
+  .ins-txt p { color: var(--dim); font-size: .94rem; line-height: 1.6; }
   .ins-pontos { list-style: none; display: grid; gap: .45rem; }
-  .ins-pontos li { position: relative; padding-left: 1.1rem; color: var(--dim); font-size: .95rem; line-height: 1.55; }
+  .ins-pontos li { position: relative; padding-left: 1.1rem; color: var(--dim); font-size: .9rem; line-height: 1.5; }
   .ins-pontos li::before { content: ''; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--ember); }
+  /* PC: duas colunas; cada cartão abre sem esticar o vizinho. No celular segue uma coluna. */
+  @media (min-width: 860px) { .ins-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
   .ins-txt .ins-fonte { color: var(--mute); font-size: .7rem; line-height: 1.5; text-transform: none; letter-spacing: .04em; }
 
   /* ── NOTÍCIAS (aba do topo): faixa de cards recentes + cards grandes ── */
