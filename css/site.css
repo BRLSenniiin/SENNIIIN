@@ -1483,6 +1483,8 @@
   .jv-nov-idx .mono { color: var(--ember); }
   .jv-nov-idx ol { margin-top: .6rem; padding-left: 1.3rem; display: grid; gap: .35rem; }
   .jv-nov-idx li::marker { color: var(--ember); font-family: var(--f-mono); }
+  .jv-nov-idx li { min-width: 0; }
+  .jv-nov-idx .link { text-align: left; white-space: normal; overflow-wrap: anywhere; }   /* títulos longos de tópicos quebram a linha em vez de passar do card (mesmo ajuste do índice das Curiosidades) */
   .jv-nov-pag .jv-art-h { scroll-margin-top: 5.5rem; }
   .jv-nov-viz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: .8rem; margin-top: clamp(32px, 6vw, 56px); padding-top: 1.4rem; border-top: 1px solid var(--line); }
   .jv-nov-viz-b { display: grid; gap: .3rem; text-align: left; font: inherit; color: inherit; cursor: pointer; padding: .9rem 1.1rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); transition: border-color .2s; }
