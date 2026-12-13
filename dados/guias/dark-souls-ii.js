@@ -38,17 +38,17 @@ JOGOS['dark-souls-ii'] = {
     { ul: [ { pt: 'Item de lista de exemplo.', en: 'Example list item.' } ] }
   ],
   roteiro: [                     // aba "Guia": o roteiro em etapas; status 'base' = rascunho
-    { id: 'etapa-1-primeira-jogatina', setor: 'Etapa 1', status: 'base', img: '',
+    { id: 'etapa-1-primeira-jogatina', setor: { pt: 'Etapa 1', en: 'Step 1' }, status: 'base', img: '',
       t: { pt: 'Etapa 1: primeira jogatina (New Game)', en: 'Step 1: first playthrough (New Game)' },
       d: { pt: 'Exemplo: termine a história pela primeira vez, atento ao que pode ser perdido.', en: 'Example: finish the story for the first time, watching out for what can be missed.' },
       legCapa: { pt: '', en: '' },
       corpo: [ { h: { pt: 'Exemplo: o que fazer', en: 'Example: what to do' } }, { p: { pt: 'Descreva o passo aqui.', en: 'Describe the step here.' } } ] },
-    { id: 'etapa-2-new-game-plus', setor: 'Etapa 2', status: 'base', img: '',
+    { id: 'etapa-2-new-game-plus', setor: { pt: 'Etapa 2', en: 'Step 2' }, status: 'base', img: '',
       t: { pt: 'Etapa 2: New Game+', en: 'Step 2: New Game+' },
       d: { pt: 'Exemplo: o que fica para a segunda jogatina.', en: 'Example: what is left for the second playthrough.' },
       legCapa: { pt: '', en: '' },
       corpo: [ { h: { pt: 'Exemplo: o que fazer', en: 'Example: what to do' } }, { p: { pt: 'Descreva o passo aqui.', en: 'Describe the step here.' } } ] },
-    { id: 'etapa-3-new-game-plus-plus', setor: 'Etapa 3', status: 'base', img: '',
+    { id: 'etapa-3-new-game-plus-plus', setor: { pt: 'Etapa 3', en: 'Step 3' }, status: 'base', img: '',
       t: { pt: 'Etapa 3: New Game++ e o que sobrou', en: 'Step 3: New Game++ and what is left' },
       d: { pt: 'Exemplo: a terceira jogatina e a limpeza final.', en: 'Example: the third playthrough and the final cleanup.' },
       legCapa: { pt: '', en: '' },
@@ -84,7 +84,7 @@ JOGOS['dark-souls-ii'] = {
       imgs: [],
       d: { pt: 'Yui Tanimura, um dos diretores do Dark Souls II, contou em entrevista que a série King\'s Field foi o que o levou à indústria de jogos. A série, da própria FromSoftware, é tratada como ponto de partida do estúdio.', en: 'Yui Tanimura, one of the directors of Dark Souls II, said in an interview that the King\'s Field series is what brought him to the game industry. The series, from FromSoftware itself, is treated as one of the studio\'s starting points.' },
       pontos: [ { pt: 'King\'s Field é visto como antecessor espiritual de Demon\'s Souls e Dark Souls.', en: 'King\'s Field is seen as the spiritual predecessor of Demon\'s Souls and Dark Souls.' } ],
-      fonte: 'Spong, Red Bull e Destructoid' }
+      fonte: { pt: 'Spong, Red Bull e Destructoid', en: 'Spong, Red Bull and Destructoid' } }
   ],
   organizacoes: [
     { id: 'way-of-blue', nome: { pt: 'Way of Blue', en: 'Way of Blue' }, tipo: { pt: 'Pacto', en: 'Covenant' }, img: '',
@@ -93,7 +93,7 @@ JOGOS['dark-souls-ii'] = {
       fatos: [ { k: { pt: 'Como entrar', en: 'How to join' }, v: { pt: 'Falar com Crestfallen Saulden, na base da torre de Majula, sem requisito.', en: 'Speak with Crestfallen Saulden at the base of the tower in Majula, no requirement.' } } ] }
   ],
   colecionaveis: [
-    { nome: 'Coração da Névoa Cinzenta (Ashen Mist Heart)', cat: 'desafio', nota: { pt: 'Troféu Ancient Dragon: adquira o Ashen Mist Heart.', en: 'Ancient Dragon trophy: acquire the Ashen Mist Heart.' } }
+    { nome: { pt: 'Coração da Névoa Cinzenta (Ashen Mist Heart)', en: 'Ashen Mist Heart' }, cat: 'desafio', nota: { pt: 'Troféu Ancient Dragon: adquira o Ashen Mist Heart.', en: 'Ancient Dragon trophy: acquire the Ashen Mist Heart.' } }
   ],
   segredos: [
     { id: 'gigantes-escondidos', setor: '', img: '',

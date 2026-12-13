@@ -34,7 +34,7 @@ JOGOS['vampyr'] = {
     { ul: [ { pt: 'Item de lista de exemplo.', en: 'Example list item.' } ] }
   ],
   roteiro: [                     // aba "Guia": o roteiro em etapas; status 'base' = rascunho
-    { id: 'etapa-1-primeira-jogatina', setor: 'Etapa 1', status: 'base', img: '',
+    { id: 'etapa-1-primeira-jogatina', setor: { pt: 'Etapa 1', en: 'Step 1' }, status: 'base', img: '',
       t: { pt: 'Etapa 1: primeira jogatina', en: 'Step 1: first playthrough' },
       d: { pt: 'Exemplo: a primeira partida completa, de onde sai a base dos troféus.', en: 'Example: the first full run, where the base of the trophies comes from.' },
       legCapa: { pt: '', en: '' },

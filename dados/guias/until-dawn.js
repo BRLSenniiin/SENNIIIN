@@ -132,7 +132,7 @@ JOGOS['until-dawn'] = {
            en: 'After finishing the game you can pick a chapter and replay scenes. That is what makes the final trophy cleanup possible, though deaths and survivals still follow your save.' } }
   ],
   roteiro: [                     // aba "Guia": o roteiro em 4 etapas
-    { id: 'etapa-1-todos-vivos', setor: 'Jogatina 1', status: 'base', img: '',
+    { id: 'etapa-1-todos-vivos', setor: { pt: 'Jogatina 1', en: 'Playthrough 1' }, status: 'base', img: '',
       t: { pt: 'Etapa 1: todos vivos', en: 'Step 1: everyone alive' },
       d: { pt: 'Primeira jogatina: os oito sobrevivem, e você coleta itens pelo caminho. Cerca de 5 horas.', en: 'First playthrough: all eight survive, collecting items along the way. About 5 hours.' },
       legCapa: { pt: '', en: '' },
@@ -141,7 +141,7 @@ JOGOS['until-dawn'] = {
         { p: { pt: 'Jogue do começo ao fim mantendo todos vivos. Aproveite para pegar totens, pistas e itens interativos, que contam para vários troféus.', en: 'Play from start to finish keeping everyone alive. Use it to pick up totems, clues and interactables, which count toward several trophies.' } },
         { ul: [ { pt: 'Troféu principal: They All Live.', en: 'Main trophy: They All Live.' }, { pt: 'Também vale para: The Cabin in the Blackwoods e I Know What You Did Last Year.', en: 'Also counts for: The Cabin in the Blackwoods and I Know What You Did Last Year.' } ] }
       ] },
-    { id: 'etapa-2-matt-e-jessica', setor: 'Jogatina 2', status: 'base', img: '',
+    { id: 'etapa-2-matt-e-jessica', setor: { pt: 'Jogatina 2', en: 'Playthrough 2' }, status: 'base', img: '',
       t: { pt: 'Etapa 2: só Matt e Jessica vivos', en: 'Step 2: only Matt and Jessica alive' },
       d: { pt: 'Faça um backup do save e use a seleção de capítulo a partir do Capítulo 8. Cerca de 2 horas.', en: 'Back up your save and use chapter select from Chapter 8. About 2 hours.' },
       legCapa: { pt: '', en: '' },
@@ -150,7 +150,7 @@ JOGOS['until-dawn'] = {
         { p: { pt: 'Antes de começar, copie o save da etapa 1. Pela seleção de capítulo, volte ao Capítulo 8 e deixe os outros personagens morrerem, mantendo só Matt e Jessica.', en: 'Before starting, copy the Step 1 save. Using chapter select, go back to Chapter 8 and let the other characters die, keeping only Matt and Jessica.' } },
         { ul: [ { pt: 'Troféu principal: Only Others Left Alive.', en: 'Main trophy: Only Others Left Alive.' } ] }
       ] },
-    { id: 'etapa-3-todos-mortos', setor: 'Jogatina 3', status: 'base', img: '',
+    { id: 'etapa-3-todos-mortos', setor: { pt: 'Jogatina 3', en: 'Playthrough 3' }, status: 'base', img: '',
       t: { pt: 'Etapa 3: todos mortos', en: 'Step 3: everyone dies' },
       d: { pt: 'Sobrescreva o save ou use um slot novo e deixe todos morrerem. Cerca de 5 horas.', en: 'Overwrite the save or use a new slot and let everyone die. About 5 hours.' },
       legCapa: { pt: '', en: '' },
@@ -159,7 +159,7 @@ JOGOS['until-dawn'] = {
         { p: { pt: 'Em um slot novo (ou sobrescrevendo), jogue fazendo as escolhas que levam à morte de todos.', en: 'In a new slot (or overwriting), play making the choices that lead to everyone\'s death.' } },
         { ul: [ { pt: 'Troféu principal: This Is THE End.', en: 'Main trophy: This Is THE End.' } ] }
       ] },
-    { id: 'etapa-4-limpeza', setor: 'Limpeza', status: 'base', img: '',
+    { id: 'etapa-4-limpeza', setor: { pt: 'Limpeza', en: 'Cleanup' }, status: 'base', img: '',
       t: { pt: 'Etapa 4: limpeza', en: 'Step 4: cleanup' },
       d: { pt: 'Pegue o que sobrou pela seleção de capítulo.', en: 'Pick up what is left using chapter select.' },
       legCapa: { pt: '', en: '' },
@@ -203,7 +203,7 @@ JOGOS['until-dawn'] = {
   perdiveis: [
       {
         cor: 'rose',
-        onde: 'Toda a partida · Whole run',
+        onde: { pt: 'Toda a partida · Whole run', en: 'Whole run' },
         t: { pt: 'Poupar todos os animais', en: 'Spare every animal' },
         d: { pt: 'Condado de Blackwood só vem se o grupo respeitar a vida selvagem da montanha. Atravessa o jogo inteiro e pede um save novo, então o ideal é fazer na primeira jogatina.', en: 'Blackwood Country only comes if the group respects the wildlife of the mountain. It spans the whole game and needs a fresh save, so the best time is the first playthrough.' },
         trofeus: ['blackwood-country'],
@@ -220,7 +220,7 @@ JOGOS['until-dawn'] = {
       },
       {
         cor: 'rose',
-        onde: 'Toda a partida · Whole run',
+        onde: { pt: 'Toda a partida · Whole run', en: 'Whole run' },
         t: { pt: 'Todos vivos até o amanhecer', en: 'Everyone alive until dawn' },
         d: { pt: 'Os oito amigos precisam chegar vivos ao fim. É a base do roteiro: nesta mesma jogatina você também junta os coletáveis, Condado de Blackwood e Precisamos falar sobre o Josh.', en: 'All eight friends must reach the end alive. It is the base of the roadmap: in this same playthrough you also gather the collectibles, Blackwood Country and We Need To Talk About Josh.' },
         trofeus: ['they-all-live'],
@@ -240,7 +240,7 @@ JOGOS['until-dawn'] = {
       },
       {
         cor: 'rose',
-        onde: 'Toda a partida · Whole run',
+        onde: { pt: 'Toda a partida · Whole run', en: 'Whole run' },
         t: { pt: 'O melhor final do Josh', en: 'Josh\'s best ending' },
         d: { pt: 'Pede todos vivos e uma boa relação de todos com o Josh. Dá para fazer na mesma jogatina de Que vivam todos; este passo a passo combina os dois.', en: 'It requires everyone alive and a good relationship between everyone and Josh. It can be done in the same playthrough as They All Live; this step by step combines both.' },
         trofeus: ['we-need-to-talk-about-josh'],
@@ -260,7 +260,7 @@ JOGOS['until-dawn'] = {
       },
       {
         cor: 'butter',
-        onde: 'Toda a partida · Whole run',
+        onde: { pt: 'Toda a partida · Whole run', en: 'Whole run' },
         t: { pt: 'As três linhas de pistas', en: 'The three clue lines' },
         d: { pt: 'Gêmeas, Homem Misterioso e 1952: cada linha tem um troféu de ouro e as pistas se espalham por todos os capítulos. Pegue tudo na jogatina de todos vivos.', en: 'Twins, Mystery Man and 1952: each line has a gold trophy and the clues are spread across all chapters. Collect everything in the everyone-alive playthrough.' },
         trofeus: ['the-tale-of-the-two-sisters', 'you-opened-their-eyes', 'the-fateful-descent'],
@@ -274,7 +274,7 @@ JOGOS['until-dawn'] = {
       },
       {
         cor: 'butter',
-        onde: 'Toda a partida · Whole run',
+        onde: { pt: 'Toda a partida · Whole run', en: 'Whole run' },
         t: { pt: 'Totens e itens interativos', en: 'Totems and interactables' },
         d: { pt: '36 totens (6 tipos, 6 de cada) e 10 itens interativos novos do remake. Os locais mudaram em relação ao jogo de 2015, então o que você sabe do jogo antigo não vale.', en: '36 totems (6 types, 6 of each) and 10 new interactables from the remake. Locations changed from the 2015 game, so what you know from the old game does not apply.' },
         trofeus: ['an-omen', 'its-shining', 'patient-sematary', 'carnival-of-solitude'],
@@ -289,7 +289,7 @@ JOGOS['until-dawn'] = {
       },
       {
         cor: 'butter',
-        onde: 'Cap. 1–2',
+        onde: { pt: 'Cap. 1–2', en: 'Ch. 1–2' },
         t: { pt: 'Brigas no chalé e a selfie', en: 'Lodge fights and the selfie' },
         d: { pt: 'Duas escolhas simples, mas fáceis de passar batido nos primeiros capítulos.', en: 'Two simple choices, but easy to miss in the first chapters.' },
         trofeus: ['lodge-fever', 'one-hour-selfie'],
@@ -301,7 +301,7 @@ JOGOS['until-dawn'] = {
       },
       {
         cor: 'butter',
-        onde: 'Cap. 4',
+        onde: { pt: 'Cap. 4', en: 'Ch. 4' },
         t: { pt: 'A perseguição pela floresta', en: 'The chase through the woods' },
         d: { pt: 'Mike persegue a Jessica sem errar um evento sequer. Se errar, recarregue.', en: 'Mike chases Jessica without missing a single event. If you slip, reload.' },
         trofeus: ['drag-me-through-hell'],
@@ -313,7 +313,7 @@ JOGOS['until-dawn'] = {
       },
       {
         cor: 'butter',
-        onde: 'Cap. 5',
+        onde: { pt: 'Cap. 5', en: 'Ch. 5' },
         t: { pt: 'Sam e o psicopata', en: 'Sam and the Psycho' },
         d: { pt: 'Na perseguição do fim do Capítulo 5, a Sam foge e, se você quiser, ataca. Mas atacar atrapalha o melhor final do Josh.', en: 'In the chase at the end of Chapter 5, Sam runs and, if you want, attacks. But attacking hurts Josh\'s best ending.' },
         trofeus: ['when-a-psycho-calls', 'the-psycho-path'],
@@ -326,7 +326,7 @@ JOGOS['until-dawn'] = {
       },
       {
         cor: 'butter',
-        onde: 'Cap. 5 · 9',
+        onde: { pt: 'Cap. 5 · 9', en: 'Ch. 5 · 9' },
         t: { pt: 'Mike no Sanatório', en: 'Mike in the Sanatorium' },
         d: { pt: 'O lobo precisa viver nos dois capítulos do Sanatório e o Mike precisa escapar dos Wendigos sem erros.', en: 'The wolf must live through both Sanatorium chapters and Mike must escape the Wendigos without mistakes.' },
         trofeus: ['the-skillful-wolf-man', 'an-american-survivor-in-canada'],
@@ -338,7 +338,7 @@ JOGOS['until-dawn'] = {
       },
       {
         cor: 'butter',
-        onde: 'Cap. 5–8',
+        onde: { pt: 'Cap. 5–8', en: 'Ch. 5–8' },
         t: { pt: 'A pistola sinalizadora', en: 'The flare gun' },
         d: { pt: 'Os dois troféus brigam entre si: se a Emily usar a pistola, ela não é mordida e Doeu! não sai.', en: 'The two trophies conflict: if Emily uses the flare gun, she is not bitten and Talk to eM will not unlock.' },
         trofeus: ['just-breathe', 'talk-to-em'],
@@ -350,7 +350,7 @@ JOGOS['until-dawn'] = {
       },
       {
         cor: 'butter',
-        onde: 'Jogatina dos mortos · Deaths run',
+        onde: { pt: 'Jogatina dos mortos · Deaths run', en: 'Deaths run' },
         t: { pt: 'Mortes que dão troféu', en: 'Deaths that give trophies' },
         d: { pt: 'Três bronzes que saem junto com Este É o fim, na jogatina em que todos morrem.', en: 'Three bronzes that come together with This Is THE End, in the playthrough where everyone dies.' },
         trofeus: ['saw-that-coming', 'nightmare-on-ash-street', 'you-let-the-wrong-one-in'],
@@ -362,7 +362,7 @@ JOGOS['until-dawn'] = {
       },
       {
         cor: 'rose',
-        onde: 'Cap. 4–10',
+        onde: { pt: 'Cap. 4–10', en: 'Ch. 4–10' },
         t: { pt: 'Só Matt e Jessica vivos', en: 'Only Matt and Jessica alive' },
         d: { pt: 'Seis morrem, dois vivem. Há duas rotas; escolha uma e faça tudo na mesma sessão, sem fechar o jogo.', en: 'Six die, two live. There are two routes; pick one and do it all in the same session, without quitting.' },
         trofeus: ['only-others-left-alive'],
@@ -378,7 +378,7 @@ JOGOS['until-dawn'] = {
       },
       {
         cor: 'rose',
-        onde: 'Cap. 4–10',
+        onde: { pt: 'Cap. 4–10', en: 'Ch. 4–10' },
         t: { pt: 'Todos mortos', en: 'Everyone dead' },
         d: { pt: 'Mate cada personagem na primeira chance. Combina com os três bronzes de morte e com O caminho do psicopata.', en: 'Kill each character at the first chance. It combines with the three death bronzes and with The Psycho Path.' },
         trofeus: ['this-is-the-end'],
@@ -393,7 +393,7 @@ JOGOS['until-dawn'] = {
       },
       {
         cor: 'butter',
-        onde: 'Pós-jogo · Post-game',
+        onde: { pt: 'Pós-jogo · Post-game', en: 'Post-game' },
         t: { pt: 'Mudar o passado', en: 'Changing the past' },
         d: { pt: 'Depois de terminar o jogo, refaça o Prólogo com escolhas diferentes das da primeira vez. Dá para fazer a qualquer momento depois de A cabana em Blackwood.', en: 'After finishing the game, replay the Prologue with choices different from the first time. You can do it any time after The Cabin in the Blackwoods.' },
         trofeus: ['fatal-destination'],
@@ -412,13 +412,13 @@ JOGOS['until-dawn'] = {
       corpo: [ { h: { pt: 'O que já existe', en: 'What already exists' } }, { ul: [ { pt: 'Visão geral e jogabilidade.', en: 'Overview and gameplay.' }, { pt: 'Roteiro e perdíveis.', en: 'Roadmap and missables.' }, { pt: 'Lista dos 29 troféus.', en: 'The 29-trophy list.' } ] } ] }
   ],
   trilha: [
-      { por: 'Mark Korven', t: 'Trilha nova do remake (Mark Korven)', onde: { pt: 'Durante todo o jogo', en: 'Throughout the game' }, d: { pt: 'O remake traz uma trilha nova, composta por Mark Korven, que estreou em videogames com este jogo. Ele é conhecido pelos filmes A Bruxa e O Farol.', en: 'The remake has a new score by Mark Korven, whose first video game this is. He is known for the films The Witch and The Lighthouse.' } },
+      { por: 'Mark Korven', t: { pt: 'Trilha nova do remake (Mark Korven)', en: 'New remake soundtrack (Mark Korven)' }, onde: { pt: 'Durante todo o jogo', en: 'Throughout the game' }, d: { pt: 'O remake traz uma trilha nova, composta por Mark Korven, que estreou em videogames com este jogo. Ele é conhecido pelos filmes A Bruxa e O Farol.', en: 'The remake has a new score by Mark Korven, whose first video game this is. He is known for the films The Witch and The Lighthouse.' } },
       { por: 'Mae Stephens', t: 'Out of the Shadows', onde: { pt: 'Abertura e créditos', en: 'Opening and credits' }, d: { pt: 'Música de abertura nova do remake, escrita para a sequência de título. A artista, antes sem contrato, foi escolhida depois de uma demo.', en: 'The remake\'s new opening song, written for the title sequence. The artist, previously unsigned, was picked after a demo.' } },
       { por: 'So Below', t: 'Forgive and Forget', onde: { pt: 'Abertura e créditos', en: 'Opening and credits' }, d: { pt: 'Música feita sob medida para os créditos finais.', en: 'A song made to order for the end credits.' } },
       { por: 'Purity Ring', t: 'Obedear', onde: { pt: 'Cenas do jogo', en: 'Game scenes' }, d: { pt: 'Toca no Prólogo, no laptop da Hannah.', en: 'Plays in the Prologue, on Hannah\'s laptop.' } },
       { por: 'Maverick Sabre', t: 'Let Me Go', onde: { pt: 'Cenas do jogo', en: 'Game scenes' }, d: { pt: 'Toca no celular da Jessica, na caminhada até a cabana (Capítulo 2).', en: 'Plays on Jessica\'s phone during the walk to the cabin (Chapter 2).' } },
       { por: 'SG Lewis', t: 'Warm', onde: { pt: 'Cenas do jogo', en: 'Game scenes' }, d: { pt: 'Toca na guerra de bolas de neve entre Jessica e Mike.', en: 'Plays during the snowball fight between Jessica and Mike.' } },
-      { por: 'Lucy Hayes', t: 'In For The Kill (cover de La Roux)', onde: { pt: 'Cenas do jogo', en: 'Game scenes' }, d: { pt: 'Versão nova gravada para o jogo. Toca na cena da pegadinha cruel, com a Hannah se preparando para ver o Mike.', en: 'A new version recorded for the game. Plays in the cruel prank scene, with Hannah getting ready to see Mike.' } },
+      { por: 'Lucy Hayes', t: { pt: 'In For The Kill (cover de La Roux)', en: 'In For The Kill (La Roux cover)' }, onde: { pt: 'Cenas do jogo', en: 'Game scenes' }, d: { pt: 'Versão nova gravada para o jogo. Toca na cena da pegadinha cruel, com a Hannah se preparando para ver o Mike.', en: 'A new version recorded for the game. Plays in the cruel prank scene, with Hannah getting ready to see Mike.' } },
       { por: 'Delegation', t: 'Oh Honey', onde: { pt: 'Cenas do jogo', en: 'Game scenes' }, d: { pt: 'Toca quando a Sam está no banho.', en: 'Plays when Sam is in the bath.' } },
       { por: 'Jason Graves', t: 'O Death', onde: { pt: 'Cenas do jogo', en: 'Game scenes' }, d: { pt: 'A música-tema do jogo original, de 2015. No remake a abertura mudou, mas ela ainda pode ser ouvida pelos fones da Sam se você ficar parada no banho.', en: 'The theme of the 2015 original game. The remake changed the opening, but you can still hear it through Sam\'s headphones if you stay still in the bath.' } }
   ],
@@ -440,7 +440,7 @@ JOGOS['until-dawn'] = {
     { nome: 'Will Byles', cargo: { pt: 'Diretor do jogo original', en: 'Original game director' }, neste: { pt: 'Dirigiu o Until Dawn de 2015 na Supermassive Games.', en: 'Directed the 2015 Until Dawn at Supermassive Games.' },
       trabalhos: [ { t: 'Until Dawn', ano: 2015, tipo: 'jogo', papel: { pt: 'Diretor', en: 'Director' } } ] },
     { nome: 'Mark Korven', cargo: { pt: 'Compositor do remake', en: 'Remake composer' }, neste: { pt: 'Compôs a trilha nova do remake, a sua estreia em videogames.', en: 'Composed the remake\'s new score, his video game debut.' },
-      trabalhos: [ { t: 'Until Dawn (remake)', ano: 2024, tipo: 'jogo', papel: { pt: 'Compositor', en: 'Composer' } }, { t: 'A Bruxa', ano: 2015, tipo: 'filme', papel: { pt: 'Compositor', en: 'Composer' } }, { t: 'O Farol', ano: 2019, tipo: 'filme', papel: { pt: 'Compositor', en: 'Composer' } } ] },
+      trabalhos: [ { t: 'Until Dawn (remake)', ano: 2024, tipo: 'jogo', papel: { pt: 'Compositor', en: 'Composer' } }, { t: { pt: 'A Bruxa', en: 'The Witch' }, ano: 2015, tipo: 'filme', papel: { pt: 'Compositor', en: 'Composer' } }, { t: { pt: 'O Farol', en: 'The Lighthouse' }, ano: 2019, tipo: 'filme', papel: { pt: 'Compositor', en: 'Composer' } } ] },
     { nome: 'Jason Graves', cargo: { pt: 'Compositor do jogo original', en: 'Original game composer' }, neste: { pt: 'Compôs a trilha do Until Dawn de 2015, incluindo a música-tema "O Death".', en: 'Composed the 2015 Until Dawn score, including the theme "O Death".' },
       trabalhos: [ { t: 'Until Dawn', ano: 2015, tipo: 'jogo', papel: { pt: 'Compositor', en: 'Composer' } } ] },
     { nome: 'Larry Fessenden', cargo: { pt: 'Roteirista do jogo original', en: 'Original game writer' }, neste: { pt: 'Um dos roteiristas do Until Dawn de 2015.', en: 'One of the writers of the 2015 Until Dawn.' } },

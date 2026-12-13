@@ -38,12 +38,12 @@ JOGOS['red-dead-redemption-2'] = {
     { ul: [ { pt: 'Item de lista de exemplo.', en: 'Example list item.' } ] }
   ],
   roteiro: [                     // aba "Guia": o roteiro em etapas; status 'base' = rascunho
-    { id: 'etapa-1-historia', setor: 'Etapa 1', status: 'base', img: '',
+    { id: 'etapa-1-historia', setor: { pt: 'Etapa 1', en: 'Step 1' }, status: 'base', img: '',
       t: { pt: 'Etapa 1: história principal', en: 'Step 1: main story' },
       d: { pt: 'Exemplo: siga a história até o fim; é daqui que vem a maior parte dos troféus.', en: 'Example: follow the story to the end; most trophies come from here.' },
       legCapa: { pt: '', en: '' },
       corpo: [ { h: { pt: 'Exemplo: o que fazer', en: 'Example: what to do' } }, { p: { pt: 'Descreva o passo aqui.', en: 'Describe the step here.' } } ] },
-    { id: 'etapa-2-limpeza', setor: 'Etapa 2', status: 'base', img: '',
+    { id: 'etapa-2-limpeza', setor: { pt: 'Etapa 2', en: 'Step 2' }, status: 'base', img: '',
       t: { pt: 'Etapa 2: limpar o que sobrou', en: 'Step 2: clean up what is left' },
       d: { pt: 'Exemplo: atividades livres, caça e colecionáveis que ficaram para trás.', en: 'Example: free activities, hunting and collectibles left behind.' },
       legCapa: { pt: '', en: '' },

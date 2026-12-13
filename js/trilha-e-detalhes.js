@@ -46,7 +46,7 @@ const TR_SVG_PA = '<svg class="pa" viewBox="0 0 24 24" fill="currentColor" aria-
 const trFmt = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') }
 
 function jCardFaixa(x, i) {
-  const T = jt('tr'), tem = !!x.audio, nome = esc(x.t)
+  const T = jt('tr'), tem = !!x.audio, nome = esc(L(x.t))
   const cap = x.img ? `<img class="tr-cap" src="${esc(x.img)}" alt="" loading="lazy" decoding="async" onload="this.parentNode.classList.add('tem')" onerror="this.remove()">` : ''
   const cor = x.cor && /^(#[0-9a-f]{3,8}|var\(--[a-z0-9-]+\))$/i.test(x.cor) ? ` style="--cor:${x.cor}"` : ''
   const onde = trLocRot(x)

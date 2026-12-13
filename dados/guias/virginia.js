@@ -73,11 +73,11 @@ JOGOS['virginia'] = {
     { p: { pt: 'A história chega em cenas curtas e sem fala, apoiada na edição de cortes e na atuação dos personagens. O resumo, na ordem do jogo, ainda será escrito.', en: 'The story comes in short, wordless scenes, supported by film-style cuts and the characters\' acting. The summary, in game order, is still to be written.' } }
   ],
   inspiracoes: [   // BASE (aba opcional): cada item tem nome, tipo, imgs (vazio = moldura vazia), d (texto), fonte (só o NOME do local) e conf ('dev' = confirmada pelos desenvolvedores; 'apontada' = semelhança apontada por terceiros)
-    { nome: { pt: 'Twin Peaks', en: 'Twin Peaks' }, tipo: { pt: 'Série', en: 'Series' }, imgs: [], conf: 'dev', fonte: 'Wikipédia',
+    { nome: { pt: 'Twin Peaks', en: 'Twin Peaks' }, tipo: { pt: 'Série', en: 'Series' }, imgs: [], conf: 'dev', fonte: { pt: 'Wikipédia', en: 'Wikipedia' },
       d: { pt: 'A equipe tinha interesse em produções de FBI noir dos anos 1990, como Twin Peaks, e isso serviu de ponto de partida para a história original.', en: 'The team shared an interest in 1990s FBI noir productions, such as Twin Peaks, and that became the starting point for the original story.' } },
-    { nome: { pt: 'Arquivo X', en: 'The X-Files' }, tipo: { pt: 'Série', en: 'Series' }, imgs: [], conf: 'dev', fonte: 'Wikipédia',
+    { nome: { pt: 'Arquivo X', en: 'The X-Files' }, tipo: { pt: 'Série', en: 'Series' }, imgs: [], conf: 'dev', fonte: { pt: 'Wikipédia', en: 'Wikipedia' },
       d: { pt: 'Citada junto com Twin Peaks entre as produções de FBI noir que inspiraram a equipe.', en: 'Mentioned alongside Twin Peaks among the FBI noir productions that inspired the team.' } },
-    { nome: { pt: 'Thirty Flights of Loving', en: 'Thirty Flights of Loving' }, tipo: { pt: 'Jogo', en: 'Game' }, imgs: [], conf: 'dev', fonte: 'Wikipédia',
+    { nome: { pt: 'Thirty Flights of Loving', en: 'Thirty Flights of Loving' }, tipo: { pt: 'Jogo', en: 'Game' }, imgs: [], conf: 'dev', fonte: { pt: 'Wikipédia', en: 'Wikipedia' },
       d: { pt: 'Segundo a Wikipédia, a equipe voltou a avançar com o projeto depois de jogar esse jogo de Brendon Chung e ver o uso criativo da edição cinematográfica em tempo real.', en: 'According to Wikipedia, the team got the project moving again after playing this game by Brendon Chung and seeing its creative use of real-time cinematic editing.' } }
   ],
   simbolismo: [   // BASE (aba opcional, texto corrido): blocos h, p, ul, destaque, ir. Leituras de fãs e crítica; atribua cada leitura ao NOME do local de onde veio.

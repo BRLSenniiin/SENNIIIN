@@ -102,7 +102,7 @@ JOGOS['vampire-survivors'] = {
     { ul: [ { pt: 'Item de lista de exemplo.', en: 'Example list item.' } ] }
   ],
   roteiro: [                     // aba "Guia" (passo a passo). EXEMPLO (formato do GTA VI): status 'base' = rascunho
-    { id: 'roteiro-exemplo', setor: 'Exemplo', status: 'base', img: '',
+    { id: 'roteiro-exemplo', setor: { pt: 'Exemplo', en: 'Example' }, status: 'base', img: '',
       t: { pt: 'Exemplo: primeira parte do roteiro', en: 'Example: first part of the walkthrough' },
       d: { pt: 'Resumo curto desta parte, que aparece no card.', en: 'Short summary of this part, shown on the card.' },
       legCapa: { pt: 'Legenda da imagem de capa.', en: 'Cover image caption.' },

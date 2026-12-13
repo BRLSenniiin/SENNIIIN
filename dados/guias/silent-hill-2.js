@@ -58,7 +58,7 @@ JOGOS['silent-hill-2'] = {
     { p: { pt: 'Os troféus de combate contam mortes por tipo de arma, pisões em inimigos caídos, portas trancadas e janelas quebradas. Quase todos saem de forma natural durante a primeira partida.', en: 'The combat trophies count kills by weapon type, stomps on downed enemies, locked doors and broken windows. Almost all of them come naturally during the first run.' } }
   ],
   roteiro: [                     // aba "Guia": o roteiro em 3 etapas
-    { id: 'etapa-1-primeira-partida', setor: 'Jogatina 1', status: 'base', img: '',
+    { id: 'etapa-1-primeira-partida', setor: { pt: 'Jogatina 1', en: 'Playthrough 1' }, status: 'base', img: '',
       t: { pt: 'Etapa 1: primeira partida', en: 'Step 1: first run' },
       d: { pt: 'Novo Jogo: colete tudo, junte os troféus de progresso e de combate e veja os três finais da primeira partida.', en: 'New Game: collect everything, get the progress and combat trophies and see the three first-run endings.' },
       legCapa: { pt: '', en: '' },
@@ -70,7 +70,7 @@ JOGOS['silent-hill-2'] = {
         { p: { pt: 'Leave, Maria e In Water saem nesta partida. Faça um save manual no último ponto de save antes do trecho final e use-o para ver um final de cada vez. A receita de cada um está na aba Perdíveis (card Finais).', en: 'Leave, Maria and In Water come in this run. Make a manual save at the last save point before the final stretch and use it to see one ending at a time. The recipe for each is in the Missables tab (Endings card).' } },
         { ul: [ { pt: 'Troféus: Making Peace, Vicious Circle e Only Way Out.', en: 'Trophies: Making Peace, Vicious Circle and Only Way Out.' } ] }
       ] },
-    { id: 'etapa-2-novo-jogo-mais', setor: 'Jogatina 2', status: 'base', img: '',
+    { id: 'etapa-2-novo-jogo-mais', setor: { pt: 'Jogatina 2', en: 'Playthrough 2' }, status: 'base', img: '',
       t: { pt: 'Etapa 2: Novo Jogo+', en: 'Step 2: New Game+' },
       d: { pt: 'Finais Rebirth, Dog e UFO, e o jogo limpo: rádio desligado, sem armas à distância e em menos de 10 horas.', en: 'Rebirth, Dog and UFO endings, plus the clean run: radio off, no ranged weapons and under 10 hours.' },
       legCapa: { pt: '', en: '' },
@@ -88,7 +88,7 @@ JOGOS['silent-hill-2'] = {
         { h: { pt: 'Ordem sugerida', en: 'Suggested order' } },
         { p: { pt: 'Faça um save antes do quarto 312 e antes do último item do Rebirth. Veja primeiro o UFO e o Dog, e por último o Rebirth. Os finais Leave, Maria e In Water que faltarem também podem ser feitos aqui.', en: 'Save before Room 312 and before the last Rebirth item. See UFO and Dog first, and Rebirth last. Any of the Leave, Maria and In Water endings you are missing can also be done here.' } }
       ] },
-    { id: 'etapa-3-limpeza', setor: 'Limpeza', status: 'base', img: '',
+    { id: 'etapa-3-limpeza', setor: { pt: 'Limpeza', en: 'Cleanup' }, status: 'base', img: '',
       t: { pt: 'Etapa 3: limpeza (opcional)', en: 'Step 3: cleanup (optional)' },
       d: { pt: 'Uma partida extra para o que ficou faltando.', en: 'An extra run for anything left over.' },
       legCapa: { pt: '', en: '' },
@@ -180,7 +180,7 @@ JOGOS['silent-hill-2'] = {
   ],
   armaduras: [],
   perdiveis: [
-    { cor: 'rose', onde: 'Início da partida',
+    { cor: 'rose', onde: { pt: 'Início da partida', en: 'Start of the game' },
       t: { pt: 'No Turning Back Now: a estrada do começo', en: 'No Turning Back Now: the road at the start' },
       d: { pt: 'Logo depois de sair do banheiro, ande pela estrada até o James desistir. É a primeira coisa perdível do jogo.', en: 'Right after leaving the bathroom, walk down the road until James gives up. It is the first missable of the game.' },
       trofeus: ['no-turning-back-now'],
@@ -197,7 +197,7 @@ JOGOS['silent-hill-2'] = {
         { cap: { pt: 'O que fazer', en: 'What to do' }, t: { pt: 'Acerte todos os balões do Wood Side Apartments antes de sair do prédio.', en: 'Shoot all the balloons in Wood Side Apartments before you leave the building.' } },
         { cap: { pt: 'Proteção', en: 'Safety net' }, t: { pt: 'Faça um save manual antes de sair do prédio. Se algo escapar, você recarrega esse save.', en: 'Make a manual save before leaving the building. If anything slips, reload that save.' } }
       ] },
-    { cor: 'rose', onde: 'Oeste de South Vale · Jacks Inn',
+    { cor: 'rose', onde: { pt: 'Oeste de South Vale · Jacks Inn', en: 'West South Vale · Jacks Inn' },
       t: { pt: 'All Seems in Order: o quarto 106', en: 'All Seems in Order: Room 106' },
       d: { pt: 'O segredo do quarto 106 só pode ser descoberto na volta ao local, à noite, depois do Brookhaven Hospital.', en: 'The Room 106 secret can only be discovered when you return to the place at night, after Brookhaven Hospital.' },
       trofeus: ['all-seems-in-order'],
@@ -215,7 +215,7 @@ JOGOS['silent-hill-2'] = {
         { cap: { pt: 'Onde', en: 'Where' }, t: { pt: 'Pete\'s Bowl-O-Rama, no oeste de South Vale.', en: 'Pete\'s Bowl-O-Rama, in West South Vale.' } },
         { cap: { pt: 'Proteção', en: 'Safety net' }, t: { pt: 'Faça um save manual antes de sair do local.', en: 'Make a manual save before you leave.' } }
       ] },
-    { cor: 'butter', onde: 'Labirinto · nível inundado',
+    { cor: 'butter', onde: { pt: 'Labirinto · nível inundado', en: 'Labyrinth · flooded level' },
       t: { pt: 'Inner Sanctum: o quarto Dele', en: 'Inner Sanctum: His room' },
       d: { pt: 'No nível inundado do Labirinto, entre no quarto "Dele". Não está claro se é perdível; trate como se fosse.', en: 'On the Labyrinth\'s flooded level, enter His room. It is unclear whether it is missable; treat it as if it were.' },
       trofeus: ['inner-sanctum'],
@@ -223,7 +223,7 @@ JOGOS['silent-hill-2'] = {
         { cap: { pt: 'O que fazer', en: 'What to do' }, t: { pt: 'Entre no quarto "Dele" no nível inundado do Labirinto.', en: 'Enter His room on the Labyrinth\'s flooded level.' } },
         { cap: { pt: 'Proteção', en: 'Safety net' }, t: { pt: 'Faça um save manual antes de sair desse trecho.', en: 'Make a manual save before leaving this stretch.' } }
       ] },
-    { cor: 'rose', onde: 'Lago Toluca',
+    { cor: 'rose', onde: { pt: 'Lago Toluca', en: 'Toluca Lake' },
       t: { pt: 'Scourge of Toluca Lake: 10 minutos no barco', en: 'Scourge of Toluca Lake: 10 minutes in the boat' },
       d: { pt: 'Enquanto rema pelo Lago Toluca, deixe o controle parado por 10 minutos. Só dá para fazer nessa travessia.', en: 'While rowing across Toluca Lake, leave the controller untouched for 10 minutes. You can only do it during that crossing.' },
       trofeus: ['scourge-of-toluca-lake'],
@@ -231,7 +231,7 @@ JOGOS['silent-hill-2'] = {
         { cap: { pt: 'O que fazer', en: 'What to do' }, t: { pt: 'Na travessia de barco, ponha o controle de lado e espere 10 minutos.', en: 'During the boat crossing, set the controller down and wait 10 minutes.' } },
         { cap: { pt: 'Cuidado', en: 'Careful' }, t: { pt: 'Faça isso na travessia de cada partida em que quiser o troféu; se terminar a travessia antes, o troféu fica para outra partida.', en: 'Do it during the crossing of each run in which you want the trophy; if you finish the crossing first, the trophy waits for another run.' } }
       ] },
-    { cor: 'rose', onde: 'Lakeview Hotel · cozinha',
+    { cor: 'rose', onde: { pt: 'Lakeview Hotel · cozinha', en: 'Lakeview Hotel · kitchen' },
       t: { pt: 'It\'s Bread: a prateleira de pão', en: 'It\'s Bread: the bread shelf' },
       d: { pt: 'Na cozinha da área de funcionários do Lakeview Hotel, interaja com a prateleira de pão antes de sair do hotel.', en: 'In the Lakeview Hotel employee-area kitchen, interact with the bread shelf before you leave the hotel.' },
       trofeus: ['its-bread'],
@@ -239,7 +239,7 @@ JOGOS['silent-hill-2'] = {
         { cap: { pt: 'Onde', en: 'Where' }, t: { pt: 'Cozinha da área de funcionários do Lakeview Hotel.', en: 'Employee-area kitchen of the Lakeview Hotel.' } },
         { cap: { pt: 'Proteção', en: 'Safety net' }, t: { pt: 'Faça um save manual antes de sair do hotel.', en: 'Make a manual save before leaving the hotel.' } }
       ] },
-    { cor: 'butter', onde: 'Toda a partida · coletáveis',
+    { cor: 'butter', onde: { pt: 'Toda a partida · coletáveis', en: 'Whole playthrough · collectibles' },
       t: { pt: 'Fotos, memorandos e vislumbres: tudo na mesma partida', en: 'Photos, memos and glimpses: all in the same run' },
       d: { pt: 'São 120 coletáveis (26 fotos, 68 memorandos e 26 vislumbres). Cada troféu exige todos na mesma jogatina, e não há seleção de capítulo nem volta depois da história.', en: 'There are 120 collectibles (26 photos, 68 memos and 26 glimpses). Each trophy needs all of them in the same run, and there is no chapter select or going back after the story.' },
       trofeus: ['pieces-unarranged', 'archivist', 'echoes'],
@@ -251,7 +251,7 @@ JOGOS['silent-hill-2'] = {
         { cap: { pt: 'Fotos e vislumbres', en: 'Photos and glimpses' }, t: { pt: 'Podem ser feitos no Novo Jogo ou no Novo Jogo+.', en: 'They can be done on New Game or New Game+.' } },
         { cap: { pt: 'Dica de visão', en: 'Sight tip' }, t: { pt: 'O modo de alto contraste destaca memorandos e fotos, mas não os vislumbres, que são os mais difíceis de achar.', en: 'High Contrast mode highlights memos and photos, but not the glimpses, which are the hardest to find.' } }
       ] },
-    { cor: 'butter', onde: 'Finais',
+    { cor: 'butter', onde: { pt: 'Finais', en: 'Endings' },
       t: { pt: 'Os finais: cada um com sua receita', en: 'The endings: each with its own recipe' },
       d: { pt: 'O jogo não pergunta qual final você quer: ele depende de como você joga e do que examina. Leave, Maria e In Water saem na primeira partida; Rebirth, Dog e UFO exigem o Novo Jogo+.', en: 'The game never asks which ending you want: it depends on how you play and what you examine. Leave, Maria and In Water come in the first run; Rebirth, Dog and UFO need New Game+.' },
       trofeus: ['making-peace', 'vicious-circle', 'only-way-out', 'party-like-its-2001'],
@@ -262,7 +262,7 @@ JOGOS['silent-hill-2'] = {
         { cap: { pt: 'Maria', en: 'Maria' }, t: { pt: 'Fique com a Maria e proteja-a para ela levar o mínimo de dano. Escolha a Woman Coin, use a Ripe Apple no espelho e passe pela porta com o Scarlet Egg. Veja como ela está no hospital e no Labirinto, e ouça as conversas opcionais com ela no oeste de South Vale. Não examine a foto e a carta da Mary nem ouça a conversa do corredor.', en: 'Stay with Maria and protect her so she takes minimal damage. Pick the Woman Coin, use the Ripe Apple on the mirror and go through the door with the Scarlet Egg. Check on her in the hospital and in the Labyrinth, and listen to her optional conversations in West South Vale. Do not examine Mary\'s photo and letter or listen to the corridor conversation.' } },
         { cap: { pt: 'Party Like It\'s 2001', en: 'Party Like It\'s 2001' }, t: { pt: 'Confira o contador do troféu depois de cada final: ele pode travar em 4 de 5. Os itens e passos do Rebirth, Dog e UFO estão no roteiro (Etapa 2).', en: 'Check the trophy tracker after each ending: it can stall at 4 out of 5. The Rebirth, Dog and UFO items and steps are in the roadmap (Step 2).' } }
       ] },
-    { cor: 'butter', onde: 'Estilo de jogo',
+    { cor: 'butter', onde: { pt: 'Estilo de jogo', en: 'Playstyle' },
       t: { pt: 'Rádio, armas e tempo: o que não pode misturar', en: 'Radio, weapons and time: what cannot be mixed' },
       d: { pt: 'Alguns troféus pedem estilos de jogo opostos. Divida em duas partidas: armas e coletáveis na primeira, jogo limpo e rápido no Novo Jogo+.', en: 'Some trophies ask for opposite play styles. Split them across two runs: guns and collectibles in the first, clean and fast play in New Game+.' },
       trofeus: ['radio-silence', 'james-of-all-trades', 'as-close-as-you-like', 'faster-than-fog', 'no-big-deal'],
@@ -625,10 +625,10 @@ JOGOS['silent-hill-2'] = {
       imgs: [],
       d: { pt: 'A história do Silent Hill 2 original, de 2001, partiu de uma proposta de Takayoshi Sato, diretor de CGI da Team Silent, que se baseou no romance russo sobre um homem às voltas com a culpa por um assassinato. O remake de 2024 conta essa mesma história.', en: 'The story of the original 2001 Silent Hill 2 started from a pitch by Takayoshi Sato, Team Silent\'s CGI director, who based it on the Russian novel about a man wrestling with the guilt of a murder. The 2024 remake tells that same story.' },
       pontos: [ { pt: 'Os temas de culpa e punição do jogo partem do romance.', en: 'The game\'s themes of guilt and punishment come from the novel.' } ],
-      fonte: 'Wikipédia, Bloody Disgusting e GameRant' }
+      fonte: { pt: 'Wikipédia, Bloody Disgusting e GameRant', en: 'Wikipedia, Bloody Disgusting and GameRant' } }
   ],
   colecionaveis: [
-    { nome: 'Fotos Estranhas (Strange Photos)', cat: 'desafio', nota: { pt: 'Troféu Pieces Unarranged: colete as 26 Fotos Estranhas na mesma partida. É perdível (veja o card Coletáveis na aba Perdíveis).', en: 'Pieces Unarranged trophy: collect all 26 Strange Photos in the same run. It is missable (see the Collectibles card in the Missables tab).' } }
+    { nome: { pt: 'Fotos Estranhas (Strange Photos)', en: 'Strange Photos' }, cat: 'desafio', nota: { pt: 'Troféu Pieces Unarranged: colete as 26 Fotos Estranhas na mesma partida. É perdível (veja o card Coletáveis na aba Perdíveis).', en: 'Pieces Unarranged trophy: collect all 26 Strange Photos in the same run. It is missable (see the Collectibles card in the Missables tab).' } }
   ],
   trilha: [
     { t: 'Theme of Laura II', por: 'Akira Yamaoka' }

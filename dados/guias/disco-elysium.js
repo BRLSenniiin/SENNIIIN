@@ -38,12 +38,12 @@ JOGOS['disco-elysium'] = {
     { ul: [ { pt: 'Item de lista de exemplo.', en: 'Example list item.' } ] }
   ],
   roteiro: [                     // aba "Guia": o roteiro em etapas; status 'base' = rascunho
-    { id: 'etapa-1-caso', setor: 'Etapa 1', status: 'base', img: '',
+    { id: 'etapa-1-caso', setor: { pt: 'Etapa 1', en: 'Step 1' }, status: 'base', img: '',
       t: { pt: 'Etapa 1: montar o personagem e seguir o caso', en: 'Step 1: build the character and follow the case' },
       d: { pt: 'Exemplo: escolha das perícias e a investigação principal; é daqui que vem a maior parte dos troféus.', en: 'Example: skill choices and the main investigation; most trophies come from here.' },
       legCapa: { pt: '', en: '' },
       corpo: [ { h: { pt: 'Exemplo: o que fazer', en: 'Example: what to do' } }, { p: { pt: 'Descreva o passo aqui.', en: 'Describe the step here.' } } ] },
-    { id: 'etapa-2-restante', setor: 'Etapa 2', status: 'base', img: '',
+    { id: 'etapa-2-restante', setor: { pt: 'Etapa 2', en: 'Step 2' }, status: 'base', img: '',
       t: { pt: 'Etapa 2: o que sobrou', en: 'Step 2: what is left' },
       d: { pt: 'Exemplo: escolhas e testes que ficaram para trás e troféus restantes.', en: 'Example: choices and checks left behind and remaining trophies.' },
       legCapa: { pt: '', en: '' },

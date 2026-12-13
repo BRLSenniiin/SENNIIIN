@@ -56,7 +56,7 @@ JOGOS['subnautica'] = {
     { p: { pt: 'O jogo tem quatro modos: <strong>Survival</strong>, <strong>Freedom</strong>, <strong>Hardcore</strong> e <strong>Creative</strong>, com níveis de dificuldade diferentes (o Hardcore é o mais difícil). Não achei fonte que diga qual deles libera troféus, então confirme no seu jogo. Na dúvida, jogue em Survival.', en: 'The game has four modes: <strong>Survival</strong>, <strong>Freedom</strong>, <strong>Hardcore</strong> and <strong>Creative</strong>, with different difficulty levels (Hardcore is the hardest). I found no source saying which of them unlock trophies, so check in your game. When in doubt, play in Survival.' } }
   ],
   roteiro: [                     // aba "Guia": o roteiro em 4 etapas; status 'base' = rascunho
-    { id: 'etapa-1-primeiros-dias', setor: 'Etapa 1', status: 'base', img: '',
+    { id: 'etapa-1-primeiros-dias', setor: { pt: 'Etapa 1', en: 'Step 1' }, status: 'base', img: '',
       t: { pt: 'Etapa 1: primeiros dias, base e Seamoth', en: 'Step 1: first days, base and Seamoth' },
       d: { pt: 'Três troféus de início: sair da cápsula, construir um módulo de base e o Seamoth.', en: 'Three early trophies: leaving the pod, building a base module and the Seamoth.' },
       legCapa: { pt: '', en: '' },
@@ -69,7 +69,7 @@ JOGOS['subnautica'] = {
         ] },
         { p: { pt: 'Monte a base antes da explosão da Aurora: depois dela, a área do pouso fica com radiação.', en: 'Set up your base before the Aurora explodes: after that, the landing area is full of radiation.' } }
       ] },
-    { id: 'etapa-2-aurora-e-degasi', setor: 'Etapa 2', status: 'base', img: '',
+    { id: 'etapa-2-aurora-e-degasi', setor: { pt: 'Etapa 2', en: 'Step 2' }, status: 'base', img: '',
       t: { pt: 'Etapa 2: Aurora e as bases Degasi', en: 'Step 2: Aurora and the Degasi bases' },
       d: { pt: 'Sele o núcleo da Aurora, ache as três bases Degasi e construa o PRAWN e o Cyclops.', en: 'Seal the Aurora\'s core, find the three Degasi bases and build the PRAWN and the Cyclops.' },
       legCapa: { pt: '', en: '' },
@@ -82,7 +82,7 @@ JOGOS['subnautica'] = {
           { pt: '<strong>Melhor Amigo do Homem:</strong> comece cedo a procurar o ovo do Cuddlefish, que leva dias para chocar.', en: '<strong>Man\'s Best Friend:</strong> start early on the Cuddlefish egg hunt, which takes days to hatch.' }
         ] }
       ] },
-    { id: 'etapa-3-instalacoes-e-cura', setor: 'Etapa 3', status: 'base', img: '',
+    { id: 'etapa-3-instalacoes-e-cura', setor: { pt: 'Etapa 3', en: 'Step 3' }, status: 'base', img: '',
       t: { pt: 'Etapa 3: instalações alienígenas e a cura', en: 'Step 3: alien facilities and the cure' },
       d: { pt: 'Quatro instalações para achar e a cura da infecção, com os ovos do Sea Emperor.', en: 'Four facilities to find and the cure for the infection, with the Sea Emperor eggs.' },
       legCapa: { pt: '', en: '' },
@@ -101,7 +101,7 @@ JOGOS['subnautica'] = {
           { pt: 'Leve o Hatching Enzyme de volta à instalação. Os ovos chocam, os filhotes soltam a Enzyme 42 e você interage com ela. Assista à cena inteira: o troféu só libera no fim dela.', en: 'Take the Hatching Enzyme back to the facility. The eggs hatch, the juveniles release Enzyme 42 and you interact with it. Watch the whole scene: the trophy only unlocks at the end of it.' }
         ] }
       ] },
-    { id: 'etapa-4-foguete', setor: 'Etapa 4', status: 'base', img: '',
+    { id: 'etapa-4-foguete', setor: { pt: 'Etapa 4', en: 'Step 4' }, status: 'base', img: '',
       t: { pt: 'Etapa 4: foguete, cápsula do tempo e lançamento', en: 'Step 4: rocket, time capsule and launch' },
       d: { pt: 'Feche tudo o que faltar, monte a cápsula do tempo e lance o Neptune por último.', en: 'Close everything that is left, set up the time capsule and launch the Neptune last.' },
       legCapa: { pt: '', en: '' },
@@ -162,7 +162,7 @@ JOGOS['subnautica'] = {
       dica: { pt: 'A cápsula é enviada a um servidor do jogo. Não consegui confirmar se o troféu depende de conexão, então lance com o console online.', en: 'The capsule is sent to a game server. I could not confirm whether the trophy depends on a connection, so launch with the console online.' } }
   ],
   perdiveis: [
-    { cor: 'butter', onde: 'Aurora · sala do núcleo',
+    { cor: 'butter', onde: { pt: 'Aurora · sala do núcleo', en: 'Aurora · core room' },
       t: { pt: 'Evento de Extinção Evitado: o núcleo da Aurora', en: 'Extinction Event Avoided: the Aurora\'s core' },
       d: { pt: 'Selar as brechas do núcleo da Aurora. Não se perde para sempre, mas é fácil de esquecer, e o projeto do foguete está dentro da nave.', en: 'Sealing the Aurora core\'s breaches. It is not lost for good, but it is easy to forget, and the rocket blueprint is inside the ship.' },
       trofeus: ['extinction-event-avoided'],
@@ -184,7 +184,7 @@ JOGOS['subnautica'] = {
         { cap: { pt: 'Soltar', en: 'Release' }, t: { pt: 'Pegue o filhote e solte-o fora da base. Jogadores relatam que chocar vários ovos sem soltar não liberou o troféu.', en: 'Pick up the creature and release it outside the base. Players report that hatching several eggs without releasing did not unlock the trophy.' } }
       ],
       fonte: { pt: 'Análise própria.', en: 'Own analysis.' } },
-    { cor: 'butter', onde: 'Fim do jogo · foguete Neptune',
+    { cor: 'butter', onde: { pt: 'Fim do jogo · foguete Neptune', en: 'End of the game · Neptune rocket' },
       t: { pt: 'Além das Estrelas e Cápsula do Tempo: o lançamento', en: 'Go Among the Stars and Time Capsule: the launch' },
       d: { pt: 'Lançar o foguete encerra o jogo e implanta a cápsula do tempo. Deixe tudo pronto antes de lançar.', en: 'Launching the rocket ends the game and deploys the time capsule. Have everything ready before you launch.' },
       trofeus: ['go-among-the-stars', 'leave-only-time-capsules'],

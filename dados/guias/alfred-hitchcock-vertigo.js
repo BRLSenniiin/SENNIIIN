@@ -52,7 +52,7 @@ JOGOS['alfred-hitchcock-vertigo'] = {
     { p: { pt: '<strong>As fontes divergem aqui, então confira no seu jogo.</strong> O guia do PSNProfiles diz que todos os perdíveis dá para refazer pelo chapter select, menos a Romance. No fórum do mesmo site, um jogador diz que o chapter select abre depois de zerar o jogo, em Carregar (Load) no título ou no menu de pausa; outro diz que ele já está disponível desde o começo; e um guia em vídeo mais antigo afirma que o jogo não tem chapter select.', en: '<strong>The sources disagree here, so check in your own game.</strong> The PSNProfiles guide says every missable can be redone through chapter select, except Romance. On the same site\'s forum, one player says chapter select opens after you finish the game, under Load on the title screen or the pause menu; another says it is available from the start; and an older video guide claims the game has no chapter select.' } }
   ],
   roteiro: [                     // aba "Guia": o roteiro em etapas; status 'base' = rascunho
-    { id: 'etapa-1-historia', setor: 'Etapa 1', status: 'base', img: '',
+    { id: 'etapa-1-historia', setor: { pt: 'Etapa 1', en: 'Step 1' }, status: 'base', img: '',
       t: { pt: 'Etapa 1: jogue a história inteira', en: 'Step 1: play the whole story' },
       d: { pt: 'Uma jogatina até o fim libera quase tudo, incluindo as cinco sessões de terapia (One a Five). O trabalho é vigiar os quatro perdíveis.', en: 'One playthrough to the end unlocks almost everything, including the five therapy sessions (One to Five). The work is watching the four missables.' },
       legCapa: { pt: '', en: '' },
@@ -67,7 +67,7 @@ JOGOS['alfred-hitchcock-vertigo'] = {
           { pt: '<strong>Romance:</strong> uma escolha no Necrotério, no fim. Não passe sem fazê-la.', en: '<strong>Romance:</strong> a choice in the Morgue, at the end. Do not pass it without making it.' }
         ] }
       ] },
-    { id: 'etapa-2-recuperar', setor: 'Etapa 2', status: 'base', img: '',
+    { id: 'etapa-2-recuperar', setor: { pt: 'Etapa 2', en: 'Step 2' }, status: 'base', img: '',
       t: { pt: 'Etapa 2: recuperar o que escapou', en: 'Step 2: recover what slipped' },
       d: { pt: 'Se algum perdível ficou para trás, refaça a cena pelo chapter select. A exceção é a Romance.', en: 'If a missable slipped, redo the scene through chapter select. The exception is Romance.' },
       legCapa: { pt: '', en: '' },
@@ -148,7 +148,7 @@ JOGOS['alfred-hitchcock-vertigo'] = {
     { ex: 'figurines', tipo: 'prata', nome: 'Figurines', desc: { pt: 'Encontre todos os espiões do Capitão Roberts.', en: 'Find all of Captain Roberts\' spies.' }, perdivel: true, pct: 22.7, rar: 'raro', img: 'https://psnobj.prod.dl.playstation.net/psnobj/NPWR23019_00/4b64a009-4bee-4320-81fd-2417c49782cf.png', como: { pt: 'Procure todos os espiões do Capitão Roberts (as figurinhas espalhadas pelo cenário). O guia do PSNProfiles diz que dá para liberar logo depois do Hand, ainda do lado de fora; outro site coloca a busca no primeiro dia, nas memórias de infância do Ed, e pede para achar todas antes de falar com o pai dele. As fontes divergem no ponto exato: confira no jogo.', en: 'Look for all of Captain Roberts\' spies (the figurines scattered around the scene). The PSNProfiles guide says you can unlock it right after Hand, still outside; another site puts the hunt on day one, in Ed\'s childhood memories, and says to find them all before talking to his father. The sources disagree on the exact spot: check in the game.' }, dica: { pt: 'Perdível e é o troféu com a menor taxa da lista (cerca de 23% na PSN).', en: 'Missable, and the trophy with the lowest rate on the list (about 23% on PSN).' } }
   ],
   perdiveis: [
-    { cor: 'rose', onde: 'Primeiro encontro com a Julia',
+    { cor: 'rose', onde: { pt: 'Primeiro encontro com a Julia', en: 'First meeting with Julia' },
       t: { pt: 'Hand: o aperto de mão', en: 'Hand: the handshake' },
       d: { pt: 'Logo quando o Ed encontra a Julia, faça-o apertar a mão dela. É o primeiro perdível do jogo.', en: 'Right when Ed meets Julia, get him to shake her hand. It is the first missable of the game.' },
       trofeus: ['hand'],
@@ -157,7 +157,7 @@ JOGOS['alfred-hitchcock-vertigo'] = {
         { cap: { pt: 'Se perder', en: 'If you miss it' }, t: { pt: 'Dá para tentar de novo pelo chapter select (veja a aba Jogabilidade: as fontes divergem sobre como acessá-lo).', en: 'You can try again through chapter select (see the Gameplay tab: sources disagree on how to access it).' } }
       ],
       fonte: { pt: 'Guia de troféus do PSNProfiles (Trozenator).', en: 'PSNProfiles trophy guide (Trozenator).' } },
-    { cor: 'rose', onde: 'Cenário do começo',
+    { cor: 'rose', onde: { pt: 'Cenário do começo', en: 'Opening location' },
       t: { pt: 'Figurines: os espiões do Capitão Roberts', en: 'Figurines: Captain Roberts\' spies' },
       d: { pt: 'Encontre todas as figurinhas dos espiões do Capitão Roberts. É o troféu mais raro da lista.', en: 'Find all of Captain Roberts\' spy figurines. It is the rarest trophy on the list.' },
       trofeus: ['figurines'],
@@ -166,7 +166,7 @@ JOGOS['alfred-hitchcock-vertigo'] = {
         { cap: { pt: 'Atenção', en: 'Heads-up' }, t: { pt: 'As duas fontes não batem no ponto exato. Examine bem a cena inteira antes de seguir e confirme no jogo.', en: 'The two sources do not match on the exact spot. Check the whole scene before moving on and confirm in the game.' } }
       ],
       fonte: { pt: 'PSNProfiles e uma lista de troféus de terceiros; divergem no ponto exato.', en: 'PSNProfiles and a third-party trophy list; they disagree on the exact spot.' } },
-    { cor: 'rose', onde: 'Meio do jogo até o fim',
+    { cor: 'rose', onde: { pt: 'Meio do jogo até o fim', en: 'Midgame to the end' },
       t: { pt: 'Brotherhood: o aperto de mão secreto', en: 'Brotherhood: the secret handshake' },
       d: { pt: 'Completar o aperto de mão secreto da Irmandade Pirata exige preparo desde o meio da história até o final.', en: 'Completing the Pirate Brotherhood\'s secret handshake takes setup from the middle of the story to the end.' },
       trofeus: ['brotherhood'],
@@ -175,7 +175,7 @@ JOGOS['alfred-hitchcock-vertigo'] = {
         { cap: { pt: 'Por que é perdível', en: 'Why it is missable' }, t: { pt: 'É o único com preparo longo, por isso o guia o marca como perdível de verdade, mesmo podendo ser refeito pelo chapter select.', en: 'It is the only one with a long setup, which is why the guide marks it as properly missable even though it can be redone through chapter select.' } }
       ],
       fonte: { pt: 'Guia de troféus do PSNProfiles (Trozenator).', en: 'PSNProfiles trophy guide (Trozenator).' } },
-    { cor: 'rose', onde: 'Final do jogo · Necrotério',
+    { cor: 'rose', onde: { pt: 'Final do jogo · Necrotério', en: 'End of the game · Morgue' },
       t: { pt: 'Romance: a escolha final', en: 'Romance: the final choice' },
       d: { pt: 'No fim, depois do beijo da Julia e do Nick, uma única escolha libera o troféu. É a única que o chapter select não recupera.', en: 'At the end, after Julia and Nick kiss, a single choice unlocks the trophy. It is the only one chapter select cannot recover.' },
       trofeus: ['romance'],
@@ -233,8 +233,8 @@ JOGOS['alfred-hitchcock-vertigo'] = {
     { t: 'Why?', por: 'Juan Miguel Martín', dur: '2:08' },
     { t: 'She Died Twice', por: 'Juan Miguel Martín', dur: '1:54' },
     { t: 'Saving Esther', por: 'Juan Miguel Martín', dur: '1:55' },
-    { t: 'Leave Her Johnny (faixa bônus)', por: 'Juan Miguel Martín', dur: '2:27' },
-    { t: 'Suspiction (faixa bônus)', por: 'Juan Miguel Martín', dur: '0:48' }
+    { t: { pt: 'Leave Her Johnny (faixa bônus)', en: 'Leave Her Johnny (bonus track)' }, por: 'Juan Miguel Martín', dur: '2:27' },
+    { t: { pt: 'Suspiction (faixa bônus)', en: 'Suspiction (bonus track)' }, por: 'Juan Miguel Martín', dur: '0:48' }
   ],
   detalhes: [],
   curiosidades: [
@@ -256,18 +256,18 @@ JOGOS['alfred-hitchcock-vertigo'] = {
       tipo: { pt: 'Filme', en: 'Film' }, conf: 'dev', imgs: [],
       d: { pt: 'O jogo não adapta o filme: é uma história original, descrita pela Microids como "livremente inspirada" no clássico de 1958 do Hitchcock. O designer narrativo Josué Monchan disse que o Hitchcock teve uma influência profunda em todos os jogos do estúdio.', en: 'The game does not adapt the film: it is an original story, described by Microids as "freely inspired" by Hitchcock\'s 1958 classic. Narrative designer Josué Monchan said Hitchcock has had a deep influence on all of the studio\'s games.' },
       pontos: [ { pt: 'A edição Digital Deluxe traz filtros dentro do jogo inspirados no filme original.', en: 'The Digital Deluxe Edition includes in-game filters inspired by the original film.' } ],
-      fonte: 'Microids e Epic Games Store' },
+      fonte: { pt: 'Microids e Epic Games Store', en: 'Microids and Epic Games Store' } },
     { nome: { pt: 'Bernard Herrmann', en: 'Bernard Herrmann' },
       tipo: { pt: 'Música', en: 'Music' }, conf: 'dev', imgs: [],
       d: { pt: 'Herrmann compôs a música do filme de 1958 e foi o compositor favorito do Hitchcock. No diário de desenvolvimento da trilha, a Microids conta que o compositor do jogo, Juan Miguel Martín, reuniu doze músicos para capturar o estilo dele.\n\nVeja a aba Trilha sonora para a lista completa de faixas.', en: 'Herrmann composed the music for the 1958 film and was Hitchcock\'s favorite composer. In the soundtrack developer diary, Microids says the game\'s composer, Juan Miguel Martín, brought together twelve musicians to capture his style.\n\nSee the Soundtrack tab for the full track list.' },
-      fonte: 'Microids e Wikipédia' },
+      fonte: { pt: 'Microids e Wikipédia', en: 'Microids and Wikipedia' } },
     { nome: { pt: 'O universo do Hitchcock e o thriller', en: 'Hitchcock\'s universe and the thriller' },
       tipo: { pt: 'Cinema', en: 'Cinema' }, conf: 'apontada', imgs: [],
       d: { pt: 'Além do Vertigo, a Epic Games Store descreve o jogo como livremente inspirado no universo do Hitchcock, e a Steam diz que ele homenageia as técnicas visuais e de narrativa do gênero thriller. A Wikipédia em inglês o resume como baseado de forma livre nos filmes do diretor, em particular no Vertigo.', en: 'Beyond Vertigo, the Epic Games Store describes the game as freely inspired by Hitchcock\'s universe, and Steam says it pays tribute to the visual and storytelling techniques of the thriller genre. English Wikipedia sums it up as loosely based on the director\'s films, particularly Vertigo.' },
-      fonte: 'Epic Games Store, Steam e Wikipédia' }
+      fonte: { pt: 'Epic Games Store, Steam e Wikipédia', en: 'Epic Games Store, Steam and Wikipedia' } }
   ],
   atividades: [   // tarefas dentro das cenas que valem troféu (descrições dos troféus: PlatPursuit, MetaGame.guide, PSNProfiles)
-    { id: 'tarefas-das-cenas', setor: 'Tarefas', status: 'base', img: '',
+    { id: 'tarefas-das-cenas', setor: { pt: 'Tarefas', en: 'Tasks' }, status: 'base', img: '',
       t: { pt: 'Tarefas que valem troféu', en: 'Tasks that earn trophies' },
       d: { pt: 'Pequenas tarefas dentro das cenas, sem relação com as sessões de terapia, cada uma com o seu troféu.', en: 'Small tasks inside the scenes, separate from the therapy sessions, each with its own trophy.' },
       legCapa: { pt: '', en: '' },
@@ -290,7 +290,7 @@ JOGOS['alfred-hitchcock-vertigo'] = {
       ] }
   ],
   colecionaveis: [
-    { nome: 'Espiões do Capitão Roberts', cat: 'desafio', nota: { pt: 'Troféu Figurines: encontre todos os espiões do Capitão Roberts. É o troféu mais raro da lista e é perdível (veja a aba Perdíveis).', en: 'Figurines trophy: find all of Captain Roberts\' spies. It is the rarest trophy on the list and it is missable (see the Missables tab).' } }
+    { nome: { pt: 'Espiões do Capitão Roberts', en: 'Captain Roberts\' spies' }, cat: 'desafio', nota: { pt: 'Troféu Figurines: encontre todos os espiões do Capitão Roberts. É o troféu mais raro da lista e é perdível (veja a aba Perdíveis).', en: 'Figurines trophy: find all of Captain Roberts\' spies. It is the rarest trophy on the list and it is missable (see the Missables tab).' } }
   ],
   missoes: [   // as cinco sessões de terapia do Ed; raridade = taxa da PSN (PS5) segundo o PlatPursuit, em 02/12/2026
     { n: 1, t: { pt: 'Sessão 1: One', en: 'Session 1: One' }, d: { pt: 'Primeira sessão de terapia do Ed. Concluí-la libera o troféu One (ouro), que 64,7% dos jogadores têm.', en: 'Ed\'s first therapy session. Completing it unlocks the One trophy (gold), which 64.7% of players have.' } },

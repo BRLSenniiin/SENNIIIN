@@ -57,7 +57,7 @@ JOGOS['ball-x-pit'] = {
     { p: { pt: 'O troféu Scholar pede todas as entradas do jogo base na Enciclopédia, e o Risen Scholar pede as da DLC.', en: 'The Scholar trophy asks for every base-game entry in the Encyclopedia, and Risen Scholar asks for the DLC ones.' } }
   ],
   roteiro: [                     // aba "Guia": roteiro sugerido, montado a partir da lista de troféus
-    { id: 'etapa-1-zonas', setor: 'Etapa 1', status: 'base', img: '',
+    { id: 'etapa-1-zonas', setor: { pt: 'Etapa 1', en: 'Step 1' }, status: 'base', img: '',
       t: { pt: 'Etapa 1: concluir as 8 zonas', en: 'Step 1: clear the 8 zones' },
       d: { pt: 'Avance zona por zona até zerar o jogo.', en: 'Move zone by zone until you finish the game.' },
       legCapa: { pt: '', en: '' },
@@ -65,7 +65,7 @@ JOGOS['ball-x-pit'] = {
         { h: { pt: 'O que fazer', en: 'What to do' } },
         { p: { pt: 'Conclua BONExYARD, SNOWYxSHORES, LIMINALxDESERT, GORYxGRASSLANDS, FUNGALxFOREST, SMOLDERINGxDEPTHS, HEAVENLYxGATES e VASTxVOID. Isso rende 8 bronzes e o ouro Ballbylon Has Risen, ao concluir o jogo.', en: 'Clear BONExYARD, SNOWYxSHORES, LIMINALxDESERT, GORYxGRASSLANDS, FUNGALxFOREST, SMOLDERINGxDEPTHS, HEAVENLYxGATES and VASTxVOID. That earns 8 bronzes and the Ballbylon Has Risen gold, for finishing the game.' } }
       ] },
-    { id: 'etapa-2-bolas-e-vila', setor: 'Etapa 2', status: 'base', img: '',
+    { id: 'etapa-2-bolas-e-vila', setor: { pt: 'Etapa 2', en: 'Step 2' }, status: 'base', img: '',
       t: { pt: 'Etapa 2: bolas e vila', en: 'Step 2: balls and village' },
       d: { pt: 'Troféus de fusão, recursos e construções, que vêm junto das partidas.', en: 'Fusion, resource and building trophies, which come along with your runs.' },
       legCapa: { pt: '', en: '' },
@@ -77,7 +77,7 @@ JOGOS['ball-x-pit'] = {
           { pt: 'Vila: Worker\'s Guild, Evolution Chamber, Relic Collector, Bag Maker, Carpenter, 15 moradias, 5 expansões, um Monument e um troféu (Trophy).', en: 'Village: Worker\'s Guild, Evolution Chamber, Relic Collector, Bag Maker, Carpenter, 15 housing structures, 5 expansions, a Monument and a Trophy.' }
         ] }
       ] },
-    { id: 'etapa-3-personagens', setor: 'Etapa 3', status: 'base', img: '',
+    { id: 'etapa-3-personagens', setor: { pt: 'Etapa 3', en: 'Step 3' }, status: 'base', img: '',
       t: { pt: 'Etapa 3: personagens e zonas conquistadas', en: 'Step 3: characters and conquered zones' },
       d: { pt: 'A parte mais longa: 16 personagens e 8 zonas com 10 personagens.', en: 'The longest part: 16 characters and 8 zones with 10 characters.' },
       legCapa: { pt: '', en: '' },
@@ -85,7 +85,7 @@ JOGOS['ball-x-pit'] = {
         { h: { pt: 'O que fazer', en: 'What to do' } },
         { p: { pt: 'Complete todas as fases com cada um dos 16 personagens e complete cada zona com 10 personagens diferentes (troféus "Conquered"). Planeje as partidas para ir avançando as duas listas ao mesmo tempo.', en: 'Clear every level with each of the 16 characters and clear each zone with 10 different characters ("Conquered" trophies). Plan your runs to move both lists forward at the same time.' } }
       ] },
-    { id: 'etapa-4-limpeza', setor: 'Etapa 4', status: 'base', img: '',
+    { id: 'etapa-4-limpeza', setor: { pt: 'Etapa 4', en: 'Step 4' }, status: 'base', img: '',
       t: { pt: 'Etapa 4: limpeza e Enciclopédia', en: 'Step 4: cleanup and Encyclopedia' },
       d: { pt: 'Legion Slayer, Scholar e o que faltar.', en: 'Legion Slayer, Scholar and whatever is left.' },
       legCapa: { pt: '', en: '' },

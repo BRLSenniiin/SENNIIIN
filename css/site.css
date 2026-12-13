@@ -1433,6 +1433,7 @@
   .pe-face::-webkit-details-marker { display: none; }
   .pe-hero { grid-area: hero; aspect-ratio: 16 / 10; margin: 0; border-width: 0 0 1px; border-radius: 0; }
   .pe-hero::before, .pe-hero::after { display: none; }
+  .pe-retrato img { object-fit: cover; object-position: center top; padding: 0; filter: none; }
   .pe-fn { position: absolute; top: .6rem; left: .6rem; z-index: 2; max-width: calc(100% - 1.2rem); padding: .2rem .55rem; border-radius: 999px; background: var(--ember); color: #fff; font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; overflow-wrap: anywhere; }
   .pe-nome { grid-area: hero; align-self: end; z-index: 2; margin: 0; padding: 2.6rem 1rem .75rem; background: linear-gradient(to top, rgba(8, 7, 7, .92), rgba(8, 7, 7, 0)); color: #fff; font: 800 1.4rem/1.1 var(--f-display); letter-spacing: -.015em; text-shadow: 0 2px 8px rgba(0, 0, 0, .6); pointer-events: none; overflow-wrap: anywhere; }
   .pe-face-info { grid-area: info; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .8rem 1rem; min-width: 0; }
@@ -1483,6 +1484,8 @@
   .jv-nov-idx .mono { color: var(--ember); }
   .jv-nov-idx ol { margin-top: .6rem; padding-left: 1.3rem; display: grid; gap: .35rem; }
   .jv-nov-idx li::marker { color: var(--ember); font-family: var(--f-mono); }
+  .jv-nov-idx li { min-width: 0; }
+  .jv-nov-idx .link { text-align: left; white-space: normal; overflow-wrap: anywhere; }   /* títulos longos de tópicos quebram a linha em vez de passar do card (mesmo ajuste do índice das Curiosidades) */
   .jv-nov-pag .jv-art-h { scroll-margin-top: 5.5rem; }
   .jv-nov-viz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: .8rem; margin-top: clamp(32px, 6vw, 56px); padding-top: 1.4rem; border-top: 1px solid var(--line); }
   .jv-nov-viz-b { display: grid; gap: .3rem; text-align: left; font: inherit; color: inherit; cursor: pointer; padding: .9rem 1.1rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); transition: border-color .2s; }
@@ -2282,6 +2285,21 @@
 .teo-env ul { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; list-style: none; padding: 0; }
 .teo-env li { padding: .35rem .75rem; font-size: .88rem; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 999px; }
 .teo-fonte { margin-top: 1.6rem; color: var(--mute); font-size: .78rem; }
+/* Teorias no celular: card compacto (imagem mais baixa, descrição em 3 linhas, indicadores enxutos); a descrição completa continua na página do dossiê */
+@media (max-width: 600px) {
+  .teo-lista { gap: .8rem; }
+  .teo-img { aspect-ratio: 21 / 9; }
+  .teo-img > svg { width: 34px; height: 34px; }
+  .teo-reg, .teo-cat { top: .5rem; padding: .2rem .45rem; font-size: .62rem; }
+  .teo-reg { left: .5rem; }
+  .teo-cat { right: .5rem; }
+  .teo-corpo { gap: .4rem; padding: .8rem .9rem .9rem; }
+  .teo-corpo h3 { font-size: 1.12rem; }
+  .teo-corpo p { display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: .88rem; line-height: 1.45; }
+  .teo-ind { padding-top: .55rem; }
+  .teo-ind b { font-size: 1rem; }
+  .teo-corpo .jv-nov-go { margin-top: 0; }
+}
 
 /* ── GRUPOS / FACÇÕES / EQUIPES: carrossel circular de cards expansíveis (só acrescenta; as regras .og-trilho antigas ficam sem uso) ── */
 .gr-carrossel { outline-offset: 6px; }

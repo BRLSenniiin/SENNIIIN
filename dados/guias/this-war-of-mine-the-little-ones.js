@@ -38,7 +38,7 @@ JOGOS['this-war-of-mine-the-little-ones'] = {
     { ul: [ { pt: 'Item de lista de exemplo.', en: 'Example list item.' } ] }
   ],
   roteiro: [                     // aba "Guia": o roteiro em etapas; status 'base' = rascunho
-    { id: 'etapa-1-sobreviver', setor: 'Etapa 1', status: 'base', img: '',
+    { id: 'etapa-1-sobreviver', setor: { pt: 'Etapa 1', en: 'Step 1' }, status: 'base', img: '',
       t: { pt: 'Etapa 1: sobreviver até o fim da guerra', en: 'Step 1: survive until the war ends' },
       d: { pt: 'Exemplo: a primeira partida completa, de onde sai a base dos troféus.', en: 'Example: the first full run, where the base of the trophies comes from.' },
       legCapa: { pt: '', en: '' },

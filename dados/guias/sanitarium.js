@@ -42,7 +42,7 @@ JOGOS['sanitarium'] = {
     { p: { pt: 'O jogo tem poucas sequências de ação, e morrer não gera <em>game over</em>: a partida continua sem penalidade (Wikipédia e MobyGames).', en: 'The game has a few action sequences, and dying does not cause a game over: play continues with no penalty (Wikipedia and MobyGames).' } }
   ],
   roteiro: [   // aba "Guia": etapas em rascunho (status 'base'), nomes conforme o passo a passo do Evrain no GameFAQs
-    { id: 'etapa-1', setor: 'Etapa 1', status: 'base', img: '',
+    { id: 'etapa-1', setor: { pt: 'Etapa 1', en: 'Step 1' }, status: 'base', img: '',
       t: { pt: 'As Celas da Torre', en: 'The Tower Cells' },
       d: { pt: 'O Max acorda enfaixado no asilo e precisa religar a torre de controle.', en: 'Max wakes up bandaged in the asylum and has to get the control tower working.' },
       legCapa: { pt: '', en: '' },
@@ -52,7 +52,7 @@ JOGOS['sanitarium'] = {
         { h: { pt: 'Sobre esta divisão', en: 'About this split' } },
         { p: { pt: 'As fontes dividem o jogo de formas diferentes (nove, dez ou doze capítulos). Aqui as etapas e seus nomes seguem o passo a passo do Evrain no GameFAQs, traduzidos para o português, e podem não bater com a numeração do jogo. As etapas são um resumo de base: os quebra-cabeças ainda não estão detalhados.', en: 'Sources split the game in different ways (nine, ten or twelve chapters). Here the steps and their names follow Evrain\'s walkthrough on GameFAQs, translated into Portuguese, and may not match the game\'s own numbering. The steps are a base summary: the puzzles are not detailed yet.' } }
       ] },
-    { id: 'etapa-2', setor: 'Etapa 2', status: 'base', img: '',
+    { id: 'etapa-2', setor: { pt: 'Etapa 2', en: 'Step 2' }, status: 'base', img: '',
       t: { pt: 'Os Inocentes Abandonados', en: 'The Innocent Abandoned' },
       d: { pt: 'Cidade fantasma só com crianças deformadas e o primeiro chefe.', en: 'A ghost town with only deformed children, and the first boss.' },
       legCapa: { pt: '', en: '' },
@@ -65,7 +65,7 @@ JOGOS['sanitarium'] = {
           { pt: 'Mãe é derrotada com eletricidade (gerador, cruz metálica e cabo)', en: 'Mother is beaten with electricity (generator, metal cross and cable)' }
         ] }
       ] },
-    { id: 'etapa-3', setor: 'Etapa 3', status: 'base', img: '',
+    { id: 'etapa-3', setor: { pt: 'Etapa 3', en: 'Step 3' }, status: 'base', img: '',
       t: { pt: 'O Pátio e a Capela', en: 'The Courtyard and Chapel' },
       d: { pt: 'De volta ao asilo, a fonte da gárgula e o Padre Bob.', en: 'Back in the asylum: the gargoyle fountain and Father Bob.' },
       legCapa: { pt: '', en: '' },
@@ -73,7 +73,7 @@ JOGOS['sanitarium'] = {
         { h: { pt: 'O que acontece', en: 'What happens' } },
         { p: { pt: 'O Max volta ao pátio do asilo. O objetivo é reativar a fonte da gárgula, o que passa por recuperar uma cruz de ouro para o Padre Bob e montar o sistema de água.', en: 'Max returns to the asylum courtyard. The goal is to reactivate the gargoyle fountain, which means getting a gold cross back to Father Bob and setting up the water system.' } }
       ] },
-    { id: 'etapa-4', setor: 'Etapa 4', status: 'base', img: '',
+    { id: 'etapa-4', setor: { pt: 'Etapa 4', en: 'Step 4' }, status: 'base', img: '',
       t: { pt: 'O Circo dos Tolos', en: 'The Circus of Fools' },
       d: { pt: 'O capítulo começa numa lembrança e o Max passa a jogar como a Sarah.', en: 'The chapter opens on a memory and Max starts playing as Sarah.' },
       legCapa: { pt: '', en: '' },
@@ -85,7 +85,7 @@ JOGOS['sanitarium'] = {
           { pt: 'Itens que preparam a luta seguinte: Bastão do Comedor de Fogo e Pedaço de Espelho', en: 'Items that prepare the next fight: Flame Eater\'s Baton and Piece of Mirror' }
         ] }
       ] },
-    { id: 'etapa-5', setor: 'Etapa 5', status: 'base', img: '',
+    { id: 'etapa-5', setor: { pt: 'Etapa 5', en: 'Step 5' }, status: 'base', img: '',
       t: { pt: 'A Caverna', en: 'The Cave' },
       d: { pt: 'Intervalo de ação, ainda como a Sarah, com o chefe Iggy.', en: 'An action interlude, still as Sarah, with the boss Iggy.' },
       legCapa: { pt: '', en: '' },
@@ -97,7 +97,7 @@ JOGOS['sanitarium'] = {
           { pt: 'Chefe: Homem-Lula Iggy (ponto fraco no peito)', en: 'Boss: Squid Man Iggy (weak point on the chest)' }
         ] }
       ] },
-    { id: 'etapa-6', setor: 'Etapa 6', status: 'base', img: '',
+    { id: 'etapa-6', setor: { pt: 'Etapa 6', en: 'Step 6' }, status: 'base', img: '',
       t: { pt: 'A Mansão', en: 'The Mansion' },
       d: { pt: 'A casa da família do Max, com fantasmas e a volta à forma original.', en: 'Max\'s family home, with ghosts and the return to his original form.' },
       legCapa: { pt: '', en: '' },
@@ -105,7 +105,7 @@ JOGOS['sanitarium'] = {
         { h: { pt: 'O que acontece', en: 'What happens' } },
         { p: { pt: 'A mansão é uma memória da casa do próprio Max. O relógio do primeiro andar, uma fita de vídeo e o boneco de palhaço da Sarah, guardado no sótão, levam ao fim do capítulo.', en: 'The mansion is a memory of Max\'s own house. The clock on the first floor, a videotape and Sarah\'s clown doll, kept in the attic, lead to the end of the chapter.' } }
       ] },
-    { id: 'etapa-7', setor: 'Etapa 7', status: 'base', img: '',
+    { id: 'etapa-7', setor: { pt: 'Etapa 7', en: 'Step 7' }, status: 'base', img: '',
       t: { pt: 'O Laboratório', en: 'The Laboratory' },
       d: { pt: 'No asilo de novo, a sala do Dr. Morgan e o laboratório.', en: 'Back in the asylum, Dr. Morgan\'s office and the laboratory.' },
       legCapa: { pt: '', en: '' },
@@ -113,7 +113,7 @@ JOGOS['sanitarium'] = {
         { h: { pt: 'O que acontece', en: 'What happens' } },
         { p: { pt: 'O Max volta ao asilo e chega ao escritório do Dr. Morgan e ao laboratório. O capítulo traz um quebra-cabeça de travas ligado a uma pedra e outro de palavras com anagramas, e termina com o Max sendo drogado.', en: 'Max goes back to the asylum and reaches Dr. Morgan\'s office and the laboratory. The chapter has a lock puzzle tied to a boulder and a word puzzle with anagrams, and ends with Max being drugged.' } }
       ] },
-    { id: 'etapa-8', setor: 'Etapa 8', status: 'base', img: '',
+    { id: 'etapa-8', setor: { pt: 'Etapa 8', en: 'Step 8' }, status: 'base', img: '',
       t: { pt: 'A Colmeia', en: 'The Hive' },
       d: { pt: 'O Max vira o Grimwall numa colmeia de insetos biomecânicos.', en: 'Max becomes Grimwall in a hive of biomechanical insects.' },
       legCapa: { pt: '', en: '' },
@@ -121,7 +121,7 @@ JOGOS['sanitarium'] = {
         { h: { pt: 'O que acontece', en: 'What happens' } },
         { p: { pt: 'O Max assume a forma do Grimwall, o herói de quatro braços dos quadrinhos, numa colmeia dominada por insetos ciborgues. Entre os personagens estão o Garvin, o robô Chik-Tok e o Gromna.', en: 'Max takes the form of Grimwall, the four-armed comic-book hero, in a hive overrun by cyborg insects. Characters include Garvin, the robot Chik-Tok and Gromna.' } }
       ] },
-    { id: 'etapa-9', setor: 'Etapa 9', status: 'base', img: '',
+    { id: 'etapa-9', setor: { pt: 'Etapa 9', en: 'Step 9' }, status: 'base', img: '',
       t: { pt: 'O Necrotério e o Cemitério', en: 'The Morgue and Cemetery' },
       d: { pt: 'Acordar numa gaveta do necrotério e chegar ao Templo Asteca.', en: 'Waking up in a morgue drawer and reaching the Aztec Temple.' },
       legCapa: { pt: '', en: '' },
@@ -129,7 +129,7 @@ JOGOS['sanitarium'] = {
         { h: { pt: 'O que acontece', en: 'What happens' } },
         { p: { pt: 'O Max acorda dentro de uma gaveta do necrotério e precisa sair, atravessar o cemitério e chegar ao Templo Asteca. O capítulo termina com um código de cinco símbolos no calendário asteca, que o transforma num guerreiro e o leva ao passado.', en: 'Max wakes up inside a morgue drawer and has to get out, cross the cemetery and reach the Aztec Temple. The chapter ends with a five-symbol code on the Aztec calendar, which turns him into a warrior and sends him back in time.' } }
       ] },
-    { id: 'etapa-10', setor: 'Etapa 10', status: 'base', img: '',
+    { id: 'etapa-10', setor: { pt: 'Etapa 10', en: 'Step 10' }, status: 'base', img: '',
       t: { pt: 'A Aldeia Perdida', en: 'The Lost Village' },
       d: { pt: 'Como o Olmec, o Max enfrenta Quetzalcoatl numa aldeia asteca.', en: 'As Olmec, Max faces Quetzalcoatl in an Aztec village.' },
       legCapa: { pt: '', en: '' },
@@ -141,7 +141,7 @@ JOGOS['sanitarium'] = {
           { pt: 'Totens a reunir: Vento, Água e Jaguar', en: 'Totems to collect: Wind, Water and Jaguar' }
         ] }
       ] },
-    { id: 'etapa-11', setor: 'Etapa 11', status: 'base', img: '',
+    { id: 'etapa-11', setor: { pt: 'Etapa 11', en: 'Step 11' }, status: 'base', img: '',
       t: { pt: 'O Labirinto', en: 'The Maze' },
       d: { pt: 'Passarelas instáveis e a Máscara da Morte.', en: 'Crumbling walkways and the Death Mask.' },
       legCapa: { pt: '', en: '' },
@@ -149,7 +149,7 @@ JOGOS['sanitarium'] = {
         { h: { pt: 'O que acontece', en: 'What happens' } },
         { p: { pt: 'Labirinto de passarelas que desabam e raios roxos que mandam o jogador de volta ao início. O objetivo é arrancar a Máscara da Morte de Quetzalcoatl.', en: 'A maze of crumbling walkways and purple bolts that send the player back to the start. The goal is to rip the Death Mask off Quetzalcoatl.' } }
       ] },
-    { id: 'etapa-12', setor: 'Etapa 12', status: 'base', img: '',
+    { id: 'etapa-12', setor: { pt: 'Etapa 12', en: 'Step 12' }, status: 'base', img: '',
       t: { pt: 'O Desafio', en: 'The Gauntlet' },
       d: { pt: 'O Max alterna entre Sarah, Grimwall e Olmec para reunir as peças da Estátua do Anjo.', en: 'Max switches between Sarah, Grimwall and Olmec to collect the Angel Statue pieces.' },
       legCapa: { pt: '', en: '' },
@@ -161,7 +161,7 @@ JOGOS['sanitarium'] = {
           { pt: 'Itens de troca: boneco da Sarah, estátua do Olmec e revista do Grimwall', en: 'Switch items: Sarah\'s doll, Olmec\'s statue and Grimwall\'s comic book' }
         ] }
       ] },
-    { id: 'etapa-13', setor: 'Etapa 13', status: 'base', img: '',
+    { id: 'etapa-13', setor: { pt: 'Etapa 13', en: 'Step 13' }, status: 'base', img: '',
       t: { pt: 'O Último Jogo do Morgan', en: 'Morgan\'s Last Game' },
       d: { pt: 'A luta final, num tabuleiro que muda e com o tempo contado pelo veneno.', en: 'The final fight, on a shifting board with the clock running on the poison.' },
       legCapa: { pt: '', en: '' },

@@ -65,7 +65,7 @@ function jCardPerd(p) {
      o passo a passo fica no card que expande. Sem troféu ligado, aparece a moldura vazia e o título do perdível no lugar do nome. Campos: trofeus: ['ex do troféu'], passos: [ { cap, t, sub: [ ] } ], fonte */
   const lista = (JOGOS[JOGO_UI.id] || {}).trofeus || [], T = jt('perdx')
   const trs = (p.trofeus || []).map(ex => lista.find(t => t.ex === ex)).filter(Boolean)
-  const cab = `<header><span class="pill ${p.cor === 'butter' ? 'warn' : 'bad'}">${jt(p.cor === 'butter' ? 'atencao' : 'alerta')}</span><span class="mono">${esc(p.onde || '')}</span></header>`
+  const cab = `<header><span class="pill ${p.cor === 'butter' ? 'warn' : 'bad'}">${jt(p.cor === 'butter' ? 'atencao' : 'alerta')}</span><span class="mono">${esc(L(p.onde || ''))}</span></header>`
   const imgs = (trs.length ? trs : [null]).map(t => `<span class="pd-tr">${trofIcone()}${t && trofImg(t) ? `<img src="${esc(trofImg(t))}" alt="" loading="lazy" decoding="async" width="64" height="64" onerror="this.remove()">` : ''}</span>`).join('')
   const nome = trs.length ? trs.map(t => esc(L(t.nome))).join(' · ') : esc(L(p.t))
   const topo = `<span class="pd-trs">${imgs}</span><span class="pd-cab">${cab}<h3>${nome}</h3><p class="pd-d">${esc(L(p.d))}</p>`
@@ -369,7 +369,7 @@ function jDicaPagina(lista, i) {
 }
 function jCardParte(x, i, sec = 'roteiro') {
   const capa = x.img ? `<span class="jv-nov-thumb"><img src="${esc(x.img)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></span>` : (sec === 'segredos' || sec === 'propriedades' || sec === 'atividades' ? `<span class="jv-nov-thumb jv-nov-ph" aria-hidden="true">${ICONE_IMG}</span>` : '')
-  return `<button class="jv-card jv-nov" type="button" data-action="jpar" data-sec="${sec}" data-pid="${esc(nvId(x, i))}">${capa}<header><span class="mono">${sec === 'roteiro' ? jt('parte') + ' ' : ''}${String(i + 1).padStart(2, '0')}${x.setor ? ' · ' + esc(x.setor) : ''}</span>${x.status === 'base' ? `<span class="pill warn">${jt('base')}</span>` : ''}</header><h3>${esc(L(x.t))}</h3><p>${esc(L(x.d))}</p><span class="jv-nov-go" aria-hidden="true">${sec === 'segredos' ? jt('adentrar') : jt('abrir_parte')}</span></button>`
+  return `<button class="jv-card jv-nov" type="button" data-action="jpar" data-sec="${sec}" data-pid="${esc(nvId(x, i))}">${capa}<header><span class="mono">${sec === 'roteiro' ? jt('parte') + ' ' : ''}${String(i + 1).padStart(2, '0')}${x.setor ? ' · ' + esc(L(x.setor)) : ''}</span>${x.status === 'base' ? `<span class="pill warn">${jt('base')}</span>` : ''}</header><h3>${esc(L(x.t))}</h3><p>${esc(L(x.d))}</p><span class="jv-nov-go" aria-hidden="true">${sec === 'segredos' ? jt('adentrar') : jt('abrir_parte')}</span></button>`
 }
 /* Página própria de uma parte do Guia - Passo a passo: mesma estrutura da página de novidade (capa, título, abertura, índice, corpo, vizinhas). */
 function jPartePagina(lista, i, sec = 'roteiro') {
@@ -380,11 +380,11 @@ function jPartePagina(lista, i, sec = 'roteiro') {
   const txt = [L(x.d)].concat(corpo.map(k => k.p ? L(k.p) : k.destaque ? L(k.destaque) : k.ul ? k.ul.map(L).join(' ') : '')).join(' ')
   const min = Math.max(1, Math.round(txt.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length / 200))
   const viz = (k, rot) => k < 0 || k >= lista.length ? '' :
-    `<button class="jv-nov-viz-b" type="button" data-action="jpar" data-sec="${sec}" data-pid="${esc(nvId(lista[k], k))}"><span class="mono">${rot}</span><b>${esc(L(lista[k].t))}</b><span class="mono">${esc(lista[k].setor || '')}</span></button>`
+    `<button class="jv-nov-viz-b" type="button" data-action="jpar" data-sec="${sec}" data-pid="${esc(nvId(lista[k], k))}"><span class="mono">${rot}</span><b>${esc(L(lista[k].t))}</b><span class="mono">${esc(L(lista[k].setor || ''))}</span></button>`
   return `<div class="jv-nov-pag">
     <button class="link jv-nov-volta" type="button" data-action="jsec" data-sec="${sec}">${sec === 'roteiro' ? jt('voltar_guia') : '← ' + esc(jRot(sec))}</button>
     <div class="jv-nov-capa">${jBloco({ img: x.img || '', razao: '21 / 9', alt: x.t, leg: x.legCapa })}</div>
-    <div class="jv-nov-cab"><span class="mono">${sec === 'roteiro' ? jt('parte') + ' ' : ''}${String(i + 1).padStart(2, '0')} / ${String(lista.length).padStart(2, '0')}</span>${x.setor ? `<span class="mono">${esc(x.setor)}</span>` : ''}${x.status === 'base' ? `<span class="pill warn">${jt('base')}</span>` : ''}<span class="mono">${jt('leitura', min)}</span></div>
+    <div class="jv-nov-cab"><span class="mono">${sec === 'roteiro' ? jt('parte') + ' ' : ''}${String(i + 1).padStart(2, '0')} / ${String(lista.length).padStart(2, '0')}</span>${x.setor ? `<span class="mono">${esc(L(x.setor))}</span>` : ''}${x.status === 'base' ? `<span class="pill warn">${jt('base')}</span>` : ''}<span class="mono">${jt('leitura', min)}</span></div>
     <h1 class="h1 jv-nov-h1">${esc(L(x.t))}</h1>
     <p class="jv-nov-lead">${esc(L(x.d))}</p>
     ${x.status === 'base' ? `<aside class="jv-art-dest jv-nov-base">${jt('base_aviso')}</aside>` : ''}
