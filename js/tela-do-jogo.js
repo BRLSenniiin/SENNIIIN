@@ -260,8 +260,8 @@ function jPersFrase(x) {
 }
 function jFichaPers(x) {
   /* Ficha de personagem em card EXPANSÍVEL (sempre fechado ao abrir a página). Rosto (sempre visível): retrato com o nome em destaque por cima,
-     função, tag da voz, pontos fortes (tags). Ao abrir: frase em destaque, Sobre (resumo), História (descricao), Informações gerais
-     (dados + jogo + fisico, em pares rótulo/valor: primeira aparição, relações, hábitos, missões, altura, cabelo...) e Curiosidades (mais/curiosidades). Tudo opcional. */
+     função, tag da voz, pontos fortes (tags). Ao abrir: frase em destaque, Informações gerais
+     (dados + jogo + fisico, em pares rótulo/valor: primeira aparição, relações, hábitos, missões, altura, cabelo...), Sobre (resumo), História (descricao) e Curiosidades (mais/curiosidades). Tudo opcional. */
   const P = jt('pe')
   const par = rs => `<dl class="pe-ig">${rs.map(t => `<div><dt>${esc(L(t.rot))}</dt><dd>${esc(L(t.v))}</dd></div>`).join('')}</dl>`
   const hist = x.historia || x.descricao
@@ -274,10 +274,10 @@ function jFichaPers(x) {
     ? `<blockquote class="pe-frase pe-frase-dest"><span class="pe-sec-t">${P.frase}</span>${esc(fTxt)}${f.de ? `<cite>${esc(L(f.de))}</cite>` : ''}</blockquote>`
     : `<p class="pe-frase-vazia">${P.frase}: ${P.sem_frase}</p>`
   const corpo = quote
-    + (x.resumo || x.nota ? `<div class="pe-sec"><span class="pe-sec-t">${P.sobre}</span><p>${esc(L(x.resumo || x.nota))}</p></div>` : '')
-    + (hist ? `<div class="pe-sec"><span class="pe-sec-t">${P.desc}</span><p>${esc(L(hist))}</p></div>` : '')
     + (grupoJogo.length || (x.fisico && x.fisico.length)
       ? `<div class="pe-sec"><span class="pe-sec-t">${P.geral}</span>${grupoJogo.length ? par(grupoJogo) : ''}${x.fisico && x.fisico.length ? `<span class="pe-sub">${P.fisico}</span>${par(x.fisico)}` : ''}</div>` : '')
+    + (x.resumo || x.nota ? `<div class="pe-sec"><span class="pe-sec-t">${P.sobre}</span><p>${esc(L(x.resumo || x.nota))}</p></div>` : '')
+    + (hist ? `<div class="pe-sec"><span class="pe-sec-t">${P.desc}</span><p>${esc(L(hist))}</p></div>` : '')
     + (x.destaques && x.destaques.length ? `<div class="pe-sec"><span class="pe-sec-t">${P.dest}</span><span class="pe-chips">${x.destaques.map(t => `<span>${esc(L(t))}</span>`).join('')}</span></div>` : '')
     + (x.demais && x.demais.length ? `<div class="pe-sec"><span class="pe-sec-t">${P.demais}</span><span class="pe-chips">${x.demais.map(t => `<span>${esc(L(t))}</span>`).join('')}</span></div>` : '')
     + (extras.length ? `<div class="pe-sec"><span class="pe-sec-t">${P.frases}</span>${extras.map(k => `<blockquote class="pe-frase">${esc(L(k.t !== undefined ? k.t : k))}${k.de ? `<cite>${esc(L(k.de))}</cite>` : ''}</blockquote>`).join('')}</div>` : '')

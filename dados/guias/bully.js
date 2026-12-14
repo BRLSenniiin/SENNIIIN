@@ -1023,7 +1023,7 @@ JOGOS['bully'] = {
       ],
   secoesExtra: ['policia', 'comportamentos', 'relacionamento', 'atividades', 'segredos', 'missoes', 'organizacoes', 'servicos', 'catveiculos', 'veiculos', 'personalizacao', 'vestimentas', 'inspiracoes', 'teorias'],   // abas opcionais ligadas neste jogo
   mapaInterativo: 'mapa-bully.html',   // a aba Mapas mostra o mapa interativo desta página (a lista 'mapas' só aparece se você apagar esta linha)
-  rotulos: { policia: { pt: 'Autoridade e Problemas', en: 'Authority & Trouble' }, comportamentos: { pt: 'Respeito e Interações', en: 'Respect & Interactions' }, relacionamento: { pt: 'Beijos e Saúde', en: 'Kissing & Health' }, atividades: { pt: 'Aulas', en: 'Classes' }, organizacoes: { pt: 'Grupos', en: 'Groups' }, servicos: { pt: 'Estabelecimentos', en: 'Establishments' }, veiculos: { pt: 'Transporte', en: 'Transport' }, catveiculos: { pt: 'Veículos', en: 'Vehicles' } },
+  rotulos: { policia: { pt: 'Autoridade e Problemas', en: 'Authority & Trouble' }, comportamentos: { pt: 'Interações Sociais', en: 'Social Interactions' }, relacionamento: { pt: 'Beijos e Saúde', en: 'Kissing & Health' }, atividades: { pt: 'Aulas', en: 'Classes' }, organizacoes: { pt: 'Grupos', en: 'Groups' }, servicos: { pt: 'Estabelecimentos', en: 'Establishments' }, veiculos: { pt: 'Transporte', en: 'Transport' }, catveiculos: { pt: 'Veículos', en: 'Vehicles' } },
   ocultas: ['bestiario', 'perdiveis', 'dlcs', 'armaduras'],   // abas escondidas do menu
   descoberto: { jogabilidade: 5, roteiro: 5, mapas: 5, trofeus: 0 },
   notas: {
