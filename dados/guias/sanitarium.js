@@ -9,7 +9,7 @@
 // ═══════════════════════════════════════
 JOGOS['sanitarium'] = {
   atualizado: '2026-12-10',
-  img: '',                       // capa: 'imagens/sanitarium.jpg'. Vazio = capa colorida com a primeira letra
+  img: 'Images/CAPA/IICAPASANITARIUM.webp',   // capa do guia: aparece no topo do menu lateral ao entrar
   abertura: [
     { pt: '<strong>Sanitarium</strong> (DreamForge Intertainment, 1998) é uma aventura point-and-click de horror psicológico para PC. Você vive <strong>Max</strong>, um homem que acorda desfigurado e sem memória em um sanatório e precisa descobrir quem é e o que aconteceu com ele. O guia está em <strong>base</strong>: o conteúdo entra aos poucos.',
       en: '<strong>Sanitarium</strong> (DreamForge Intertainment, 1998) is a psychological horror point-and-click adventure for PC. You play <strong>Max</strong>, a man who wakes up disfigured and with no memory in an asylum and has to find out who he is and what happened to him. The guide is in <strong>base</strong> form: the content is added little by little.' }

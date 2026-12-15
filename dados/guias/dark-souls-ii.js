@@ -8,7 +8,7 @@
 // ═══════════════════════════════════════
 JOGOS['dark-souls-ii'] = {
   atualizado: '2026-12-03',
-  img: '',                       // capa: 'imagens/dark-souls-ii.jpg'. Vazio = capa colorida com a primeira letra
+  img: 'Images/CAPA/IICAPADARKSOULS2.webp',   // capa do guia: aparece no topo do menu lateral ao entrar
   abertura: [
     { pt: '<strong>Dark Souls II</strong> (FromSoftware, 2014) leva o <strong>Portador da Maldição</strong> ao reino decadente de <strong>Drangleic</strong>. Este guia é da versão de PlayStation 4, <strong>Scholar of the First Sin</strong> (2015, jogável também no PS5), que traz os três DLCs e tem <strong>troféus com platina</strong>. O guia está em <strong>base</strong>: o sistema já funciona e o conteúdo entra aos poucos.', en: '<strong>Dark Souls II</strong> (FromSoftware, 2014) takes the <strong>Bearer of the Curse</strong> to the decaying kingdom of <strong>Drangleic</strong>. This guide covers the PlayStation 4 version, <strong>Scholar of the First Sin</strong> (2015, also playable on PS5), which includes all three DLCs and has <strong>trophies with a platinum</strong>. The guide is a <strong>base</strong>: the system already works and the content comes in over time.' }
   ],

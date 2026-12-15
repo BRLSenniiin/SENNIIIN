@@ -24,7 +24,7 @@ JOGOS['abiotic-factor'] = {
 // • Modelos de cada tipo de item (troféu, perdível, objeto...) estão nos comentários ao lado de cada seção abaixo.
 // ══════════════════════════════════════════════════════════════════════════
     atualizado: '2026-11-13',
-    img: '',   // capa, ex.: 'imagens/abiotic.jpg'. Vazio = capa colorida com a letra
+    img: 'Images/CAPA/IICAPAABIOTICFACTOR.webp',   // capa do guia: aparece no topo do menu lateral ao entrar
     abertura: [
       { pt: '<strong>Abiotic Factor</strong> tem <strong>54 troféus</strong> e uma platina de volume e paciência, não de habilidade: dá para fazer tudo em <strong>uma única jogatina</strong>, em cerca de 60 a 100 horas.',
         en: '<strong>Abiotic Factor</strong> has <strong>54 trophies</strong> and a platinum of volume and patience, not skill: everything can be done in <strong>a single playthrough</strong>, in roughly 60 to 100 hours.' },

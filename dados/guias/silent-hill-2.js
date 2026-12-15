@@ -12,7 +12,7 @@
 // ══════════════════════════════════════════════════════════════════════════
 JOGOS['silent-hill-2'] = {
   atualizado: '2026-11-30',
-  img: '',                       // capa: 'imagens/silent-hill-2.jpg'. Vazio = capa colorida com a primeira letra
+  img: 'Images/CAPA/IICAPASILENTHILL2REMAKE.webp',   // capa do guia: aparece no topo do menu lateral ao entrar
   abertura: [
     { pt: '<strong>Silent Hill 2</strong> (remake de 2024, para PS5 e PC) tem <strong>44 troféus</strong>, com platina, todos offline. A dificuldade é baixa e nenhum troféu depende da dificuldade escolhida, mas muita coisa se perde se você não fizer tudo na mesma partida.',
       en: '<strong>Silent Hill 2</strong> (2024 remake, for PS5 and PC) has <strong>44 trophies</strong>, including a platinum, all offline. Difficulty is low and no trophy depends on the difficulty you choose, but a lot is lost if you do not do everything in the same run.' },

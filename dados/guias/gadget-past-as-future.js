@@ -9,7 +9,7 @@
 // ═══════════════════════════════════════
 JOGOS['gadget-past-as-future'] = {
   atualizado: '2026-12-10',
-  img: '',                       // capa: 'imagens/gadget-past-as-future.jpg'. Vazio = capa colorida com a primeira letra
+  img: 'Images/CAPA/IICAPAGADGETPASTASFUTURE.webp',   // capa do guia: aparece no topo do menu lateral ao entrar
   abertura: [
     { pt: '<strong>Gadget: Past as Future</strong> (Synergy Inc.) é uma aventura em primeira pessoa, de gráficos pré-renderizados, criada por <strong>Haruhiko Shono</strong>. Você é um agente do governo que investiga o sumiço de um cientista numa nação dominada por tecnologia retrô dos anos 1920 e 1930, com trens e máquinas voadoras aerodinâmicas. O guia está em <strong>base</strong>: o conteúdo entra aos poucos.',
       en: '<strong>Gadget: Past as Future</strong> (Synergy Inc.) is a first-person adventure with pre-rendered graphics, created by <strong>Haruhiko Shono</strong>. You are a government agent investigating a scientist\'s disappearance in a nation dominated by retro 1920s and 1930s technology, with streamlined trains and flying machines. The guide is in <strong>base</strong> form: the content is added little by little.' }

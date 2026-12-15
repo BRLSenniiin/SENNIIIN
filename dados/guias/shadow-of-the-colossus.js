@@ -8,7 +8,7 @@
 // ═══════════════════════════════════════
 JOGOS['shadow-of-the-colossus'] = {
   atualizado: '2026-12-10',
-  img: '',                       // capa: 'imagens/shadow-of-the-colossus.jpg'. Vazio = capa colorida com a primeira letra
+  img: 'Images/CAPA/IICAPASHADOWOFTHECOLOSSUS.webp',   // capa do guia: aparece no topo do menu lateral ao entrar
   abertura: [
     { pt: '<strong>Shadow of the Colossus</strong> é o remake de 2018, feito pela Bluepoint Games, do clássico de 2005 da Team Ico: você é <strong>Wander</strong>, e precisa derrubar 16 colossos para tentar salvar uma garota. No PS4 são <strong>38 troféus com platina</strong>, todos offline. Este guia está em <strong>base</strong>: o sistema das abas está pronto e o conteúdo chega nas próximas atualizações.', en: '<strong>Shadow of the Colossus</strong> is the 2018 remake, made by Bluepoint Games, of Team Ico\'s 2005 classic: you are <strong>Wander</strong>, and you must bring down 16 colossi to try to save a girl. On PS4 there are <strong>38 trophies with a platinum</strong>, all offline. This guide is in <strong>base</strong> form: the tab system is ready and the content comes in the next updates.' }
   ],
