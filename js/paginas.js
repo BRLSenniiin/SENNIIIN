@@ -394,7 +394,7 @@ function renderUltimos() {
   $('g-ultimos').innerHTML = guiasRecentes().slice(0, LIMITES.ultimos).map(cardPoster).join('') + `
     <div class="poster poster-slot">
       <span class="poster-img" aria-hidden="true">···</span>
-      <span class="poster-info"><b class="poster-nome">${tx('slot_h')}</b></span>
+      <span class="poster-info"><b class="poster-nome">${tx('slot_g')}</b></span>
     </div>`
   atualizarRail()
 }

@@ -311,6 +311,23 @@ function jRelacionamento(d, sec) {
      lucros: [ { nome: { pt, en }, v: { pt, en } | 'texto' (lucro), nota: { pt, en } (opcional) } ] (3 itens),
      venda: { nome: { pt, en }, d: { pt, en } } (local de venda), mais: [ { pt, en } ] (parágrafos extras, opcional) } ]
    Entradas sem nome (blocos h/p) continuam saindo como artigo, depois dos cards. */
+/* Livros (seção 'livros'): uma ficha de leitura por livro, com capa, dados, sobre o livro e trechos.
+   JOGOS[id].livros: [ { t: 'Título', autor: 'Nome', ano: 1996, tipo: { pt, en } (ex.: Romance), capa: 'Images/capa.jpg' (opcional; sem ela aparece uma capa tipográfica),
+     sobre: { pt, en } (sobre o livro), trechos: [ { pt, en, ref: { pt, en } (opcional, ex.: Capítulo 3) } ] (pedaços do livro para ler), spoiler: true (opcional) } ]
+   Nota opcional no topo da aba: d.notas.livros. */
+function jLivros(d, sec) {
+  const l = d[sec] || []
+  const trecho = x => `<figure class="jv-livro-trecho"><blockquote>${esc(L(x)).replace(/\n+/g, '</p><p>').replace(/^/, '<p>').replace(/$/, '</p>')}</blockquote>${x.ref ? `<figcaption>${esc(L(x.ref))}</figcaption>` : ''}</figure>`
+  const livro = x => `<article class="jv-livro">
+    <div class="jv-livro-capa${x.capa ? ' tem-img' : ''}">${x.capa ? `<img src="${esc(x.capa)}" alt="${esc(L(x.t))}" loading="lazy">` : `<b>${esc(L(x.t))}</b>${x.autor ? `<i>${esc(x.autor)}</i>` : ''}`}</div>
+    <div class="jv-livro-corpo">
+      <p class="mono">${[L(x.tipo || ''), x.ano].filter(Boolean).map(esc).join(' · ')}${x.spoiler ? ` <span class="pill warn">${esc(jt('spoiler'))}</span>` : ''}</p>
+      <h3>${esc(L(x.t))}</h3>${x.autor ? `<p class="jv-livro-autor">${esc(x.autor)}</p>` : ''}
+      ${x.sobre ? `<p class="jv-livro-sobre">${esc(L(x.sobre))}</p>` : ''}
+      ${(x.trechos || []).map(t => trecho(t)).join('')}
+    </div></article>`
+  return `${jCab(sec)}${d.notas && d.notas[sec] ? jNota(L(d.notas[sec])) : ''}${l.length ? `<div class="jv-livros">${l.map(livro).join('')}</div>` : jVazio()}`
+}
 function jNegocios(d, sec) {
   const l = (d[sec] || []).filter(x => x.nome), resto = (d[sec] || []).filter(x => !x.nome)
   const par = v => L(v || '').split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('')
@@ -418,6 +435,7 @@ function jogoConteudo(g, d, sec) {
   if (sec === 'personalizacao' && (d[sec] || []).some(x => x.pontos)) return jPersonaliza(d, sec)
   if (sec === 'inspiracoes' && (d[sec] || []).some(x => x.nome)) return jInspiracoes(d, sec)   // cartões imagem + fio + texto (veja jInspiracoes)
   if (sec === 'teorias' && (d[sec] || []).some(x => x.t && !x.ir)) return jTeorias(d, sec)   // teorias no formato de dossiê (cards); em blocos de texto corrido segue abaixo
+  if (sec === 'livros') return jLivros(d, sec)   // aba Livros: um card por livro ou material escrito que conta a história do jogo
   if (TXT_SECS.includes(sec)) return `${jCab(sec)}${(d[sec] || []).length ? jArtigo(d, sec) : jVazio()}`
   if (sec === 'organizacoes') return jOrgs(d, sec)
   if (sec === 'servicos') return jServicos(d, sec)
@@ -457,8 +475,10 @@ function jogoConteudo(g, d, sec) {
       ${ds.length ? `${jNota(jt('dicas_intro'))}<div class="jv-lista jv-nov-lista">${ds.map((x, k) => jCardDica(x, k)).join('')}</div>` : jVazio()}`
   }
   if (sec === 'mapas') {
-    return `<div class="sec-head"><div class="jv-cab"><span class="jv-ico" aria-hidden="true">${icoSec('mapas')}</span><div><p class="kicker">${jRot('mapas')}</p><h2 class="h2">${jRot('mapas')}</h2></div></div></div>
-      ${d.mapaInterativo ? `<iframe class="jv-mapa-int" src="${esc(d.mapaInterativo)}" title="${esc(jRot('mapas'))}" loading="lazy" allow="clipboard-write" style="display:block;width:100%;height:min(82dvh,760px);min-height:420px;border:1px solid var(--line);border-radius:var(--r);background:#000"></iframe>` : d.mapas.length ? `<div class="jv-lista">${d.mapas.map(m => `<a class="jv-card" href="${esc(m.href)}" style="text-decoration:none;color:inherit"><h3>${esc(L(m.t))}</h3><p>${esc(L(m.d || ''))}</p></a>`).join('')}</div>` : jVazio()}`
+    const semMapa = !d.mapaInterativo && !d.mapas.length && (d.locais || []).length   // sem mapa ainda: a página abre direto em Locais
+    return `${semMapa ? '' : `<div class="sec-head"><div class="jv-cab"><span class="jv-ico" aria-hidden="true">${icoSec('mapas')}</span><div><p class="kicker">${jRot('mapas')}</p><h2 class="h2">${jRot('mapas')}</h2></div></div></div>`}
+      ${d.mapaInterativo ? `<iframe class="jv-mapa-int" src="${esc(d.mapaInterativo)}" title="${esc(jRot('mapas'))}" loading="lazy" allow="clipboard-write" style="display:block;width:100%;height:min(82dvh,760px);min-height:420px;border:1px solid var(--line);border-radius:var(--r);background:#000"></iframe>` : d.mapas.length ? `<div class="jv-lista">${d.mapas.map(m => `<a class="jv-card" href="${esc(m.href)}" style="text-decoration:none;color:inherit"><h3>${esc(L(m.t))}</h3><p>${esc(L(m.d || ''))}</p></a>`).join('')}</div>` : (d.locais || []).length ? '' : jVazio()}
+      ${(d.locais || []).length ? `<div class="sec-head" style="margin-top:${semMapa ? 0 : 44}px"><div class="jv-cab"><span class="jv-ico" aria-hidden="true">${icoSec('historia')}</span><div><p class="kicker">${jRot('mapas')}</p><h2 class="h2">${jt('s').locais}</h2></div></div></div>${jArtigo(d, 'locais')}` : ''}`
   }
   if (sec === 'jogabilidade') {
     return `${jCab(sec)}${d.jogabilidade.length ? jArtigo(d, 'jogabilidade') : jVazio()}`
@@ -552,7 +572,7 @@ function showJogo(resto, garantido) {
   if (!garantido && gxAbrir('jogo/' + resto, () => showJogo(resto, true))) return   // falta dado de algum guia (ex.: Vozes olha outros jogos): baixa e chama de novo
   const [id, sec, sub] = resto.split('/')
   if (!GUIAS.some(x => x.id === id)) return showTab('guias')
-  JOGO_UI.id = id; JOGO_UI.sec = sec || 'visao'
+  JOGO_UI.id = id; JOGO_UI.sec = (sec === 'historia' && ((JOGOS[id] || {}).locais || []).length && !((JOGOS[id] || {}).historia || []).length) ? 'mapas' : (sec || 'visao')   // Locais vive dentro de Mapas: o link antigo #historia abre Mapas
   JOGO_UI.sub = (JOGO_UI.sec === 'novidades' || JOGO_UI.sec === 'roteiro' || JOGO_UI.sec === 'dicas' || JOGO_UI.sec === 'teorias' || PARTES_SECS.includes(JOGO_UI.sec)) && sub ? sub : ''   // página de uma novidade: #jogo/ID/novidades/ID-DA-NOVIDADE
   ABAS.forEach(a => {                       // "Guias" continua marcada no topo
     const on = a.id === 'guias'

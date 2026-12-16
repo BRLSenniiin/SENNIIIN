@@ -7,8 +7,8 @@ const JGRUPOS = [
   { id: 'jogo',   secs: ['modos', 'roteiro', 'enigmas', 'finais', 'ngmais', 'mapas', 'bestiario', 'personagens'] },
   { id: 'equip',  secs: ['equipamentos', 'armaduras', 'vestimentas'] },
   { id: 'mundo',  secs: ['atividades', 'colecionaveis', 'missoes', 'organizacoes', 'servicos', 'animais', 'catveiculos'], extra: true },
-  { id: 'sist',   secs: ['evolucoes', 'recompensas', 'arcanas', 'objetos', 'veiculos', 'profissoes', 'tracos', 'habilidades', 'gatepal', 'policia', 'negocios', 'personalizacao', 'propriedades', 'relacionamento', 'atributos', 'radio', 'rabiscos', 'comportamentos'], extra: true },
-  { id: 'lore',   secs: ['lore', 'compendio', 'hologramas', 'emails', 'registro', 'anteversos', 'documentos', 'simbolismo'], extra: true },
+  { id: 'sist',   secs: ['evolucoes', 'recompensas', 'arcanas', 'objetos', 'veiculos', 'profissoes', 'tracos', 'habilidades', 'gatepal', 'policia', 'hierarquias', 'negocios', 'personalizacao', 'propriedades', 'relacionamento', 'esportes', 'atributos', 'radio', 'rabiscos', 'comportamentos', 'relogio', 'dominancia', 'luta', 'competicoes', 'eventos', 'npcs'], extra: true },
+  { id: 'lore',   secs: ['livros', 'lore', 'compendio', 'hologramas', 'emails', 'registro', 'anteversos', 'documentos', 'simbolismo'], extra: true },
   { id: 'estr',   secs: ['gate101', 'metajogo', 'bugs'], extra: true },
   { id: 'trof',   secs: ['trofeus', 'perdiveis'] }
 ]
@@ -146,6 +146,17 @@ Object.assign(ICONES_SEC, {   // ícones das páginas de narrativa e mecânicas 
   rabiscos: '<path d="M48,208l12-52L172,44l40,40L100,196Z" opacity="0.2"/><path d="M172,44l40,40-16,16-40-40Z"/><path d="M60,156l40,40-52,12Z"/>',
   comportamentos: '<circle cx="128" cy="128" r="96" opacity="0.2"/><circle cx="96" cy="112" r="12"/><circle cx="160" cy="112" r="12"/><rect x="88" y="164" width="80" height="12" rx="6"/>'
 })
+Object.assign(ICONES_SEC, {   // ícones das abas novas de Sistemas e Mecânicas (mesmo estilo duotone, viewBox 256)
+  hierarquias: '<path d="M128,40L40,208H216Z" opacity="0.2"/><path d="M128,40L40,208H216Z" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M84,136H172M62,176H194" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round"/>',
+  esportes: '<circle cx="128" cy="128" r="96" opacity="0.2"/><circle cx="128" cy="128" r="96" fill="none" stroke="currentColor" stroke-width="16"/><path d="M128,32V224M32,128H224" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round"/>',
+  relogio: '<circle cx="128" cy="128" r="96" opacity="0.2"/><circle cx="128" cy="128" r="96" fill="none" stroke="currentColor" stroke-width="16"/><path d="M128,72V128L168,152" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>',
+  dominancia: '<path d="M32,80L72,128L128,56L184,128L224,80V192H32Z" opacity="0.2"/><path d="M32,80L72,128L128,56L184,128L224,80V192H32Z" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>',
+  luta: '<rect x="64" y="88" width="128" height="104" rx="28" opacity="0.2"/><rect x="64" y="88" width="128" height="104" rx="28" fill="none" stroke="currentColor" stroke-width="16" stroke-linejoin="round"/><path d="M96,88V56M128,88V48M160,88V56M192,128H224" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round"/>',
+  competicoes: '<path d="M72,56H200V112A64,64,0,0,1,72,112Z" opacity="0.2"/><path d="M72,56H200V112A64,64,0,0,1,72,112ZM128,176V208M92,208H164" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>',
+  eventos: '<rect x="40" y="56" width="176" height="160" rx="16" opacity="0.2"/><rect x="40" y="56" width="176" height="160" rx="16" fill="none" stroke="currentColor" stroke-width="16"/><path d="M40,104H216M88,36V76M168,36V76" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round"/>',
+  npcs: '<circle cx="128" cy="88" r="44" opacity="0.2"/><circle cx="128" cy="88" r="44" fill="none" stroke="currentColor" stroke-width="16"/><path d="M48,216C52,172,86,148,128,148C170,148,204,172,208,216" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round"/>'
+})
+ICONES_SEC.livros = '<path d="M128,72C100,52,64,48,32,56V200C64,192,100,196,128,216Z" opacity="0.2"/><path d="M128,72C156,52,192,48,224,56V200C192,192,156,196,128,216Z" opacity="0.2"/><path d="M128,72C100,52,64,48,32,56V200C64,192,100,196,128,216C156,196,192,192,224,200V56C192,48,156,52,128,72ZM128,72V216" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>'   // aba Livros (novo)
 const icoSec = k => ICONES_SEC[k] ? `<svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">${ICONES_SEC[k]}</svg>` : ''
 
 const jGrupoDe = sec => JGRUPOS.find(x => x.secs.includes(sec)).id

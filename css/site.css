@@ -901,6 +901,25 @@
   .jv-card header { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .6rem; }
   .jv-card h3 { font: 700 1.1rem/1.2 var(--f-display); margin-bottom: .4rem; color: var(--text); }
   .jv-card p { color: var(--dim); font-size: .92rem; }
+  /* Livros: ficha de leitura (capa + dados + sobre + trechos) */
+  .jv-livros { display: grid; gap: clamp(28px, 5vw, 48px); }
+  .jv-livro { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.6rem 2rem; align-items: start; padding-bottom: clamp(28px, 5vw, 48px); border-bottom: 1px solid var(--line); }
+  .jv-livro:last-child { border-bottom: 0; padding-bottom: 0; }
+  .jv-livro-capa { position: relative; aspect-ratio: 2 / 3; display: flex; flex-direction: column; justify-content: flex-end; gap: .6rem; padding: 1.1rem 1rem 1rem 1.3rem; overflow: hidden; color: var(--text); background: linear-gradient(160deg, var(--card), var(--bg)); border: 1px solid var(--line2); border-radius: 4px 8px 8px 4px; box-shadow: 0 14px 30px -18px #000; }
+  .jv-livro-capa::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: .55rem; background: var(--ember); box-shadow: inset -2px 0 0 #0004; }
+  .jv-livro-capa b { font: 800 1.35rem/1.05 var(--f-display); letter-spacing: -.01em; }
+  .jv-livro-capa i { font: 500 .72rem/1.3 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; font-style: normal; color: var(--dim); }
+  .jv-livro-capa.tem-img { padding: 0; }
+  .jv-livro-capa img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .jv-livro-corpo { min-width: 0; max-width: 46rem; }
+  .jv-livro-corpo h3 { margin-top: .35rem; font: 800 clamp(1.6rem, 3.2vw, 2.2rem)/1.08 var(--f-display); letter-spacing: -.02em; color: var(--text); }
+  .jv-livro-autor { margin-top: .3rem; color: var(--ember); font-weight: 600; }
+  .jv-livro-sobre { margin-top: 1rem; color: var(--dim); font-size: 1.02rem; line-height: 1.7; }
+  .jv-livro-trecho { margin-top: 1.4rem; padding: .2rem 0 .2rem 1.2rem; border-left: 3px solid var(--rose); }
+  .jv-livro-trecho blockquote { color: var(--text); font-size: 1.05rem; line-height: 1.8; }
+  .jv-livro-trecho blockquote p + p { margin-top: .8rem; }
+  .jv-livro-trecho figcaption { margin-top: .6rem; font: 500 .7rem/1.3 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+  @media (max-width: 640px) { .jv-livro { grid-template-columns: 1fr; } .jv-livro-capa { max-width: 11rem; } }
   .jv-trof { display: grid; grid-template-columns: auto 1fr auto; gap: .8rem; align-items: center; padding: .8rem 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
   .jv-trof b { display: block; font: 700 1rem/1.2 var(--f-display); }
   .jv-trof small { display: block; margin-top: .15rem; color: var(--dim); font-size: .86rem; }

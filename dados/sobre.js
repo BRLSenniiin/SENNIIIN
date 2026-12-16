@@ -99,6 +99,8 @@ const SOCIAIS = [   // TODO: preencher links
 ]
 
 const FAQ = [
+  { q: { pt: 'Para que serve este site?', en: 'What is this site for?' },
+    a: { pt: 'Este site nasceu para ser mais uma base de informações sobre jogos, hoje espalhadas pela internet, reunidas em um só lugar e escritas por alguém que realmente joga cada um deles. Ele também é o meu caderno de anotações: nele registro o que descubro jogando e o que observo na comunidade de cada jogo, como discussões, teorias e curiosidades. Sempre que possível, indico as fontes consultadas, para que você possa conferir e ir além.', en: 'This site was created to be one more information base about games, scattered across the internet today, gathered in one place and written by someone who actually plays each of them. It is also my notebook: I use it to record what I find while playing and what I see in each game\'s community, such as discussions, theories and curiosities. Whenever possible, I point to the sources consulted, so you can check them and go further.' } },
   { q: { pt: 'Preciso criar conta?', en: 'Do I need an account?' },
     a: { pt: 'Não. Sua fila e as dicas salvas ficam no armazenamento do seu navegador — por isso não aparecem em outro aparelho.', en: 'No. Your list and saved tips live in your own browser\'s storage — so they don\'t show up on another device.' } },
   { q: { pt: 'Os guias têm spoiler?', en: 'Do the guides have spoilers?' },
