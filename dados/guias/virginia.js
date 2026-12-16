@@ -9,8 +9,8 @@
 // Para ligar uma, escreva o conteúdo dela e tire o nome da lista ocultas no fim do arquivo.
 // ═══════════════════════════════════════
 JOGOS['virginia'] = {
-  atualizado: '2026-12-10',
-  img: '',                       // capa: 'imagens/virginia.jpg'. Vazio = capa colorida com a primeira letra
+  atualizado: '2026-12-16',
+  img: 'Images/CAPA/IICAPAVIRGINIA.webp',   // capa do guia: aparece no topo do menu lateral ao entrar
   abertura: [
     { pt: '<strong>Virginia</strong> (Variable State, 2016) é um mistério investigativo em primeira pessoa. Você vive a agente do FBI <strong>Anne Tarver</strong>, em seu primeiro caso: o desaparecimento de um garoto no interior da Virgínia. Tem <strong>18 troféus</strong>, com platina, todos offline. O guia está em <strong>base</strong>: o conteúdo entra aos poucos.',
       en: '<strong>Virginia</strong> (Variable State, 2016) is a first-person investigative mystery. You play FBI agent <strong>Anne Tarver</strong> on her first case: the disappearance of a boy in rural Virginia. It has <strong>18 trophies</strong>, including a platinum, all offline. The guide is in <strong>base</strong> form: the content is added little by little.' }

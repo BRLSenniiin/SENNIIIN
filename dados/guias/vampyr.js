@@ -7,8 +7,8 @@
 // mapas, dlcs, trilha, detalhes, curiosidades. Para ligar uma, tire o nome da lista ocultas no fim do arquivo.
 // ═══════════════════════════════════════
 JOGOS['vampyr'] = {
-  atualizado: '2026-12-10',
-  img: '',                       // capa: 'imagens/vampyr.jpg'. Vazio = capa colorida com a primeira letra
+  atualizado: '2026-12-16',
+  img: 'Images/CAPA/IICAPAVAMPYR.webp',   // capa do guia: aparece no topo do menu lateral ao entrar
   abertura: [
     { pt: '<strong>Vampyr</strong> (DONTNOD Entertainment) é o RPG de ação em que você vive o médico e vampiro <strong>Jonathan Reid</strong> na Londres de 1918, entre a gripe espanhola e a fome de sangue. No PS4 são <strong>29 troféus com platina</strong>, todos offline. Este guia está em <strong>base</strong>: o sistema das abas está pronto e o conteúdo chega nas próximas atualizações.', en: '<strong>Vampyr</strong> (DONTNOD Entertainment) is the action RPG where you play the doctor and vampire <strong>Jonathan Reid</strong> in 1918 London, caught between the Spanish flu and the thirst for blood. On PS4 there are <strong>29 trophies with a platinum</strong>, all offline. This guide is in <strong>base</strong> form: the tab system is ready and the content comes in the next updates.' }
   ],

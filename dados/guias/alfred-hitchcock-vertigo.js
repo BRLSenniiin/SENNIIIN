@@ -10,8 +10,8 @@
 // Para ligar uma, tire o nome da lista ocultas no fim do arquivo.
 // ═══════════════════════════════════════
 JOGOS['alfred-hitchcock-vertigo'] = {
-  atualizado: '2026-12-09',
-  img: '',                       // capa: 'imagens/alfred-hitchcock-vertigo.jpg'. Vazio = capa colorida com a primeira letra
+  atualizado: '2026-12-16',
+  img: 'Images/CAPA/IICAPAALFREDHITCHCOCK.webp',   // capa do guia: aparece no topo do menu lateral ao entrar
   abertura: [
     { pt: '<strong>Alfred Hitchcock – Vertigo</strong> (Pendulo Studios, Microids) é uma aventura narrativa inspirada no clássico de Hitchcock: uma história original sobre obsessão, manipulação e loucura, que começa com o escritor <strong>Ed Miller</strong> saindo ileso de um acidente de carro no Brody Canyon, na Califórnia. A platina tem <strong>32 troféus</strong>, todos offline, e sai em <strong>uma única jogatina</strong> de cerca de 10 horas. Este guia está em <strong>base</strong>: a lista completa de troféus e os perdíveis já estão aqui, e o roteiro entra aos poucos.', en: '<strong>Alfred Hitchcock – Vertigo</strong> (Pendulo Studios, Microids) is a narrative adventure inspired by Hitchcock\'s classic: an original story about obsession, manipulation and madness that starts with the writer <strong>Ed Miller</strong> walking away unscathed from a car crash in Brody Canyon, California. The platinum has <strong>32 trophies</strong>, all offline, and comes in <strong>a single playthrough</strong> of about 10 hours. This guide is a <strong>base</strong>: the full trophy list and the missables are already here, and the walkthrough is added little by little.' }
   ],
